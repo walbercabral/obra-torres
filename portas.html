@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obra Torres – Portas de ferro da Loja 2 (3D para o serralheiro)</title><style>body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2C2C2A;background:#F7F6F2;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}.sub{color:#5F5E5A;margin:0 0 12px}
+h2{font-size:18px;margin:26px 0 8px;color:#0F6E56}
+#v{width:100%;height:540px;border-radius:12px;overflow:hidden;background:#ECEAE3;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.vb{padding:8px 13px;border:1px solid #B4B2A9;border-radius:8px;background:#fff;color:#2C2C2A;font-size:14px;cursor:pointer}.vb.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+#slbox{display:none;align-items:center;gap:10px;background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px}#slbox input{flex:1}
+#cap{background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:10px 14px;font-size:14px}
+.card{background:#fff;border:1px solid #E0DED6;border-radius:12px;padding:12px 16px}.card li{margin:4px 0}
+img.d{width:100%;border-radius:12px;border:1px solid #E0DED6;background:#fff}
+.warn{background:#FAEEDA;border:1px solid #EF9F27;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}</style></head><body><main>
+<h1>Obra Torres – Portas de ferro da Loja 2 (3D para o serralheiro)</h1><p class="sub">Porta da frente e porta dos fundos · medidas em metros · sem valores (pedido de orçamento)</p>
+<div id="v"></div>
+<div class="bar"><button class="vb" data-v="ambas">As duas</button><button class="vb" data-v="f_fora">Frente – por fora</button><button class="vb" data-v="f_dentro">Frente – por dentro</button><button class="vb" data-v="b_fora">Fundos – por fora</button><button class="vb" data-v="b_dentro">Fundos – por dentro</button><button class="vb" data-v="corte">Corte</button><button class="vb" id="bc">Ligar corte</button><button class="vb" id="bd">Esconder medidas</button><button class="vb" id="bn">Esconder nomes</button></div>
+<div id="slbox"><span>Mover o corte</span><input type="range" id="sl"><b id="slv"></b></div>
+<div id="cap"></div>
+<h2>Especificação</h2><div class="card"><ul><li><b>As duas portas:</b> marco em tubo 50 × 30 mm (parede 2 mm) chumbado na alvenaria com grapas; folha com quadro em metalon 40 × 40 mm (parede 2 mm) e chapa de aço nº 14 (2 mm).</li><li>3 dobradiças de rolamento reforçadas por porta + pinos antiarrombamento do lado das dobradiças. Sem fechadura: fecham com ferrolho e cadeado; ferrolhos internos em cima e embaixo.</li><li>Pintura: fundo anticorrosivo + acabamento PU ou eletrostático, preto fosco ou grafite.</li><li><b>Porta 1 – frente (fachada): vão 1,00 × 2,30 m.</b> Chapa preta com 5 frisos horizontais (6 painéis) e marco largo preto. Puxador vertical de inox de 80–100 cm (≈ 0,80 a 1,70 m do piso). Ferrolho reforçado de sobrepor para cadeado, por fora, a ~1,05 m, na cor da porta. Sem visor. Abertura pivotante como na foto de referência, ou com dobradiças.</li><li><b>Porta 2 – fundos: vão 1,00 × 2,10 m</b>, a 1,35 m da parede direita da loja. Cega, chapa nº 14 dos dois lados, lisa por fora (não abre por fora). Fecha só por dentro: ferrolho reforçado com cadeado a ~1,05 m e tranca de barra (barra chata ≈ 1,40 m apoiada em 2 suportes U chumbados na parede, a ~1,25 m). É a porta de entrada de equipamentos grandes.</li></ul></div>
+<div class="warn"><b>Medir os vãos no local antes de fabricar.</b> O lado das dobradiças e o sentido de abertura de cada porta devem ser confirmados na obra. As medidas da folha no 3D (≈ 0,89 × 2,24 na frente e ≈ 0,89 × 2,04 nos fundos) são ilustrativas: a folha final depende do marco e das folgas do serralheiro.</div>
+<h2>Desenho cotado</h2><p>O desenho cotado vai junto, em imagem separada (Portas de ferro reforcadas - loja direita.png).</p>
+<p class="sub" style="margin-top:14px">Obra Torres · Av. das Torres, Manaus · contato: Walber</p>
+</main><script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script>const el=document.getElementById('v'),cap=document.getElementById('cap');
+let W=el.clientWidth||360,H=el.clientHeight||480;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);el.appendChild(r.domElement);
+const s=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,W/H,0.05,120);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+s.add(new THREE.HemisphereLight(0xffffff,0x8c8c8c,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(4,8,6);s.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-4,3,-6);s.add(dl2);
+const clip=new THREE.Plane(new THREE.Vector3(-1,0,0),1e6);
+const M={};function mat(c,o){const k=c+'_'+(o||1);if(!M[k])M[k]=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:o!==undefined,opacity:o===undefined?1:o});return M[k]}
+function box(w,h,d,x,y,z,c,o,g){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);(g||s).add(m);return m}
+function cyl(r_,len,x,y,z,ax,c,g){const m=new THREE.Mesh(new THREE.CylinderGeometry(r_,r_,len,16),mat(c));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;(g||s).add(m);return m}
+let TAG=null;const dims=new THREE.Group();s.add(dims);const notes=new THREE.Group();s.add(notes);
+function sprite(txt,x,y,z,col,bg,g,sc){const cv=document.createElement('canvas');const c=cv.getContext('2d');c.font='bold 40px Arial';const w=c.measureText(txt).width+28;cv.width=w;cv.height=60;c.font='bold 40px Arial';c.fillStyle=bg||'rgba(255,255,255,0.94)';c.fillRect(0,0,w,60);c.fillStyle=col||'#185FA5';c.textBaseline='middle';c.fillText(txt,14,32);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,sizeAttenuation:false}));sp.renderOrder=20;const k=(sc||0.034)/60;sp.scale.set(w*k,60*k,1);sp.position.set(x,y,z);sp.userData.v=TAG;(g||notes).add(sp);return sp}
+const dm=new THREE.MeshBasicMaterial({color:0x185FA5,depthTest:false});
+function line(a,b,g){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const L=A.distanceTo(B);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,L,6),dm);m.renderOrder=15;m.position.copy(A.clone().add(B).multiplyScalar(0.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());m.userData.v=TAG;(g||dims).add(m)}
+function dim(a,b,txt,tick){line(a,b);const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const d=B.clone().sub(A).normalize();const t=tick||(Math.abs(d.y)>0.9?[1,0,0]:[0,1,0]);const T=new THREE.Vector3(...t).multiplyScalar(0.03);
+ [A,B].forEach(p=>line([p.x-T.x,p.y-T.y,p.z-T.z],[p.x+T.x,p.y+T.y,p.z+T.z]));const mid=A.clone().add(B).multiplyScalar(0.5);sprite(txt,mid.x,mid.y,mid.z,'#185FA5',undefined,dims)}
+function note(txt,x,y,z){return sprite(txt,x,y,z,'#2C2C2A','rgba(255,248,235,0.95)',notes,0.03)}
+let curView=null;
+function go(k){const v=V[k];curView=k;[dims,notes].forEach(gr=>gr.children.forEach(o=>o.visible=!o.userData.v||o.userData.v.includes(k)));const f=Math.max(1,1.45/cam.aspect);cam.position.set(v.t[0]+(v.p[0]-v.t[0])*f,v.t[1]+(v.p[1]-v.t[1])*f,v.t[2]+(v.p[2]-v.t[2])*f);ctl.target.set(...v.t);ctl.update();cap.textContent=v.c;
+ if(v.cut!==undefined){setCut(true,v.cut)}else if(v.nocut){setCut(false)}
+ document.querySelectorAll('.vb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+const sl=document.getElementById('sl'),bc=document.getElementById('bc'),slv=document.getElementById('slv');
+let cutOn=false;
+function setCut(on,val){cutOn=on;if(val!==undefined)sl.value=val;bc.classList.toggle('on',on);bc.textContent=on?'Tirar corte':'Ligar corte';document.getElementById('slbox').style.display=on?'flex':'none';applyCut()}
+let cutApplied=false;function applyCut(){const v=parseFloat(sl.value);slv.textContent=CUT.fmt(v);if(cutOn!==cutApplied){Object.values(M).forEach(m=>{m.clippingPlanes=cutOn?[clip]:[];m.needsUpdate=true});r.localClippingEnabled=cutOn;cutApplied=cutOn}if(cutOn){clip.normal.set(...CUT.n);clip.constant=CUT.c(v)}}
+sl.oninput=applyCut;bc.onclick=()=>setCut(!cutOn);
+const bd=document.getElementById('bd');bd.onclick=()=>{dims.visible=!dims.visible;bd.textContent=dims.visible?'Esconder medidas':'Mostrar medidas';bd.classList.toggle('on',!dims.visible)};
+const bn=document.getElementById('bn');bn.onclick=()=>{notes.visible=!notes.visible;bn.textContent=notes.visible?'Esconder nomes':'Mostrar nomes';bn.classList.toggle('on',!notes.visible)};
+document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+window.addEventListener('resize',()=>{W=el.clientWidth;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
+function start(k){go(k);(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam)})()}
+
+const BL=0x1B1C1E,BL2=0x2A2B2E,WALL=0xB9B6AE,MAR=0x111111,GRY=0x6B6B6B;
+function wallWithOpening(cx,ow,oh,wh,ww){box((ww-ow)/2,wh,0.14,cx-ow/2-(ww-ow)/4,wh/2,0,WALL);box((ww-ow)/2,wh,0.14,cx+ow/2+(ww-ow)/4,wh/2,0,WALL);box(ow,wh-oh,0.14,cx,oh+(wh-oh)/2,0,WALL);box(ww,0.04,1.2,cx,-0.02,0,0xD8CFBE)}
+function marco(cx,ow,oh){box(0.05,oh,0.03,cx-ow/2+0.025,oh/2,0.055,MAR);box(0.05,oh,0.03,cx+ow/2-0.025,oh/2,0.055,MAR);box(ow,0.05,0.03,cx,oh-0.025,0.055,MAR)}
+function folha(cx,ow,oh,col){const fw=ow-0.11,fh=oh-0.06;const y0=0.005;
+ // quadro 40x40
+ box(0.04,fh,0.04,cx-fw/2+0.02,y0+fh/2,0.03,GRY);box(0.04,fh,0.04,cx+fw/2-0.02,y0+fh/2,0.03,GRY);box(fw,0.04,0.04,cx,y0+0.02,0.03,GRY);box(fw,0.04,0.04,cx,y0+fh-0.02,0.03,GRY);box(fw-0.08,0.04,0.04,cx,y0+fh/2,0.03,GRY);
+ box(fw,fh,0.002,cx,y0+fh/2,0.051,col);return {fw,fh,y0}}
+// ---------- PORTA 1 – FRENTE (x = 0) ----------
+wallWithOpening(0,1.0,2.30,2.8,2.4);marco(0,1.0,2.30);
+const F=folha(0,1.0,2.30,BL);
+for(let k=1;k<=5;k++)box(F.fw-0.04,0.012,0.003,0,F.y0+k*F.fh/6,0.0535,0x050505);
+cyl(0.016,0.90,0.33,1.25,0.098,'y',0xD9D9D9);[0.85,1.65].forEach(y=>cyl(0.008,0.045,0.33,y,0.075,'z',0xD9D9D9));
+box(0.12,0.035,0.012,0.36,1.05,0.058,0x2A2A2A);cyl(0.007,0.09,0.43,1.05,0.064,'x',0x3A3A3A);box(0.03,0.05,0.012,0.485,1.05,0.072,0x2A2A2A);box(0.035,0.04,0.016,0.47,1.0,0.085,0xC9A227);
+[0.15,2.1].forEach(y=>{box(0.03,0.1,0.012,0.38,y,0.005,0x444444)});
+[0.30,1.14,1.98].forEach(y=>cyl(0.013,0.12,-0.45,y,0.055,'y',0x8A8A8A));
+[0.7,1.6].forEach(y=>cyl(0.006,0.03,-0.44,y,0.03,'x',0xBBBBBB));
+// ---------- PORTA 2 – FUNDOS (x = 3) ----------
+const X2=3;wallWithOpening(X2,1.0,2.10,2.8,2.4);marco(X2,1.0,2.10);
+const F2=folha(X2,1.0,2.10,BL2);box(F2.fw,F2.fh,0.002,X2,F2.y0+F2.fh/2,0.009,BL2);
+box(0.12,0.035,0.012,X2+0.36,1.05,0.002,0x2A2A2A);cyl(0.007,0.09,X2+0.43,1.05,-0.004,'x',0x3A3A3A);box(0.03,0.05,0.012,X2+0.485,1.05,-0.01,0x2A2A2A);box(0.035,0.04,0.016,X2+0.47,1.0,-0.02,0xC9A227);
+[0.15,1.95].forEach(y=>box(0.03,0.1,0.012,X2+0.38,y,0.002,0x444444));
+// tranca de barra (por dentro = -z)
+[X2-0.62,X2+0.62].forEach(x=>{box(0.06,0.10,0.012,x,1.25,-0.076,0x3A3A3A);box(0.06,0.012,0.07,x,1.20,-0.11,0x3A3A3A);box(0.06,0.10,0.012,x,1.25,-0.145,0x3A3A3A)});
+box(1.40,0.08,0.012,X2,1.25,-0.11,0x555555);
+[0.30,1.04,1.78].forEach(y=>cyl(0.013,0.12,X2-0.45,y,-0.002,'y',0x8A8A8A));
+// medidas e nomes por vista
+TAG=['ambas'];
+dim([-0.5,2.55,0.12],[0.5,2.55,0.12],'vão 1,00');dim([-0.75,0,0.12],[-0.75,2.30,0.12],'vão 2,30');
+dim([X2-0.5,2.35,0.12],[X2+0.5,2.35,0.12],'vão 1,00');dim([X2-0.75,0,0.12],[X2-0.75,2.10,0.12],'vão 2,10');
+note('PORTA 1 – FRENTE (fachada)',0,2.95,0.1);note('PORTA 2 – FUNDOS (cega)',X2,2.95,0.1);
+TAG=['f_fora'];
+dim([-0.5,2.42,0.12],[0.5,2.42,0.12],'vão 1,00');dim([-0.62,0,0.12],[-0.62,2.30,0.12],'vão 2,30');
+dim([0.58,0.80,0.14],[0.58,1.70,0.14],'puxador 0,80–1,70',[0,0,1]);dim([0.70,0,0.14],[0.70,1.05,0.14],'ferrolho 1,05',[0,0,1]);
+dim([-0.36,F.y0+F.fh/6,0.08],[-0.36,F.y0+2*F.fh/6,0.08],'frisos ≈ 0,37',[0,0,1]);
+note('marco 50×30',-0.47,2.18,0.12);note('chapa nº 14 preta, 5 frisos',0.05,0.25,0.12);note('puxador vertical inox',0.33,1.82,0.15);note('ferrolho p/ cadeado (por fora)',0.3,0.93,0.2);note('3 dobradiças + pinos',-0.45,0.42,0.15);
+TAG=['f_dentro'];
+note('quadro metalon 40×40',0,1.65,-0.1);note('ferrolhos em cima e embaixo',0.3,2.0,-0.1);
+TAG=['b_fora'];
+dim([X2-0.5,2.22,0.12],[X2+0.5,2.22,0.12],'vão 1,00');dim([X2-0.62,0,0.12],[X2-0.62,2.10,0.12],'vão 2,10');
+note('lisa por fora · sem puxador',X2,1.3,0.15);note('marco 50×30',X2-0.47,1.98,0.12);
+TAG=['b_dentro'];
+dim([X2-0.7,1.4,-0.2],[X2+0.7,1.4,-0.2],'barra ≈ 1,40',[0,1,0]);dim([X2+0.85,0,-0.15],[X2+0.85,1.25,-0.15],'1,25',[0,0,1]);dim([X2+0.72,0,-0.05],[X2+0.72,1.05,-0.05],'ferrolho 1,05',[0,0,1]);
+note('ferrolho + cadeado',X2+0.35,0.88,-0.2);note('suporte U chumbado',X2-0.62,1.05,-0.2);note('chapa nº 14 também por dentro',X2,0.45,-0.1);
+TAG=['corte'];
+dim([X2+0.62,1.0,-0.07],[X2+0.62,1.0,0.07],'parede 0,14',[1,0,0]);dim([-0.5,1.0,0.12],[0.5,1.0,0.12],'vão 1,00',[0,0,1]);
+note('marco 50×30',-0.47,1.0,0.16);note('folha: quadro 40×40 + chapa',0.1,1.0,-0.15);note('chapa dos dois lados',X2,1.0,-0.15);
+TAG=null;
+const V={
+ambas:{p:[1.5,1.6,6.2],t:[1.5,1.2,0],nocut:1,c:'As duas portas vistas de fora, com o vão na parede de bloco (14 cm). Medidas do vão: frente 1,00 × 2,30 m; fundos 1,00 × 2,10 m (a 1,35 m da parede direita da loja). Medir no local antes de fabricar.'},
+f_fora:{p:[0.2,1.3,2.9],t:[0,1.15,0],nocut:1,c:'Porta da frente, de fora: chapa nº 14 preta com 5 frisos horizontais, marco largo, puxador vertical de inox (0,80–1,70 m) e ferrolho porta-cadeado discreto na cor da porta. Sem visor e sem fechadura. Pivotante (como na foto) ou com dobradiças.'},
+f_dentro:{p:[0.1,1.3,-2.9],t:[0,1.15,0],nocut:1,c:'Porta da frente, por dentro: quadro em metalon 40 × 40 e ferrolhos de sobrepor em cima e embaixo.'},
+b_fora:{p:[X2+0.2,1.2,2.9],t:[X2,1.05,0],nocut:1,c:'Porta dos fundos, de fora: cega e lisa (chapa nº 14), sem puxador nem fechadura — não abre por fora.'},
+b_dentro:{p:[X2+0.1,1.25,-2.9],t:[X2,1.05,0],nocut:1,c:'Porta dos fundos, por dentro: chapa nº 14 também por dentro, ferrolho reforçado com cadeado, ferrolhos em cima e embaixo e tranca de barra apoiada em 2 suportes U chumbados na parede.'},
+corte:{p:[0.1,2.7,0.9],t:[0,0.95,0],cut:1.05,c:'Corte horizontal na altura do ferrolho (1,05 m): aparecem a parede de 14 cm, o marco 50 × 30, a folha com quadro 40 × 40 e a chapa. Mova a barra para cortar em outras alturas; gire a tela para ver a porta dos fundos.'}};
+const CUT={n:[0,-1,0],c:v=>v,fmt:v=>'corte na altura de '+v.toFixed(2).replace('.',',')+' m'};
+sl.min=0.05;sl.max=2.6;sl.step=0.01;sl.value=1.05;
+start('ambas');
+</script></body></html>

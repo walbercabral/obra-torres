@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obra Torres - Piso da entrada 3D</title>
+<style>
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2C2C2A;background:#F7F6F2;line-height:1.5}
+main{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}.sub{color:#5F5E5A;margin:0 0 12px}
+#v{width:100%;height:480px;border-radius:12px;overflow:hidden;background:#ECEAE3;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vb{padding:8px 14px;border:1px solid #B4B2A9;border-radius:8px;background:#fff;color:#2C2C2A;font-size:14px;cursor:pointer}
+.vb.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+#cap{background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:10px 14px;font-size:14px;min-height:44px}
+.card{background:#fff;border:1px solid #E0DED6;border-radius:12px;padding:14px 16px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #EEE;text-align:left}td.n{text-align:right;white-space:nowrap}
+.warn{background:#FAEEDA;border-color:#EF9F27;color:#633806}
+h2{font-size:17px;margin:18px 0 6px}
+</style></head><body><main>
+<h1>Obra Torres – Piso de concreto da entrada</h1>
+<p class="sub">Primeira etapa do piso: calçada de 1,40 m + 4,10 m dentro do terreno até o portão = 5,50 m a partir da rua. Estudo ilustrativo.</p>
+<div id="v"></div>
+<div class="bar">
+<button class="vb on" data-v="iso">3D</button>
+<button class="vb" data-v="cima">De cima (medidas)</button>
+<button class="vb" data-v="corte">Corte (camadas)</button>
+<button class="vb" data-v="rua">Da rua</button>
+<button class="vb" id="gt">Tirar portão</button>
+</div>
+<div id="cap"></div>
+
+<h2>Medidas</h2>
+<div class="card"><table>
+<tr><th>Parte</th><th>Medida</th><th style="text-align:right">Área</th></tr>
+<tr><td>Calçada (do meio-fio ao alinhamento)</td><td>9,00 × 1,40 m</td><td class="n">12,6 m²</td></tr>
+<tr><td>Piso dentro do terreno, até o portão (entrada de 7 m)</td><td>7,00 × 4,10 m</td><td class="n">28,7 m²</td></tr>
+<tr><td><b>Total desta etapa</b></td><td>5,50 m da rua até o portão</td><td class="n"><b>41,3 m²</b></td></tr>
+<tr><td>Sobra recomendada depois do portão (para as buchas ficarem no meio do concreto)</td><td>7,00 × 0,30 m</td><td class="n">2,1 m²</td></tr>
+</table></div>
+
+<h2>Sugestão de execução (confirmar com o construtor)</h2>
+<div class="card"><table>
+<tr><td>Concreto</td><td><b>5 cm (definido)</b>, com tela soldada Q-92. Fazer juntas e cura bem feita: com 5 cm o piso é sensível a trincas onde os carros manobram.</td></tr>
+<tr><td>Base</td><td>Solo bem compactado + 5 cm de seixo.</td></tr>
+<tr><td>Caimento</td><td>≈ 1% para a rua (≈ 4 cm nos 4,10 m), para a água não empoçar no portão.</td></tr>
+<tr><td>Juntas</td><td>Uma junta na linha do alinhamento (entre calçada e terreno) e outra no meio do piso.</td></tr>
+<tr><td>Buchas do portão</td><td>12 buchas de metalon 40 × 40 × 15 cm, alinhadas na linha do portão, deixadas no concreto fresco (de preferência com o serralheiro marcando com os módulos prontos ou com um gabarito).</td></tr>
+<tr><td>Material (5 cm, ≈ 43 m²)</td><td>≈ 2,3 m³ de concreto: 16 sacos de cimento, 1,2 m³ de areia, 2 m³ de seixo (traço 1 : 2 : 3), 5 painéis de tela Q-92. Base: +2,2 m³ de seixo, se fizer.</td></tr>
+</table></div>
+<div class="card warn">A calçada e o rebaixo do meio-fio para a entrada dos carros seguem regras da Prefeitura de Manaus (largura, rampa, piso antiderrapante). Vale confirmar antes de concretar. Medir no local: o vão de 7,00 m e o nível da rua.</div>
+</main>
+<script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const el=document.getElementById('v'),cap=document.getElementById('cap');
+let W=el.clientWidth,H=el.clientHeight;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);el.appendChild(r.domElement);
+const s=new THREE.Scene();const cam=new THREE.PerspectiveCamera(40,W/H,0.1,300);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+s.add(new THREE.HemisphereLight(0xffffff,0x888888,0.85));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(-8,14,10);s.add(dl);
+function mat(c,o){return new THREE.MeshLambertMaterial({color:c,transparent:o!==undefined,opacity:o===undefined?1:o})}
+function box(w,h,d,x,y,z,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);s.add(m);return m}
+// z=0 alinhamento; +z rua; -z dentro do terreno. x: -4 (esq) .. 5 (dir)
+// solo (com espessura para o corte)
+box(9,0.6,14,0.5,-0.45,-7-0.0,0x8A6A4A);          // terra do terreno (abaixo)
+box(9,0.03,10,0.5,-0.15+0.015,-9.4,0xA07E58);      // terra do pátio sem piso (superfície)
+// camadas do piso dentro do terreno (x -4..3, z -4.10..0)
+const piso=[];
+piso.push(box(7,0.05,4.1,-0.5,-0.075,-2.05,0x9C998F));  // base
+piso.push(box(7,0.05,4.1,-0.5,-0.025,-2.05,0xC9C6BE));   // concreto 5 cm
+const extra=box(7,0.10,0.3,-0.5,-0.05,-4.25,0xE3C98A);  // sobra recomendada
+box(7,0.05,0.3,-0.5,-0.125,-4.25,0x9C998F);
+// faixa do poste (x 3..5) — a definir
+box(2,0.03,4.1,4,-0.135,-2.05,0xA07E58);
+// calçada (z 0..1.40) em toda a largura do terreno
+box(9,0.05,1.4,0.5,-0.125,0.7,0x9C998F);
+box(9,0.10,1.4,0.5,-0.05,0.7,0xD8D4CA);
+// meio-fio e rua
+box(9,0.30,0.12,0.5,-0.12,1.46,0xBFBBB2);
+box(30,0.1,10,0.5,-0.32,6.52,0x3A3D40);
+for(let x=-12;x<14;x+=4)box(2,0.01,0.15,x,-0.265,7,0xF2F0EA);
+// vizinhos (calçada ao lado)
+box(10,0.1,1.4,-9,-0.05,0.7,0xCFCBC2);box(10,0.1,1.4,10,-0.05,0.7,0xCFCBC2);
+// muros
+const muroE=box(0.15,3.2,10,-4.08,1.6-0.15,-5,0xC9C3B6);
+const muroD=box(0.15,2.5,10,5.08,1.25-0.15,-5,0xD9D4C8);
+box(0.15,2.1,4.1,3.0,1.05-0.1,-2.05,0xD9D4C8);       // muro do poste
+const poste=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,9,12),mat(0xB9B5AC));poste.position.set(4.2,4.5,-0.6);s.add(poste);
+// portão e buchas
+const gz=-4.1,gx0=-4,gap=0.06,mw=(7-5*gap)/6;const gate=new THREE.Group();s.add(gate);
+const gm=new THREE.MeshLambertMaterial({color:0x1A1A1A});
+function gb(w,h,d,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gm);m.position.set(x,y,z);gate.add(m)}
+const buchas=[];
+for(let i=0;i<6;i++){const cx=gx0+mw/2+i*(mw+gap),y0=0.1,hh=2.0;
+ [-mw/2+0.015,mw/2-0.015].forEach(dx=>{gb(0.03,hh+0.1,0.03,cx+dx,(hh+0.1)/2,gz);
+   buchas.push(box(0.06,0.16,0.06,cx+dx,-0.07,gz,0xD85A30))});
+ gb(mw,0.03,0.03,cx,y0+0.015,gz);gb(mw,0.03,0.03,cx,y0+hh-0.015,gz);gb(mw,0.03,0.03,cx,y0+1.0,gz);
+ for(let k=1;k<=7;k++)gb(0.02,hh-0.06,0.02,cx-mw/2+0.03+k*(mw-0.06)/8,y0+hh/2,gz)}
+// textos e cotas
+function label(txt,x,y,z,sc,col,bg){const cv=document.createElement('canvas');const c=cv.getContext('2d');c.font='bold 44px Arial';
+ const w=c.measureText(txt).width+36;cv.width=w;cv.height=70;c.font='bold 44px Arial';
+ if(bg!==false){c.fillStyle='rgba(255,255,255,0.92)';c.fillRect(0,0,w,70)}
+ c.fillStyle=col||'#185FA5';c.textBaseline='middle';c.fillText(txt,18,37);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,sizeAttenuation:false}));sp.renderOrder=10;
+ const k=0.045*(sc||0.45)/0.45/70;sp.scale.set(w*k,70*k,1);sp.position.set(x,y,z);s.add(sp);(cur||[]).push(sp);return sp}
+let cur=null;const mainL=[],corteL=[],minorL=[];
+const blue=0x185FA5;
+function dimZ(x,z1,z2,y){box(0.04,0.02,Math.abs(z2-z1),x,y,(z1+z2)/2,blue);box(0.3,0.02,0.04,x,y,z1,blue);box(0.3,0.02,0.04,x,y,z2,blue)}
+function dimX(z,x1,x2,y){box(Math.abs(x2-x1),0.02,0.04,(x1+x2)/2,y,z,blue);box(0.04,0.02,0.3,x1,y,z,blue);box(0.04,0.02,0.3,x2,y,z,blue)}
+cur=mainL;dimZ(-2.6,0,1.4,0.06);label('Calçada 1,40 m',-2.6,0.5,0.7);
+dimZ(-2.6,-4.1,0,0.06);label('Piso 4,10 m até o portão',-2.6,0.5,-2.05);
+dimZ(-5.2,-4.1,1.46,0.06);label('5,50 m da rua ao portão',-5.2,0.9,-1.3,0.55,'#A32D2D');
+dimX(-3.2,-4,3,0.06);label('Entrada 7,00 m',-0.5,0.45,-3.2);
+dimX(2.3,-4,5,0.06);label('Terreno 9,00 m',0.5,0.45,2.3);
+cur=minorL;label('+0,30 m recomendado (buchas)',-0.5,0.35,-4.75,0.38,'#8A5A00');
+label('Buchas 40×40 na linha do portão',-0.5,2.6,-4.1,0.4,'#B5532A');
+label('Pátio: piso numa próxima etapa',-0.5,0.5,-8,0.45,'#5F5E5A');
+label('Muro do poste',3.0,2.5,-2.0,0.4,'#2C2C2A');
+label('Faixa do poste (a definir)',4.0,0.4,-3.3,0.32,'#5F5E5A');
+cur=mainL;label('Av. das Torres',0.5,0.3,5,0.6,'#FFFFFF',false);
+cur=corteL;label('concreto 5 cm (com tela)',-4.4,0.45,-1.0,0.36,'#2C2C2A');label('base de seixo 5 cm',-4.4,-0.13,-2.6,0.36,'#2C2C2A');label('solo compactado',-4.4,-0.55,-1.6,0.36,'#2C2C2A');label('meio-fio',-4.4,0.45,1.3,0.36,'#2C2C2A');label('4,10 m',-4.4,1.0,-2.05,0.42);label('1,40 m',-4.4,1.0,0.7,0.42);label('portão',-4.4,2.4,-4.1,0.36,'#2C2C2A');label('caimento ≈ 1% para a rua →',-4.4,1.5,-1.5,0.34,'#5F5E5A');cur=null;
+corteL.forEach(l=>l.visible=false);
+const V={
+iso:{p:[-7.5,6.5,7.5],t:[0,0,-1.5],c:'Primeira etapa: calçada de 1,40 m + 4,10 m de piso de concreto até o portão (5,50 m a partir da rua). O resto do pátio fica para depois. Em laranja, as 12 buchas na linha do portão; em amarelo, a sobra recomendada de 30 cm depois do portão.'},
+cima:{p:[-0.4,13.5,-1.2],t:[-0.4,0,-1.2],c:'De cima: entrada de 7,00 m (do muro da esquerda ao muro do poste) × 4,10 m até o portão, mais a calçada de 1,40 m em toda a frente de 9,00 m. Área desta etapa: ≈ 41 m².'},
+corte:{p:[-9,0.7,-1.3],t:[0,0.2,-1.3],c:'Corte de lado (muro da esquerda escondido): concreto de 5 cm com tela, sobre 5 cm de seixo e solo compactado, com ≈ 1% de caimento para a rua. As buchas ficam chumbadas no concreto.'},
+rua:{p:[1,1.7,9],t:[0,1,-3],c:'Vista da rua: calçada, piso até o portão e o portão de 6 módulos encostado no muro do poste.'}};
+function go(k){const v=V[k];cam.position.set(...v.p);ctl.target.set(...v.t);ctl.update();cap.textContent=v.c;
+ muroE.visible=k!=='corte';corteL.forEach(l=>l.visible=k==='corte');mainL.forEach(l=>l.visible=k!=='corte'&&k!=='rua');minorL.forEach(l=>l.visible=k==='iso'||k==='cima');
+ document.querySelectorAll('.vb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const gt=document.getElementById('gt');gt.onclick=()=>{gate.visible=!gate.visible;gt.textContent=gate.visible?'Tirar portão':'Pôr portão';gt.classList.toggle('on',!gate.visible)};
+go('iso');
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam)})();
+window.addEventListener('resize',()=>{W=el.clientWidth;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
+</script></body></html>
