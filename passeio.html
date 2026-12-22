@@ -29,7 +29,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <div class="bar" id="wk" style="display:none">
 <div class="lb">Ir direto para:</div>
 <button class="vb" data-s="avenida">Calçada</button><button class="vb" data-s="patio">Pátio</button><button class="vb" data-s="corredor">Corredor</button><button class="vb" data-s="lateral">Porta lateral</button><button class="vb" data-s="atend">Atendimento</button><button class="vb" data-s="cozinha">Cozinha</button><button class="vb" data-s="fundos">Fundos</button><button class="vb" data-s="banh">Banheiros</button>
-<button class="vb" data-s="pmesa">Mesa do atendimento</button><button class="vb" data-s="pporta">Porta lateral (dentro)</button><button class="vb" id="bx">✕ Sair do passeio</button>
+<button class="vb" data-s="cgate">Portão do corredor</button><button class="vb" data-s="pmesa">Mesa do atendimento</button><button class="vb" data-s="pporta">Porta lateral (dentro)</button><button class="vb" id="bx">✕ Sair do passeio</button>
 </div>
 <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Ajustar parede interna (testes)</summary><div class="card" id="pwc" style="margin:8px 0">
 <b>Parede interna da Loja 2</b> <span style="color:#888780;font-size:12px">(medida da face de fora da frente)</span>
@@ -51,7 +51,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
 <li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
 <li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
-<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 6 basculantes; portão preto com tela e dentes anti-escalada.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
+<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 6 basculantes; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para o lado da rua; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto, encostado no muro.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
 <span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
 </main>
 <script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script>
@@ -399,6 +399,23 @@ box(0.2,0.42,0.2,3.72,0.1+0.21,3.85,0x1A1A1A);   // gabinete embaixo da mesa
 // pedidos em montagem
 [[3.45,2.35,0xB08850],[3.5,2.62,0xEFEFEF],[3.4,2.85,0xB08850]].forEach(([x,z,c])=>box(0.26,0.22,0.2,x,0.85+0.11,z,c));
 
+// ===== PORTÃO DO CORREDOR (nota 22/12): 10 cm antes da porta lateral, 2,00 m, tela + dentes, dobradiças no muro do posto, abre para a rua =====
+const CG=new THREE.Group();CG.position.set(4.985,0,1.96);s.add(CG);
+{const gm=new THREE.MeshLambertMaterial({color:0x1A1A1A});const W=0.95,H=2.0,y0=0.05;
+ const gb=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gm);m.position.set(x,y,z);CG.add(m)};
+ gb(0.03,H,0.03,-0.02,y0+H/2,0);gb(0.03,H,0.03,-W+0.015,y0+H/2,0);gb(W,0.03,0.03,-W/2,y0+0.015,0);gb(W,0.03,0.03,-W/2,y0+H-0.015,0);gb(W,0.03,0.03,-W/2,y0+H/2,0);
+ const xa=-W+0.03,xb=-0.035,ya=y0+0.03,yb=y0+H-0.03,nx=Math.round((xb-xa)/0.15),ny=Math.round((yb-ya)/0.15);
+ for(let k=0;k<=nx;k++)gb(0.0045,yb-ya,0.0045,xa+k*(xb-xa)/nx,(ya+yb)/2,0.012);
+ for(let k=0;k<=ny;k++)gb(xb-xa,0.0045,0.0045,(xa+xb)/2,ya+k*(yb-ya)/ny,0.016);
+ const L=W-0.02,p=L/Math.round(L/0.09),b=0.03,h=0.12,ts=new THREE.Shape();ts.moveTo(0,0);
+ for(let u=0;u<L-1e-6;u+=p){ts.lineTo(u,b);ts.lineTo(u+0.15*p,h);ts.lineTo(u+0.3*p,b+0.45*(h-b));ts.lineTo(u+0.45*p,h);ts.lineTo(u+0.62*p,b)}
+ ts.lineTo(L,b);ts.lineTo(L,0);ts.lineTo(0,0);const tm=new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:0.003,bevelEnabled:false}),gm);tm.position.set(-W+0.01,y0+H,-0.0015);CG.add(tm);
+ // ferrolho do lado dos fundos (face de trás) + porta-cadeado acessível pelo lado da rua
+ const fm=new THREE.MeshLambertMaterial({color:0x8A8A8A});const f1=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.04,0.02),fm);f1.position.set(-W+0.1,1.05,-0.025);CG.add(f1);
+ const f2=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.07,0.02),new THREE.MeshLambertMaterial({color:0xC9A227}));f2.position.set(-W+0.05,1.15,0.03);CG.add(f2);}
+// batente no galpão
+box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
+
 // ===== PAREDE INTERNA AJUSTÁVEL (22/12) =====
 const PW={d:3.00,e:0.80,w:1.00,sw:'at',pp:true,ppe:1.89,ppw:1.00,pph:0.50,pps:1.00};const pwG=new THREE.Group();s.add(pwG);const pwMat=mat(0xE8833A);const swMat=new THREE.MeshBasicMaterial({color:0xE8833A,transparent:true,opacity:0.22,side:THREE.DoubleSide});
 function fmt(v){return v.toFixed(2).replace('.',',')}
@@ -451,6 +468,7 @@ const STOPS={
  atend:{p:[0.9,3.0],y:-Math.PI*0.5,t:'Atendimento da Loja 2: boqueta na parede do corredor, freezers na frente fechada. A porta lateral agora entra pela cozinha.'},
  cozinha:{p:[1.9,0.6],y:0,t:'Cozinha da Loja 2, olhando para os fundos: bancadas, chapa e fogão à direita (parede do corredor), pia de lavagem e freezer à esquerda, porta dos fundos de 1,00 m.'},
  fundos:{p:[-0.6,-6.4],y:-Math.PI*0.5,t:'Calçada coberta dos fundos, de costas para os banheiros: porta da Loja 2 (1,00 m) à direita, muro em L no fim do corredor à frente.'},
+ cgate:{p:[4.45,4.4],y:0,t:'No corredor, olhando para o portão do corredor (aberto, encostado no muro do posto) e a porta lateral logo depois.'},
  corredor:{p:[4.5,-1.5],y:Math.PI,t:'Corredor de 1 m, olhando para a frente: por aqui entram os equipamentos e o cliente chega à porta lateral.'},
  pmesa:{p:[1.35,2.3],y:-1.85,t:'Mesa do atendimento: uma pessoa no computador e outra montando os pedidos junto à boqueta (1,20 × 0,30, peitoril a 1,00 m).'},
  pfrente:{p:[2.0,4.5],y:0,t:'No atendimento, de frente para a parede interna.'},
@@ -461,14 +479,14 @@ const STOPS={
 const stopNames={avenida:'Calçada',patio:'Pátio',corredor:'Corredor',lateral:'Porta lateral',atend:'Atendimento',cozinha:'Cozinha',fundos:'Fundos',banh:'Banheiros'};
 function enterWalk(k){const st=STOPS[k||'avenida'];frame.visible=true;
  if(!walk.on){walk.on=true;ctl.enabled=false;sprites.forEach(sp=>sp.visible=false);
-  roof.visible=true;mods.forEach((m,i)=>m.visible=!(i===2||i===3));pFundos.rotation.y=Math.PI/2;pFundos.position.set(2.63,1.075,-5.55);
+  roof.visible=true;mods.forEach((m,i)=>m.visible=!(i===2||i===3));CG.rotation.y=Math.PI/2;pFundos.rotation.y=Math.PI/2;pFundos.position.set(2.63,1.075,-5.55);
   pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.65,1.05,-6.35+0.0);cars.forEach(c=>c.visible=true);buildSolids();
   document.getElementById('wk').style.display='flex';document.getElementById('pad').style.display='grid';document.getElementById('vw').style.display='none'}
  cam.fov=65;cam.updateProjectionMatrix();
  cam.position.set(st.p[0],EYE+(st.p[1]<5.2&&st.p[1]>-5&&st.p[0]<3.9?0.1:0),st.p[1]);walk.yaw=st.y;walk.pitch=-0.05;setCam();cap.textContent=st.t;
  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k))}
 function exitWalk(){frame.visible=true;walk.on=false;ctl.enabled=true;sprites.forEach(sp=>sp.visible=true);cam.fov=40;cam.updateProjectionMatrix();
- pFundos.rotation.y=0;pFundos.position.set(2.15,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-6);mods.forEach(m=>m.visible=true);
+ pFundos.rotation.y=0;pFundos.position.set(2.15,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-6);mods.forEach(m=>m.visible=true);CG.rotation.y=0;
  document.getElementById('wk').style.display='none';document.getElementById('pad').style.display='none';document.getElementById('vw').style.display='flex';go('terreno')}
 // arrastar para olhar
 let drag=null;
