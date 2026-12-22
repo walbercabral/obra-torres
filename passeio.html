@@ -11,9 +11,14 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 .card{background:#fff;border:1px solid #E0DED6;border-radius:12px;padding:10px 14px;font-size:14px}li{margin:2px 0}
 </style></head><body><main>
 <h1>Obra Torres – passeio 3D</h1>
-<p class="sub">Terreno inteiro com as definições até 22/12. Toque em <b>Passear</b>: arraste a tela para olhar em volta e segure as setas para andar.</p>
+<p class="sub">Terreno inteiro com as definições até 22/12. Arraste a tela para olhar e segure as setas para andar; use “Ir direto para” para pular de lugar. Toque em <b>📝 Anotar aqui</b> para mandar o que quiser mudar.</p>
 <div id="wrap"><div id="v"></div>
+<button id="bn" style="position:absolute;right:10px;top:10px;border:0;border-radius:12px;background:#0F6E56;color:#fff;font-size:15px;font-weight:600;padding:10px 14px">📝 Anotar aqui</button>
 <div id="pad" style="display:none"><span></span><button data-m="f">▲</button><span></span><button data-m="l">⟲</button><button data-m="b">▼</button><button data-m="r">⟳</button></div></div>
+<div id="nbox" class="card" style="display:none;margin:8px 0;border-color:#0F6E56">
+<div style="font-size:13px;color:#5F5E5A" id="nwhere"></div>
+<textarea id="ntxt" rows="3" style="width:100%;font-size:16px;margin:6px 0;border:1px solid #B4B2A9;border-radius:8px;padding:8px" placeholder="Escreva (ou use o microfone do teclado) o que você quer aqui…"></textarea>
+<div class="bar" style="margin:0"><button class="vb go" id="nsave">Salvar e mandar pro Tuca</button><button class="vb" id="ncancel">Cancelar</button></div></div>
 <div id="cap"></div>
 <div class="bar" id="vw">
 <button class="vb go" id="bw">🚶 Passear</button>
@@ -24,14 +29,29 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <div class="bar" id="wk" style="display:none">
 <div class="lb">Ir direto para:</div>
 <button class="vb" data-s="avenida">Calçada</button><button class="vb" data-s="patio">Pátio</button><button class="vb" data-s="corredor">Corredor</button><button class="vb" data-s="lateral">Porta lateral</button><button class="vb" data-s="atend">Atendimento</button><button class="vb" data-s="cozinha">Cozinha</button><button class="vb" data-s="fundos">Fundos</button><button class="vb" data-s="banh">Banheiros</button>
-<button class="vb" id="bx">✕ Sair do passeio</button>
+<button class="vb" data-s="pmesa">Mesa do atendimento</button><button class="vb" data-s="pporta">Porta lateral (dentro)</button><button class="vb" id="bx">✕ Sair do passeio</button>
 </div>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">Ajustar parede interna (testes)</summary><div class="card" id="pwc" style="margin:8px 0">
+<b>Parede interna da Loja 2</b> <span style="color:#888780;font-size:12px">(medida da face de fora da frente)</span>
+<div id="pwv" style="margin:6px 0"></div>
+<label>Distância da frente</label><input type="range" id="sd" min="1.50" max="6.50" step="0.05" value="3.00" style="width:100%">
+<label>Porta: distância da parede esquerda (divisória com a Loja 1)</label><input type="range" id="so" min="0" max="2.59" step="0.05" value="0.80" style="width:100%">
+<label><input type="checkbox" id="ppc" checked> Passa-prato 1,00 × 0,50 (peitoril a 1,00 m) — distância da divisória</label><input type="range" id="spp" min="0" max="2.59" step="0.05" value="1.89" style="width:100%">
+<div class="bar"><span style="align-self:center">Largura da porta:</span><button class="vb" data-w="0.80">0,80</button><button class="vb" data-w="0.90">0,90</button><button class="vb on" data-w="1.00">1,00</button>
+<span style="align-self:center;margin-left:8px">Abre para:</span><button class="vb" data-sw="coz">cozinha</button><button class="vb on" data-sw="at">atendimento</button></div>
+<div id="pws" style="font-weight:600"></div>
+<div class="bar"><button class="vb" data-s="pmesa">Ver a mesa</button><button class="vb" data-s="pfrente">Ver do atendimento</button><button class="vb" data-s="pporta">Ver a porta</button><button class="vb" data-s="pfundo">Ver da cozinha</button><button class="vb" id="pcima">Ver de cima</button></div>
+</div>
+</details>
+<div class="card" style="margin:8px 0"><b>Suas anotações</b> <span id="nst" style="font-size:12px;color:#888780"></span>
+<ol id="nlist" style="padding-left:20px;margin:6px 0"></ol>
+<div style="font-size:12px;color:#888780">Cada anotação guarda o texto, o lugar onde você estava, para onde olhava e a posição da parede naquele momento. O Tuca lê direto daqui; é só falar "li as notas?" no chat.</div></div>
 <div class="card"><b>O que está neste 3D</b><ul style="padding-left:18px;margin:6px 0">
-<li>Loja 2 com a <b>frente fechada</b> e <b>porta lateral de 0,80 × 2,10</b> no corredor, de 0,10 a 0,90 m da frente (posição A, a única que não bate em equipamento). Boqueta na mesma parede.</li>
+<li>Loja 2 com a <b>frente fechada</b> e <b>porta lateral de 1,00 × 2,10</b> no corredor, colada na parede interna do lado da cozinha, abrindo para fora. Boqueta na mesma parede, no atendimento.</li>
 <li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
 <li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
 <li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
-<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
+<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 6 basculantes; portão preto com tela e dentes anti-escalada.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
 <span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
 </main>
 <script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script>
@@ -57,12 +77,11 @@ box(8,0.1,10,0,0.05,0,0xB4B2A9);
 {const L=10.0,drop=0.13,sl=new THREE.Mesh(new THREE.BoxGeometry(1,0.06,L),mat(0xDAD6CC));sl.position.set(4.5,0.03-drop/2-0.03,0);sl.rotation.x=-Math.atan(drop/L);s.add(sl);}
 const wall=0xE8E4DA;
 box(0.15,4,10,-3.925,2,0,wall);
-(function(){const zs=[[-5,1.7,0,3.4],[1.7,2.4,0,3.4],[2.4,3.2,0,1.10],[2.4,3.2,1.40,3.4],[3.2,3.96,0,3.4],[3.96,4.76,2.10,3.4],[4.76,5,0,3.4]];
- zs.forEach(([a,b,y1,y2])=>box(0.15,y2-y1,b-a,3.925,(y1+y2)/2,(a+b)/2,wall));
- box(0.8,2.1,0.04,3.86-0.4,1.05,4.74,0x2B2D30);      // folha aberta 90° para dentro
- box(0.05,0.03,0.9,3.85,0.83+0.3,2.8,0x9C978D);   // peitoril da boqueta
+(function(){  // parede do corredor: montada em buildWall() (porta lateral acompanha a parede interna)
+ box(0.30,0.03,1.3,3.72,1.115,2.8,0x3A3A3C);   // granito da boqueta (para dentro)   // peitoril da boqueta
 })();
-const sh=new THREE.Shape();sh.moveTo(-4,0);sh.lineTo(4,0);sh.lineTo(4,3.4);sh.lineTo(-4,4.0);sh.lineTo(-4,0);
+const sh=new THREE.Shape();sh.moveTo(-4,0);sh.lineTo(-3.85,0);sh.lineTo(-3.85,2.2);sh.lineTo(-3.15,2.2);sh.lineTo(-3.15,0);sh.lineTo(1.65,0);sh.lineTo(1.65,2.2);sh.lineTo(2.65,2.2);sh.lineTo(2.65,0);sh.lineTo(4,0);sh.lineTo(4,3.4);sh.lineTo(-4,4.0);sh.lineTo(-4,0);
+[[0.55,1.35],[2.9,3.7]].forEach(([a,b])=>{const h=new THREE.Path();h.moveTo(a,2.6);h.lineTo(b,2.6);h.lineTo(b,3.0);h.lineTo(a,3.0);h.lineTo(a,2.6);sh.holes.push(h);box(b-a,0.4,0.02,(a+b)/2,2.8,-4.93,0x9CC3D5,0.45)});
 const bw=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.15,bevelEnabled:false}),mat(wall));bw.position.z=-5;s.add(bw);
 // ---- Fachada: duas lojas ----
 const fac=0xDAD5CB, FH=4.05, fz=5.1;
@@ -95,6 +114,7 @@ for(let i=0;i<7;i++){const z=-4.8+i*1.6;bar(-4,yAt(-4)-0.13,4.35,yAt(4.35)-0.13,
 // terças ao longo dos 10 m (estimativa)
 for(let i=0;i<7;i++){const x=-3.7+i*7.4/6;const m=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.075,10),steel);m.position.set(x,yAt(x)-0.05,0);m.rotation.z=-ang;frame.add(m)}
 const roof=new THREE.Group();s.add(roof);
+{const fr=new THREE.Mesh(new THREE.BoxGeometry(3.59,0.02,9.72),new THREE.MeshLambertMaterial({color:0xF4F4F2,side:THREE.DoubleSide}));fr.position.set(2.065,3.1,0);roof.add(fr)}   // forro PVC 3,00
 const tl=new THREE.Mesh(new THREE.BoxGeometry(8.35,0.03,10.1),mat(0xB4B2A9,0.92));tl.position.set(0.15,yAt(0.15)+0.01,0);tl.rotation.z=-ang;roof.add(tl);
 for(let z=-4.8;z<=4.8;z+=0.5){const rb=new THREE.Mesh(new THREE.BoxGeometry(8.35,0.04,0.05),mat(0x888780));rb.position.set(0.15,yAt(0.15)+0.04,z);rb.rotation.z=-ang;roof.add(rb)}
 roof.add(new THREE.ArrowHelper(new THREE.Vector3(1,-0.075,0).normalize(),new THREE.Vector3(-2.8,yAt(-2.8)+0.35,0),5,0x185FA5,0.7,0.4));
@@ -120,9 +140,9 @@ pv(V3(2.74,-0.12,-7.62),V3(4.85,-0.12,-7.25),0.05,buried);
 pv(V3(4.85,-0.12,-7.2),V3(4.85,-0.12,-3.55),0.05,buried);
 pv(V3(4.85,-0.12,-3.55),V3(4.72,-0.12,-3.5),0.05,buried);
 const dp={},hp={};
-// parede da Loja 2 a 3,00 m da frente (atendimento | cozinha), porta de 1,00 m a 0,70 m da parede do corredor
-(function(){const sh=new THREE.Shape();sh.moveTo(0.27,0);sh.lineTo(2.16,0);sh.lineTo(2.16,2.1);sh.lineTo(3.16,2.1);sh.lineTo(3.16,0);sh.lineTo(3.86,0);sh.lineTo(3.86,yAt(3.86)-0.05);sh.lineTo(0.27,yAt(0.27)-0.05);sh.lineTo(0.27,0);
- const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.14,bevelEnabled:false}),mat(0xD9D4C8));m.position.set(0,0,1.93);s.add(m);})();
+
+
+
 // ---- Fundos: banheiros, laje, caixa d'água e puxada ----
 const wcCol=0xEDE6D6;
 box(1,2.5,2,-3.5,1.25,-6,wcCol);
@@ -304,14 +324,19 @@ for(let i=0;i<6;i++){const g=new THREE.Group();const cx=gx0+mw/2+i*(mw+gap);
  const y0=0.1,hh=2.0;
  gbox(g,0.03,hh,0.03,-mw/2+0.015,y0+hh/2,0);gbox(g,0.03,hh,0.03,mw/2-0.015,y0+hh/2,0);
  gbox(g,mw,0.03,0.03,0,y0+0.015,0);gbox(g,mw,0.03,0.03,0,y0+hh-0.015,0);gbox(g,mw,0.03,0.03,0,y0+1.0,0);
- for(let k=1;k<=7;k++)gbox(g,0.02,hh-0.06,0.02,-mw/2+0.03+k*(mw-0.06)/8,y0+hh/2,0);
+ {const xa=-mw/2+0.03,xb=mw/2-0.03,ya=y0+0.03,yb=y0+hh-0.03,nx=Math.round((xb-xa)/0.15),ny=Math.round((yb-ya)/0.15);
+  for(let k=0;k<=nx;k++)gbox(g,0.0045,yb-ya,0.0045,xa+k*(xb-xa)/nx,(ya+yb)/2,-0.012);
+  for(let k=0;k<=ny;k++)gbox(g,xb-xa,0.0045,0.0045,0,ya+k*(yb-ya)/ny,-0.016);
+  const L=mw-0.02,p=L/Math.round(L/0.09),b=0.03,h=0.12,ts=new THREE.Shape();ts.moveTo(0,0);
+  for(let u=0;u<L-1e-6;u+=p){ts.lineTo(u,b);ts.lineTo(u+0.15*p,h);ts.lineTo(u+0.3*p,b+0.45*(h-b));ts.lineTo(u+0.45*p,h);ts.lineTo(u+0.62*p,b)}
+  ts.lineTo(L,b);ts.lineTo(L,0);ts.lineTo(0,0);const tm=new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:0.003,bevelEnabled:false}),gateM);tm.position.set(-mw/2+0.01,y0+hh,-0.0015);g.add(tm);}
  gbox(g,0.03,0.1,0.03,-mw/2+0.08,0.05,0);gbox(g,0.03,0.1,0.03,mw/2-0.08,0.05,0);
  g.position.set(cx,0,gateZ);s.add(g);mods.push(g)}
 const V={
 terreno:{p:[-15,17,44],t:'Pisos (22/12): cinza-escuro já feito na entrada; claro = a fazer (caminho de 2 m contornando o muro da direita, calçada de 1,50 m das lojas, corredor e calçada de trás); terra = sem piso. Terreno inteiro (9 × 50 m): da Av. das Torres, calçada de 1,40 m e vaga 7, portão de metalon preto recuado ≈ 4,10 m, lado direito com o muro do poste de 10 m e o muro diagonal de 5 m até o muro do posto (12/12) — as vagas 5 e 6, em vermelho, batem no muro diagonal; estacionamento com 7 vagas pintadas de amarelo: 6 no pátio, de frente para o muro da direita (a vaga 1, mais perto das lojas, é de idoso, com placa no muro); jardim de 20 cm com plantas de ~60 cm junto aos muros dos dois lados, e 1 na frente do portão, galpão com as duas lojas, banheiros e fundos em triângulo. Poço artesiano não desenhado (posição a confirmar). Muros e vizinhos ilustrativos.'},
 portao:{p:[1.3,2.3,34],t:'Portão: 6 módulos de metalon preto (~1,12 m), moldura e travessa do meio em 30 × 30, barras 20 × 20 a cada ~12 cm, 6 cm entre módulos, pés de 10 cm encaixando no chão (2,10 m visíveis). Ele encosta no muro do poste, à direita.'},
 iso:{p:[13,10,16],t:'Visão geral. Arraste para girar e use a roda do mouse ou dois dedos para aproximar.'},
-frente:{p:[0,2.4,19],t:'Fachada (22/12): Loja 1 com vitrine e toldo; Loja 2 com a frente fechada (tijolo, com o mesmo porcelanato amadeirado). A entrada da Loja 2 passa a ser a porta lateral de 0,80 × 2,10 no corredor, junto à frente.'},
+frente:{p:[0,2.4,19],t:'Fachada (22/12): Loja 1 com vitrine e toldo; Loja 2 com a frente fechada (tijolo, com o mesmo porcelanato amadeirado). A entrada da Loja 2 passa a ser a porta lateral de 1,00 × 2,10 no corredor, colada na parede interna (lado da cozinha).'},
 lado:{p:[11,8,-2],t:'Corredor de 1 m: as vigas passam da parede e seguram a calha. No fundo, o corredor dá direto no barranco: terra e água descem por aqui.'},
 fundos:{p:[3,16,-22],t:'Fundos: área em triângulo fechada pelo muro de 14 m e pelo muro diagonal até a quina da Loja 2. Banheiros com laje e caixa de 2.000 L; cobertura do galpão prolongada 3 m para trás (no lugar da puxada), cobrindo banheiros e calçada até a porta dos fundos da Loja 2, a 1,35 m da parede direita (medido em 12/12). Fossa perto da ponta, junto ao muro de 14 m, com dois ramais de esgoto em V: o da esquerda vai direto aos 2 vasos sanitários (WC 1 e WC 2) e o da direita em espera, tampado (laranja). Altura dos muros: ilustrativa.'},
 banh:{p:[-12,8,-17],t:'Banheiros: WC 1 abre para dentro da Loja 1; WC 2 abre de lado para a calçada coberta, que leva à porta dos fundos da Loja 2. Caixa d\'água sobre a laje.'},
@@ -329,14 +354,86 @@ const tpb=document.getElementById('tp');let gOn=true;
 tpb.onclick=()=>{gOn=!gOn;tpb.textContent=gOn?'Tirar portão':'Pôr portão';tpb.classList.toggle('on',!gOn);
  const order=gOn?[0,1,2,3,4,5]:[5,4,3,2,1,0];order.forEach((i,n)=>setTimeout(()=>{mods[i].visible=gOn},n*250));
  cap.textContent=gOn?'Portão montado: 6 módulos travados com ferrolho e cadeado.':'Portão desmontado: os módulos saem um a um, começando pela direita (junto ao muro do poste), e a entrada de 7 m fica livre.'};
-box(0.8,0.03,1.0,4.45,2.45,4.36,0x2A2C30,0.75);
+
 
 const EQG=new THREE.Group();s.add(EQG);
-function eq(x1,z1,x2,z2,h,c){const w=Math.abs(x2-x1),d=Math.abs(z2-z1);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set((x1+x2)/2,0.1+h/2,(z1+z2)/2);EQG.add(m)}
-eq(0.3,4.15,1.77,4.86,0.96,0xF2F2F0);eq(1.85,4.2,2.55,4.86,1.9,0xEDEDEB);eq(0.3,2.15,0.75,3.9,1.8,0xB89A6A);eq(3.16,2.1,3.86,3.95,0.75,0x8A6A4A);
-eq(3.26,0.2,3.86,1.85,0.9,0xC0C0C0);eq(3.26,-0.6,3.86,0.15,0.9,0xD0D0D0);eq(2.96,-2.75,3.86,-1.95,0.9,0x555555);eq(2.96,-4.86,3.86,-3.6,0.85,0x333333);
-eq(0.3,-4.86,1.55,-4.26,0.9,0xC8C8C8);eq(0.3,-3.7,1.08,-2.23,0.96,0xF2F2F0);eq(0.3,-2.0,0.9,-0.4,0.9,0xC0C0C0);eq(0.3,1.86,2.0,1.26,0.9,0xC0C0C0);
+const EQ=[];function eq(x1,z1,x2,z2,h,c,n){const w=Math.abs(x2-x1),d=Math.abs(z2-z1);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set((x1+x2)/2,0.1+h/2,(z1+z2)/2);EQG.add(m);EQ.push({n,x1:Math.min(x1,x2),x2:Math.max(x1,x2),z1:Math.min(z1,z2),z2:Math.max(z1,z2),m})}
+eq(0.3,4.15,1.77,4.86,0.96,0xF2F2F0,'freezer 2 tampas (atend.)');eq(1.85,4.2,2.55,4.86,1.9,0xEDEDEB,'freezer vertical');eq(0.3,2.15,0.75,3.9,1.8,0xB89A6A,'estante de secos');eq(3.16,2.01,3.86,4.86,0.75,0x8A6A4A,'mesa de atendimento (2,85 m)');
+eq(3.26,-0.79,3.86,0.81,0.9,0xC0C0C0,'pré-preparo');eq(3.26,-1.54,3.86,-0.84,0.9,0xD0D0D0,'pia de mãos');eq(2.96,-2.75,3.86,-1.95,0.9,0x555555,'chapa');eq(2.96,-4.86,3.86,-3.6,0.85,0x333333,'fogão 6 bocas');
+eq(0.3,-4.86,1.55,-4.26,0.9,0xC8C8C8,'pia de lavagem');eq(0.3,-3.7,1.08,-2.23,0.96,0xF2F2F0,'freezer 2 tampas (coz.)');eq(0.3,-2.0,0.9,-0.4,0.9,0xC0C0C0,'apoio');eq(2.16,1.86,3.01,1.26,0.9,0xC0C0C0,'bancada de montagem (granito 0,85 × 0,60)');
 
+// ===== PESSOAS E COMPUTADOR NO ATENDIMENTO (nota 2, 22/12) =====
+const ppl=new THREE.Group();s.add(ppl);
+function cyl(r1,r2,h,c,x,y,z,g,rx,rz){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,14),mat(c));m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(rz)m.rotation.z=rz;g.add(m);return m}
+function sph(r,c,x,y,z,g){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat(c));m.position.set(x,y,z);g.add(m);return m}
+// mulher de 1,60 m: g local, frente = +x
+function mulher(x,z,rotY,sentada,blusa){const g=new THREE.Group();const pele=0xC68E68,cabelo=0x2A1A12,calca=0x2F3A4A,F=0.1;
+ if(sentada){ // quadril a 0,48 do chão
+  cyl(0.065,0.06,0.42,calca,0.2,F+0.48,0.09,g,0,Math.PI/2);cyl(0.065,0.06,0.42,calca,0.2,F+0.48,-0.09,g,0,Math.PI/2);   // coxas
+  cyl(0.05,0.045,0.46,calca,0.41,F+0.24,0.09,g);cyl(0.05,0.045,0.46,calca,0.41,F+0.24,-0.09,g);                         // canelas
+  const tr=cyl(0.15,0.17,0.56,blusa,0.0,F+0.48+0.3,0,g);tr.rotation.z=-0.08;
+  sph(0.105,pele,0.03,F+1.17,0,g);sph(0.11,cabelo,0.0,F+1.2,0,g);
+  // braços para o teclado
+  [0.17,-0.17].forEach(zz=>{cyl(0.04,0.035,0.28,blusa,0.05,F+0.92,zz,g);const fa=cyl(0.035,0.03,0.3,pele,0.22,F+0.8,zz*0.8,g);fa.rotation.z=Math.PI/2.3});
+ }else{ // em pé, 1,60
+  cyl(0.065,0.05,0.78,calca,0,F+0.39,0.09,g);cyl(0.065,0.05,0.78,calca,0,F+0.39,-0.09,g);
+  cyl(0.15,0.17,0.56,blusa,0,F+0.78+0.28,0,g);
+  sph(0.105,pele,0.02,F+1.48,0,g);sph(0.11,cabelo,-0.01,F+1.51,0,g);
+  [0.19,-0.19].forEach(zz=>{const ua=cyl(0.04,0.035,0.3,blusa,0.06,F+1.15,zz,g);ua.rotation.z=0.5;const fa=cyl(0.035,0.03,0.3,pele,0.22,F+0.98,zz*0.85,g);fa.rotation.z=Math.PI/2.2});
+ }
+ g.position.set(x,0,z);g.rotation.y=rotY;ppl.add(g);return g}
+// cadeira de escritório
+function cadeira(cx,cz){const g=new THREE.Group(),c=0x222222;cyl(0.24,0.24,0.06,c,0,0.1+0.45,0,g);cyl(0.025,0.025,0.4,0x888888,0,0.1+0.25,0,g);
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const b=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.03,0.04),mat(0x555555));b.position.set(Math.cos(a)*0.15,0.13,Math.sin(a)*0.15);b.rotation.y=-a;g.add(b)}
+ const back=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.5,0.42),mat(c));back.position.set(-0.24,0.1+0.8,0);back.rotation.z=0.12;g.add(back);
+ g.position.set(cx,0,cz);ppl.add(g)}
+cadeira(2.86,3.45);cadeira(2.86,4.4);
+mulher(2.88,3.45,0,true,0xB33A3A);          // sentada no computador, de frente para a mesa
+mulher(2.88,2.55,0,false,0x2E7D5B);
+mulher(2.88,4.4,0,true,0x3A5BA0);          // 3º usuário sentado, com notebook
+{const nb=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.02,0.34),mat(0x9A9A9A));base.position.set(3.42,0.86,4.4);nb.add(base);const tela=new THREE.Mesh(new THREE.BoxGeometry(0.015,0.23,0.34),mat(0x1A1A1A));tela.position.set(3.56,0.98,4.4);tela.rotation.z=0.2;nb.add(tela);ppl.add(nb)}         // em pé, montando os pedidos junto à boqueta
+// computador na mesa (tampo a 0,85)
+box(0.05,0.32,0.52,3.74,0.85+0.08+0.16,3.45,0x111111);box(0.06,0.08,0.05,3.74,0.85+0.04,3.45,0x333333);box(0.12,0.01,0.2,3.74,0.855,3.45,0x333333);
+box(0.15,0.02,0.44,3.42,0.86,3.45,0x2A2A2A);box(0.08,0.02,0.06,3.45,0.86,3.75,0x2A2A2A);
+box(0.2,0.42,0.2,3.72,0.1+0.21,3.85,0x1A1A1A);   // gabinete embaixo da mesa
+// pedidos em montagem
+[[3.45,2.35,0xB08850],[3.5,2.62,0xEFEFEF],[3.4,2.85,0xB08850]].forEach(([x,z,c])=>box(0.26,0.22,0.2,x,0.85+0.11,z,c));
+
+// ===== PAREDE INTERNA AJUSTÁVEL (22/12) =====
+const PW={d:3.00,e:0.80,w:1.00,sw:'at',pp:true,ppe:1.89,ppw:1.00,pph:0.50,pps:1.00};const pwG=new THREE.Group();s.add(pwG);const pwMat=mat(0xE8833A);const swMat=new THREE.MeshBasicMaterial({color:0xE8833A,transparent:true,opacity:0.22,side:THREE.DoubleSide});
+function fmt(v){return v.toFixed(2).replace('.',',')}
+function buildWall(){while(pwG.children.length)pwG.remove(pwG.children[0]);
+ const zf=5.0-PW.d,zb=zf-0.14,xl=0.27+PW.e,xr=xl+PW.w,pl=0.27+PW.ppe,pr2=pl+PW.ppw;
+ const sh=new THREE.Shape();sh.moveTo(0.27,0);sh.lineTo(xl,0);sh.lineTo(xl,2.1);sh.lineTo(xr,2.1);sh.lineTo(xr,0);sh.lineTo(3.86,0);sh.lineTo(3.86,yAt(3.86)-0.05);sh.lineTo(0.27,yAt(0.27)-0.05);sh.lineTo(0.27,0);
+ if(PW.pp){const h=new THREE.Path();h.moveTo(pl,PW.pps);h.lineTo(pr2,PW.pps);h.lineTo(pr2,PW.pps+PW.pph);h.lineTo(pl,PW.pps+PW.pph);h.lineTo(pl,PW.pps);sh.holes.push(h)}
+ const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.14,bevelEnabled:false}),pwMat);m.position.set(0,0,zb);pwG.add(m);
+ // folha da porta aberta 90° e área de giro
+ const toC=PW.sw==='coz';const zd=toC?zb:zf;const dir=toC?-1:1;
+ const leaf=new THREE.Mesh(new THREE.BoxGeometry(0.04,2.1,PW.w),mat(0x2B2D30));leaf.position.set(xl+0.02,0.1+1.05,zd+dir*PW.w/2);pwG.add(leaf);
+ const arc=new THREE.Mesh(new THREE.CircleGeometry(PW.w,28,toC?0:Math.PI*1.5,Math.PI/2),swMat);arc.rotation.x=-Math.PI/2;arc.position.set(xl,0.115,zd);pwG.add(arc);
+ if(typeof walk!=='undefined'&&walk.on)buildSolids();
+ // checagem
+ const pr=[];const sz1=toC?zb-PW.w:zf,sz2=toC?zb:zf+PW.w;
+ EQ.forEach(e=>{e.m.material=mat(e.m.userData.c||(e.m.userData.c=e.m.material.color.getHex()));
+  const hitWall=e.z1<zf-0.01&&e.z2>zb+0.01;const hitSw=e.x1<xr&&e.x2>xl&&e.z1<sz2&&e.z2>sz1;const pz1=toC?zf:zb-0.8,pz2=toC?zf+0.8:zb;const hitPs=!hitSw&&e.x1<xr&&e.x2>xl&&e.z1<pz2&&e.z2>pz1;
+  if(hitWall||hitSw||hitPs){pr.push(e.n+(hitWall?' (na parede)':(hitSw?' (no giro da porta)':' (na frente da porta, do lado do '+(toC?'atendimento':'cozinha')+')')));e.m.material=mat(0xD23B3B)}});
+ // porta lateral do corredor 0,80 × 2,10: colada na parede interna, do lado da cozinha, abrindo para fora (corredor)
+ const d2=zb,d1=zb-1.00,WALL=0xE8E4DA;const HOLES=[[d1,d2,0,2.2],[2.2,3.4,1.10,1.40],[3.6,4.4,2.6,3.0],[0.0,0.8,2.6,3.0],[-2.0,-1.2,2.6,3.0],[-4.2,-3.4,2.6,3.0]];
+ {const zs=[-5,5];HOLES.forEach(o=>zs.push(o[0],o[1]));const u=[...new Set(zs)].sort((a,b)=>a-b);
+  for(let i=0;i<u.length-1;i++){const a=u[i],b=u[i+1];if(b-a<0.005)continue;const m=(a+b)/2;const hs=HOLES.filter(o=>m>o[0]&&m<o[1]).sort((p,q)=>p[2]-q[2]);let y=0;
+   const seg=(y1,y2)=>{if(y2-y1<0.005)return;const w=new THREE.Mesh(new THREE.BoxGeometry(0.15,y2-y1,b-a),mat(WALL));w.position.set(3.925,(y1+y2)/2,m);pwG.add(w)};
+   hs.forEach(o=>{seg(y,o[2]);y=o[3]});seg(y,3.4)}
+  HOLES.filter(o=>o[2]>2).forEach(o=>{const gl=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.4,0.8),mat(0x9CC3D5,0.45));gl.position.set(3.93,2.8,(o[0]+o[1])/2);pwG.add(gl)});}
+ const lf=new THREE.Mesh(new THREE.BoxGeometry(0.04,2.1,1.0),mat(0x2B2D30));lf.position.set(4.03,1.15,d1-0.5);   // aberta 180°, encostada no muro, para o lado dos fundospwG.add(lf);   // aberta 180°, deitada no muro, para o lado dos fundos
+ const ar2=new THREE.Mesh(new THREE.CircleGeometry(1.0,28,Math.PI*1.5,Math.PI/2),swMat);ar2.rotation.x=-Math.PI/2;ar2.position.set(4.0,0.05,d1);ar2.rotation.z=0;pwG.add(ar2);
+ const tld=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.03,1.1),mat(0x2A2C30,0.75));tld.position.set(4.45,2.45,(d1+d2)/2);pwG.add(tld);
+ EQ.forEach(e=>{if(e.x2>3.06&&e.z1<d2&&e.z2>d1){pr.push(e.n+' (na frente da porta lateral)');e.m.material=mat(0xD23B3B)}});
+ if(d2>2.2)pr.push('a porta lateral pega a boqueta');
+ const bq=(zf<=2.2)?'':(zb>=3.4?' A boqueta fica na COZINHA.':' A parede passa na boqueta.');
+ const at=3.59*(4.86-zf),cz=3.59*(zb+4.86);
+ if(PW.pp&&pl<xr&&pr2>xl)pr.push('a porta e o passa-prato se cruzam');
+ document.getElementById('pwv').innerHTML='Porta lateral 1,00 × 2,10 a <b>'+fmt(5.0-d2)+' a '+fmt(5.0-d1)+' m</b> da frente (cozinha, abre para o corredor)<br>Parede a <b>'+fmt(PW.d)+' m</b> da frente · porta de <b>'+fmt(PW.w)+'</b> a <b>'+fmt(PW.e)+' m</b> da divisória (sobram '+fmt(3.86-xr)+' até o corredor)'+(PW.pp?'<br>Passa-prato '+fmt(PW.ppw)+' × '+fmt(PW.pph)+', peitoril '+fmt(PW.pps)+', a '+fmt(PW.ppe)+' m da divisória':'')+'<br>Atendimento ≈ <b>'+fmt(at)+' m²</b> · Cozinha ≈ <b>'+fmt(cz)+' m²</b>';
+ document.getElementById('pws').innerHTML=pr.length?'<span style="color:#A32D2D">✗ Bate em: '+pr.join(', ')+'.'+bq+'</span>':'<span style="color:#0F6E56">✓ Não bate em nada.'+bq+'</span>';}
 // ===== PASSEIO EM 1ª PESSOA =====
 const walk={on:false,yaw:0,pitch:0,keys:{},hold:null};
 const EYE=1.6;let solids=[];
@@ -348,25 +445,29 @@ function blocked(pos,dir){rc.set(new THREE.Vector3(pos.x,0.9,pos.z),dir);rc.far=
 const sprites=[];s.traverse(o=>{if(o.isSprite)sprites.push(o)});
 function setCam(){cam.rotation.order='YXZ';cam.rotation.set(walk.pitch,walk.yaw,0)}
 const STOPS={
- avenida:{p:[1,29.5],y:0,t:'Na calçada da Av. das Torres, olhando para o terreno. Portão aberto para você entrar.'},
+ avenida:{p:[1,29.5],y:0,t:'Na calçada da Av. das Torres. Portão preto com tela e dentes anti-escalada; 2 módulos do meio tirados para você entrar.'},
  patio:{p:[-1.5,20],y:0,t:'No pátio: vagas à direita, muro de 14 m à esquerda, galpão à frente.'},
- lateral:{p:[4.5,7.5],y:0,t:'Entrada do corredor: a porta lateral de 0,80 × 2,10 da Loja 2 fica logo depois da quina, à direita de quem entra.'},
- atend:{p:[0.9,3.0],y:-Math.PI*0.5,t:'Atendimento da Loja 2: porta lateral e boqueta na parede do corredor, freezers na frente fechada.'},
+ lateral:{p:[4.5,7.5],y:0,t:'Entrada do corredor: a porta lateral de 1,00 × 2,10 da Loja 2 fica logo depois da boqueta, já na cozinha, colada na parede interna.'},
+ atend:{p:[0.9,3.0],y:-Math.PI*0.5,t:'Atendimento da Loja 2: boqueta na parede do corredor, freezers na frente fechada. A porta lateral agora entra pela cozinha.'},
  cozinha:{p:[1.9,0.6],y:0,t:'Cozinha da Loja 2, olhando para os fundos: bancadas, chapa e fogão à direita (parede do corredor), pia de lavagem e freezer à esquerda, porta dos fundos de 1,00 m.'},
  fundos:{p:[-0.6,-6.4],y:-Math.PI*0.5,t:'Calçada coberta dos fundos, de costas para os banheiros: porta da Loja 2 (1,00 m) à direita, muro em L no fim do corredor à frente.'},
  corredor:{p:[4.5,-1.5],y:Math.PI,t:'Corredor de 1 m, olhando para a frente: por aqui entram os equipamentos e o cliente chega à porta lateral.'},
+ pmesa:{p:[1.35,2.3],y:-1.85,t:'Mesa do atendimento: uma pessoa no computador e outra montando os pedidos junto à boqueta (1,20 × 0,30, peitoril a 1,00 m).'},
+ pfrente:{p:[2.0,4.5],y:0,t:'No atendimento, de frente para a parede interna.'},
+ pporta:{p:[1.7,-0.4],y:-2.2,t:'Na cozinha, olhando para a porta lateral de 1,00: colada na parede interna, abre para fora (corredor). O pré-preparo e a pia de mãos foram mais para os fundos para liberar a passagem.'},
+ pfundo:{p:[1.5,-2.2],y:Math.PI,t:'Na cozinha, de frente para a parede interna (lado da cozinha).'},
  banh:{p:[-0.4,-6.6],y:Math.PI*0.5,t:'Na frente dos banheiros: WC 2 abre para a calçada, caixa d\'água em cima da laje.'}
 };
 const stopNames={avenida:'Calçada',patio:'Pátio',corredor:'Corredor',lateral:'Porta lateral',atend:'Atendimento',cozinha:'Cozinha',fundos:'Fundos',banh:'Banheiros'};
-function enterWalk(k){const st=STOPS[k||'avenida'];
+function enterWalk(k){const st=STOPS[k||'avenida'];frame.visible=true;
  if(!walk.on){walk.on=true;ctl.enabled=false;sprites.forEach(sp=>sp.visible=false);
-  roof.visible=true;mods.forEach(m=>m.visible=false);pFundos.rotation.y=Math.PI/2;pFundos.position.set(1.65+0.02,1.075,-4.5);
+  roof.visible=true;mods.forEach((m,i)=>m.visible=!(i===2||i===3));pFundos.rotation.y=Math.PI/2;pFundos.position.set(2.63,1.075,-5.55);
   pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.65,1.05,-6.35+0.0);cars.forEach(c=>c.visible=true);buildSolids();
   document.getElementById('wk').style.display='flex';document.getElementById('pad').style.display='grid';document.getElementById('vw').style.display='none'}
  cam.fov=65;cam.updateProjectionMatrix();
  cam.position.set(st.p[0],EYE+(st.p[1]<5.2&&st.p[1]>-5&&st.p[0]<3.9?0.1:0),st.p[1]);walk.yaw=st.y;walk.pitch=-0.05;setCam();cap.textContent=st.t;
  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k))}
-function exitWalk(){walk.on=false;ctl.enabled=true;sprites.forEach(sp=>sp.visible=true);cam.fov=40;cam.updateProjectionMatrix();
+function exitWalk(){frame.visible=true;walk.on=false;ctl.enabled=true;sprites.forEach(sp=>sp.visible=true);cam.fov=40;cam.updateProjectionMatrix();
  pFundos.rotation.y=0;pFundos.position.set(2.15,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-6);mods.forEach(m=>m.visible=true);
  document.getElementById('wk').style.display='none';document.getElementById('pad').style.display='none';document.getElementById('vw').style.display='flex';go('terreno')}
 // arrastar para olhar
@@ -374,7 +475,7 @@ let drag=null;
 r.domElement.addEventListener('pointerdown',e=>{if(!walk.on)return;drag={x:e.clientX,y:e.clientY};r.domElement.setPointerCapture(e.pointerId)});
 r.domElement.addEventListener('pointermove',e=>{if(!walk.on||!drag)return;walk.yaw+=(e.clientX-drag.x)*0.006;walk.pitch=Math.max(-1.2,Math.min(1.2,walk.pitch+(e.clientY-drag.y)*0.004));drag={x:e.clientX,y:e.clientY};setCam()});
 ['pointerup','pointercancel'].forEach(ev=>r.domElement.addEventListener(ev,()=>drag=null));
-addEventListener('keydown',e=>walk.keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>walk.keys[e.key.toLowerCase()]=false);
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;walk.keys[e.key.toLowerCase()]=true});addEventListener('keyup',e=>walk.keys[e.key.toLowerCase()]=false);
 document.querySelectorAll('[data-m]').forEach(b=>{const m=b.dataset.m;
  b.addEventListener('pointerdown',e=>{e.preventDefault();walk.hold=m});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(walk.hold===m)walk.hold=null}))});
 let last=performance.now();
@@ -392,7 +493,50 @@ document.getElementById('bw').onclick=()=>enterWalk('avenida');
 document.getElementById('bx').onclick=exitWalk;
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>enterWalk(b.dataset.s));
 
-go('terreno');
+const $=id=>document.getElementById(id);
+$('sd').oninput=e=>{PW.d=+e.target.value;buildWall()};$('so').oninput=e=>{PW.e=+e.target.value;buildWall()};$('spp').oninput=e=>{PW.ppe=+e.target.value;buildWall()};$('ppc').onchange=e=>{PW.pp=e.target.checked;buildWall()};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{PW.w=+b.dataset.w;$('so').max=(3.59-PW.w).toFixed(2);if(PW.e>3.59-PW.w)PW.e=3.59-PW.w;document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));buildWall()});
+document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{PW.sw=b.dataset.sw;document.querySelectorAll('[data-sw]').forEach(x=>x.classList.toggle('on',x===b));buildWall()});
+$('pcima').onclick=()=>{if(walk.on)exitWalk();roof.visible=false;frame.visible=false;sprites.forEach(sp=>sp.visible=false);cam.position.set(2.05,19,0.0);ctl.target.set(2.05,0,-0.01);ctl.update();cap.textContent='Loja 2 vista de cima, sem telha. Laranja = parede interna; mancha laranja = giro da porta.'};
+// ===== ANOTAÇÕES (salvas no artifact, o Tuca lê) =====
+function ondeEstou(x,z){if(x>0.27&&x<3.86&&z<4.86&&z>-4.86){const zf=5.0-PW.d;return z>zf?'Loja 2 – atendimento':'Loja 2 – cozinha'}
+ if(x<0.13&&x>-3.86&&z<4.86&&z>-4.86)return 'Loja 1';if(x>=3.86&&x<=5.05&&z<5&&z>-7.35)return 'corredor';if(z<=-5&&z>-8.2&&x<5)return 'fundos / calçada de trás';if(z>=5&&z<6.8)return 'calçada da frente das lojas';if(z>=6.8&&z<24.9)return 'pátio';return 'entrada / calçada'}
+function olhando(){const d=new THREE.Vector3();cam.getWorldDirection(d);const a=Math.atan2(d.x,d.z);const opts=[[0,'a frente (avenida)'],[Math.PI/2,'o corredor (direita)'],[Math.PI,'os fundos'],[-Math.PI/2,'a divisória / Loja 1 (esquerda)']];
+ let best=opts[0],bd=9;opts.forEach(o=>{let df=Math.abs(Math.atan2(Math.sin(a-o[0]),Math.cos(a-o[0])));if(df<bd){bd=df;best=o}});return best[1]+(d.y<-0.5?', para o chão':(d.y>0.5?', para o teto':''))}
+let pend=null,dbN=null;const NOTES=[];const pinG=new THREE.Group();s.add(pinG);
+function pin(n,i){const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.2,8),mat(0x0F6E56));st.position.y=0.6;g.add(st);const b=new THREE.Mesh(new THREE.SphereGeometry(0.1,14,10),mat(0x0F6E56));b.position.y=1.25;g.add(b);
+ const cv=document.createElement('canvas');cv.width=64;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#0F6E56';c.beginPath();c.arc(32,32,30,0,7);c.fill();c.fillStyle='#fff';c.font='bold 36px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(String(i+1),32,34);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(0.3,0.3,1);sp.position.y=1.5;sp.renderOrder=11;g.add(sp);g.position.set(n.x,0,n.z);pinG.add(g)}
+function renderNotes(){const ol=document.getElementById('nlist');ol.textContent='';while(pinG.children.length)pinG.remove(pinG.children[0]);
+ const arr=NOTES.slice().sort((a,b)=>(a.criada||0)-(b.criada||0));
+ arr.forEach((n,i)=>{pin(n,i);const li=document.createElement('li');li.style.margin='6px 0';
+  const tx=document.createElement('div');tx.textContent=n.texto;tx.style.fontWeight='600';li.appendChild(tx);
+  const sm=document.createElement('div');sm.style.cssText='font-size:12px;color:#5F5E5A';sm.textContent=n.onde+' · olhando para '+n.olhando+' · '+new Date(n.criada).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});li.appendChild(sm);
+  if(n.resposta){const rs=document.createElement('div');rs.style.cssText='font-size:13px;color:#0F6E56;background:#E8F3EF;border-radius:8px;padding:6px 8px;margin-top:4px';rs.textContent='Tuca: '+n.resposta;li.appendChild(rs)}
+  const bar=document.createElement('div');const go=document.createElement('button');go.className='vb';go.textContent='Ir até aqui';go.style.cssText='padding:4px 10px;font-size:12px;margin:4px 6px 0 0';
+  go.onclick=()=>{if(!walk.on)enterWalk('pfrente');cam.position.set(n.x,n.y||EYE,n.z);walk.yaw=n.yaw||0;walk.pitch=n.pitch||0;setCam();cap.textContent='Anotação '+(i+1)+': '+n.texto;document.getElementById('v').scrollIntoView({behavior:'smooth'})};
+  const del=document.createElement('button');del.className='vb';del.textContent='Apagar';del.style.cssText='padding:4px 10px;font-size:12px;margin-top:4px';
+  del.onclick=async()=>{if(dbN){try{await dbN.doc('notas/'+n.id).delete()}catch(e){alertSt('não consegui apagar')}}else{NOTES.splice(NOTES.indexOf(n),1);renderNotes()}};
+  bar.appendChild(go);bar.appendChild(del);li.appendChild(bar);ol.appendChild(li)});
+ if(!arr.length){const li=document.createElement('li');li.style.listStyle='none';li.style.color='#888780';li.textContent='Nenhuma anotação ainda. Passeie e toque em "📝 Anotar aqui".';ol.appendChild(li)}}
+function alertSt(m){document.getElementById('nst').textContent=m}
+document.getElementById('bn').onclick=()=>{const p=cam.position;pend={x:+p.x.toFixed(2),y:+p.y.toFixed(2),z:+p.z.toFixed(2),yaw:walk.on?+walk.yaw.toFixed(3):0,pitch:walk.on?+walk.pitch.toFixed(3):0,onde:ondeEstou(p.x,p.z),olhando:olhando()};
+ document.getElementById('nwhere').textContent='📍 '+pend.onde+' · olhando para '+pend.olhando;const nb=document.getElementById('nbox');nb.style.display='block';const ta=document.getElementById('ntxt');ta.value='';ta.focus();nb.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('ncancel').onclick=()=>{document.getElementById('nbox').style.display='none';pend=null};
+document.getElementById('nsave').onclick=async()=>{const txt=document.getElementById('ntxt').value.trim();if(!txt||!pend)return;
+ const id='n'+Date.now().toString(36);const n=Object.assign({},pend,{id,texto:txt.slice(0,2000),criada:Date.now(),parede:{distancia_frente:PW.d,porta_dist_divisoria:PW.e,passa_prato:PW.pp?{dist_divisoria:PW.ppe,largura:PW.ppw,altura:PW.pph,peitoril:PW.pps}:null,porta_largura:PW.w,porta_abre_para:PW.sw==='coz'?'cozinha':'atendimento'}});
+ document.getElementById('nbox').style.display='none';pend=null;
+ if(dbN){alertSt('salvando…');try{await dbN.doc('notas/'+id).set(n);alertSt('✓ salva')}catch(e){alertSt('não consegui salvar: '+(e&&e.message||e));NOTES.push(n);renderNotes()}}
+ else{NOTES.push(n);renderNotes();alertSt('(guardada só neste aparelho — abra pelo link do artifact para o Tuca ler)')}};
+renderNotes();alertSt('conectando…');
+(async()=>{try{if(!window.claude||!claude.use){alertSt('(abra pelo link do artifact para o Tuca ler as notas)');return}
+ const tm=setTimeout(()=>alertSt('(sem conexão: as notas ficam só neste aparelho)'),10000);
+ const db=await claude.use('db');clearTimeout(tm);if(!db){alertSt('(sem conexão: as notas ficam só neste aparelho)');return}
+ dbN=db;alertSt('');db.collection('notas').onSnapshot(q=>{const local=NOTES.filter(n=>!n._db&&false);NOTES.length=0;q.docs.forEach(d=>{const v=Object.assign({},d.data());v.id=d.id;NOTES.push(v)});renderNotes()},e=>alertSt('erro ao ler notas'))}
+ catch(e){alertSt('(sem conexão: as notas ficam só neste aparelho)')}})();
+
+buildWall();
+go('terreno');enterWalk('avenida');
 (function loop(){requestAnimationFrame(loop);if(walk.on)stepWalk();else{last=performance.now();ctl.update()}r.render(s,cam)})();
 window.addEventListener('resize',()=>{W=el.clientWidth;H=el.clientHeight;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
 </script></body></html>
