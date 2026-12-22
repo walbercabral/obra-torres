@@ -51,7 +51,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
 <li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
 <li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
-<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 4 ventilações de metalon 1,00 × 0,20 com travessa no meio, sem vidro, com tela fina (nenhuma no canto da coifa); coifa 3,00 × 1,50 a 2,00 m, duto central e exaustor de 50 cm saindo pelo telhado; porta dos fundos a 1,65 m da parede direita; ralo no meio da cozinha alinhado com o esgoto (0,86 m da parede do corredor), indo para a caixa de gordura na calçada de trás; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
+<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 4 ventilações de metalon 1,00 × 0,20 com travessa no meio, sem vidro, com tela fina (nenhuma no canto da coifa); coifa 3,00 × 1,50 a 2,00 m, duto central e exaustor de 50 cm saindo pelo telhado; porta dos fundos a 1,65 m da parede direita; ralo no meio da largura da cozinha (2,26 m da parede do fundo), com tubo de lado até a linha do esgoto e daí para a caixa de gordura na calçada de trás; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
 <span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
 </main>
 <script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script>
@@ -424,15 +424,15 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
  const ex=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.28,20),new THREE.MeshLambertMaterial({color:0x8A8E92}));ex.position.set(xc,yAt(xc)+0.35,zc);roof.add(ex);
  const ch=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.2,20),new THREE.MeshLambertMaterial({color:0x8A8E92}));ch.position.set(xc,yAt(xc)+0.62,zc);roof.add(ch);}
 
-// ===== RALO DA COZINHA (22/12): no meio do comprimento da cozinha, alinhado com o ramal de esgoto em espera (x = 3,00) =====
-{const rx=3.0,rz=-1.5;
+// ===== RALO DA COZINHA (22/12, desenho do Walber): no meio da largura da cozinha; tubo de lado até a linha do esgoto (x = 3,00) e reto para os fundos =====
+{const rx=2.07,rz=-2.6,ex=3.0;
  const gr=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.012,0.15),mat(0x6B6B6B));gr.position.set(rx,0.106,rz);s.add(gr);
  for(let k=-2;k<=2;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.014,0.008),mat(0x2A2A2A));b.position.set(rx,0.108,rz+k*0.025);s.add(b)}
  const pm=new THREE.MeshBasicMaterial({color:0x7A4A2A,transparent:true,opacity:0.55});
- const tb=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.02,4.1-0.3),pm);tb.position.set(rx,0.09,(rz+(-5.6+0.3))/2);s.add(tb);     // tubo 100 mm embutido (tracejado no piso)
- const cg=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.06,0.6),mat(0x8A857C));cg.position.set(rx,0.01,-5.6);s.add(cg);           // caixa de gordura na calçada de trás
- lbl('Ralo da cozinha → caixa de gordura → esgoto',rx-0.6,0.6,-3.2,'#7A3E12');}
-
+ const t1=new THREE.Mesh(new THREE.BoxGeometry(ex-rx-0.08,0.02,0.1),pm);t1.position.set((rx+0.08+ex)/2,0.09,rz);s.add(t1);           // trecho de lado
+ const t2=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.02,(rz+0.05)-(-5.6+0.3)),pm);t2.position.set(ex,0.09,((rz+0.05)+(-5.6+0.3))/2);s.add(t2);   // trecho reto para os fundos
+ const cg=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.06,0.6),mat(0x8A857C));cg.position.set(ex,0.01,-5.6);s.add(cg);
+ lbl('Ralo (meio da cozinha) → caixa de gordura → esgoto',rx,0.6,-2.6,'#7A3E12');}
 // ===== PAREDE INTERNA AJUSTÁVEL (22/12) =====
 const PW={d:3.00,e:0.80,w:1.00,sw:'at',pp:true,ppe:1.89,ppw:1.00,pph:0.50,pps:1.00};const pwG=new THREE.Group();s.add(pwG);const pwMat=mat(0xE8833A);const swMat=new THREE.MeshBasicMaterial({color:0xE8833A,transparent:true,opacity:0.22,side:THREE.DoubleSide});
 function fmt(v){return v.toFixed(2).replace('.',',')}
@@ -488,7 +488,7 @@ const STOPS={
  cgate:{p:[4.45,4.4],y:0,t:'No corredor, olhando para o portão do corredor (aberto, encostado no muro do posto) e a porta lateral logo depois.'},
  corredor:{p:[4.5,-1.5],y:Math.PI,t:'Corredor de 1 m, olhando para a frente: por aqui entram os equipamentos e o cliente chega à porta lateral.'},
  pcoifa:{p:[1.0,1.6,-0.6],y:-0.69,t:'Canto do fogão: coifa de 3,00 × 1,50 com a borda a 2,00 m do piso e duto central, cobrindo o fogão de 6 bocas e a chapa (a chapa foi encostada no fogão). Saída única pelo telhado com exaustor de 50 cm.'},
- pralo:{p:[1.8,1.6,0.4],y:-0.55,t:'Ralo da cozinha: no meio do comprimento da cozinha (3,36 m da parede interna e 3,36 m da parede do fundo), a 0,86 m da parede do corredor — alinhado com o ramal de esgoto em espera. Tubo de 100 mm embutido no piso, reto para os fundos, até a caixa de gordura na calçada de trás e daí para o esgoto.'},
+ pralo:{p:[2.07,1.6,0.3],y:0,t:'Ralo da cozinha (como você desenhou): no meio da largura da cozinha, a 2,26 m da parede do fundo. O tubo vai de lado até a linha do esgoto (0,86 m da parede do corredor) e segue reto para os fundos até a caixa de gordura na calçada de trás.'},
  pmesa:{p:[1.35,2.3],y:-1.85,t:'Mesa do atendimento: uma pessoa no computador e outra montando os pedidos junto à boqueta (1,20 × 0,30, peitoril a 1,00 m).'},
  pfrente:{p:[2.0,4.5],y:0,t:'No atendimento, de frente para a parede interna.'},
  pporta:{p:[1.7,-0.4],y:-2.2,t:'Na cozinha, olhando para a porta lateral de 1,00: colada na parede interna, abre para fora (corredor). O pré-preparo e a pia de mãos foram mais para os fundos para liberar a passagem.'},
