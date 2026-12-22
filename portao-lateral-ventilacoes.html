@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obra Torres – Portão lateral e ventilações (3D para o serralheiro)</title><style>body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2C2C2A;background:#F7F6F2;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}.sub{color:#5F5E5A;margin:0 0 12px}
+h2{font-size:18px;margin:26px 0 8px;color:#0F6E56}
+#v{width:100%;height:540px;border-radius:12px;overflow:hidden;background:#ECEAE3;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.vb{padding:8px 13px;border:1px solid #B4B2A9;border-radius:8px;background:#fff;color:#2C2C2A;font-size:14px;cursor:pointer}.vb.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+#slbox{display:none;align-items:center;gap:10px;background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px}#slbox input{flex:1}
+#cap{background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:10px 14px;font-size:14px}
+.card{background:#fff;border:1px solid #E0DED6;border-radius:12px;padding:12px 16px}.card li{margin:4px 0}
+img.d{width:100%;border-radius:12px;border:1px solid #E0DED6;background:#fff}
+.warn{background:#FAEEDA;border:1px solid #EF9F27;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}</style></head><body><main>
+<h1>Obra Torres – Portão lateral e ventilações (3D para o serralheiro)</h1><p class="sub">Pedido de orçamento: 1 portão lateral + 4 ventilações de metalon · medidas em metros · sem valores</p>
+<div id="v"></div>
+<div class="bar"><button class="vb" data-v="ambos">Os dois</button><button class="vb" data-v="rua">Portão – lado da rua</button><button class="vb" data-v="fundos">Portão – lado dos fundos</button><button class="vb" data-v="aberto">Portão – aberto</button><button class="vb" data-v="v_fora">Ventilação – fora</button><button class="vb" data-v="v_dentro">Ventilação – dentro</button><button class="vb" id="bc">Ligar corte</button><button class="vb" id="bd">Esconder medidas</button><button class="vb" id="bn">Esconder nomes</button></div>
+<div id="slbox"><span>Mover o corte</span><input type="range" id="sl"><b id="slv"></b></div>
+<div id="cap"></div>
+<h2>Especificação</h2><div class="card"><ul><li><b>1) Portão lateral (corredor), 1 folha:</b> vão ≈ 1,00 entre a parede da Loja 2 e o muro do posto, <b>10 cm antes da porta lateral</b>. <b>2,00 m de altura</b> + ≈ 0,12 de dentes. Quadro e travessa do meio em metalon 30 × 30; <b>tela soldada de laje igual à do portão da frente</b> (ref. Q-92, malha 15 × 15, fio 4,2), soldada por dentro; <b>chapa de dentes de 3 mm × 0,12</b> (dente de dragão) em cima.</li><li>Portão lateral: <b>3 dobradiças no muro do posto</b>; <b>abre para DENTRO (lado dos fundos)</b> e encosta no muro do vizinho; <b>ferrolho do lado dos fundos</b> e <b>porta-cadeado pelo lado da rua</b>.</li><li><b>2) Ventilações (4 unidades iguais):</b> vão <b>1,00 × 0,20 m</b>, peitoril a 2,70 m e topo a 2,90 m (10 cm abaixo do forro de PVC a 3,00): 3 na parede do corredor e 1 na parede de fundo da Loja 2. <b>Quadro de metalon</b> 30 × 20 chumbado no vão, com <b>uma travessa de metalon cruzando no meio</b>. <b>Sem vidro e sem folha.</b> Aba por dentro para prender depois a tela fina anti-inseto (a tela não entra no orçamento).</li><li>Acabamento de tudo: limpeza, fundo anticorrosivo e esmalte <b>preto</b>. <b>Medir todos os vãos no local antes de fabricar.</b></li></ul></div>
+<div class="warn"><b>Atenção:</b> o portão lateral abre para dentro e fica logo antes da porta lateral da Loja 2 — conferir que os dois não se batem. As ventilações ficam logo abaixo do forro: conferir a altura antes de chumbar.</div>
+
+<p class="sub" style="margin-top:14px">Obra Torres · Av. das Torres, Manaus · contato: Walber</p>
+</main><script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script>const el=document.getElementById('v'),cap=document.getElementById('cap');
+let W=el.clientWidth||360,H=el.clientHeight||480;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);el.appendChild(r.domElement);
+const s=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,W/H,0.05,120);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+s.add(new THREE.HemisphereLight(0xffffff,0x8c8c8c,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(4,8,6);s.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-4,3,-6);s.add(dl2);
+const clip=new THREE.Plane(new THREE.Vector3(-1,0,0),1e6);
+const M={};function mat(c,o){const k=c+'_'+(o||1);if(!M[k])M[k]=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:o!==undefined,opacity:o===undefined?1:o});return M[k]}
+function box(w,h,d,x,y,z,c,o,g){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);(g||s).add(m);return m}
+function cyl(r_,len,x,y,z,ax,c,g){const m=new THREE.Mesh(new THREE.CylinderGeometry(r_,r_,len,16),mat(c));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;(g||s).add(m);return m}
+let TAG=null;const dims=new THREE.Group();s.add(dims);const notes=new THREE.Group();s.add(notes);
+function sprite(txt,x,y,z,col,bg,g,sc){const cv=document.createElement('canvas');const c=cv.getContext('2d');c.font='bold 40px Arial';const w=c.measureText(txt).width+28;cv.width=w;cv.height=60;c.font='bold 40px Arial';c.fillStyle=bg||'rgba(255,255,255,0.94)';c.fillRect(0,0,w,60);c.fillStyle=col||'#185FA5';c.textBaseline='middle';c.fillText(txt,14,32);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,sizeAttenuation:false}));sp.renderOrder=20;const k=(sc||0.034)/60;sp.scale.set(w*k,60*k,1);sp.position.set(x,y,z);sp.userData.v=TAG;(g||notes).add(sp);return sp}
+const dm=new THREE.MeshBasicMaterial({color:0x185FA5,depthTest:false});
+function line(a,b,g){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const L=A.distanceTo(B);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,L,6),dm);m.renderOrder=15;m.position.copy(A.clone().add(B).multiplyScalar(0.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());m.userData.v=TAG;(g||dims).add(m)}
+function dim(a,b,txt,tick){line(a,b);const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const d=B.clone().sub(A).normalize();const t=tick||(Math.abs(d.y)>0.9?[1,0,0]:[0,1,0]);const T=new THREE.Vector3(...t).multiplyScalar(0.03);
+ [A,B].forEach(p=>line([p.x-T.x,p.y-T.y,p.z-T.z],[p.x+T.x,p.y+T.y,p.z+T.z]));const mid=A.clone().add(B).multiplyScalar(0.5);sprite(txt,mid.x,mid.y,mid.z,'#185FA5',undefined,dims)}
+function note(txt,x,y,z){return sprite(txt,x,y,z,'#2C2C2A','rgba(255,248,235,0.95)',notes,0.03)}
+let curView=null;
+function go(k){const v=V[k];curView=k;[dims,notes].forEach(gr=>gr.children.forEach(o=>o.visible=!o.userData.v||o.userData.v.includes(k)));const f=Math.max(1,1.45/cam.aspect);cam.position.set(v.t[0]+(v.p[0]-v.t[0])*f,v.t[1]+(v.p[1]-v.t[1])*f,v.t[2]+(v.p[2]-v.t[2])*f);ctl.target.set(...v.t);ctl.update();cap.textContent=v.c;
+ if(v.cut!==undefined){setCut(true,v.cut)}else if(v.nocut){setCut(false)}
+ document.querySelectorAll('.vb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+const sl=document.getElementById('sl'),bc=document.getElementById('bc'),slv=document.getElementById('slv');
+let cutOn=false;
+function setCut(on,val){cutOn=on;if(val!==undefined)sl.value=val;bc.classList.toggle('on',on);bc.textContent=on?'Tirar corte':'Ligar corte';document.getElementById('slbox').style.display=on?'flex':'none';applyCut()}
+let cutApplied=false;function applyCut(){const v=parseFloat(sl.value);slv.textContent=CUT.fmt(v);if(cutOn!==cutApplied){Object.values(M).forEach(m=>{m.clippingPlanes=cutOn?[clip]:[];m.needsUpdate=true});r.localClippingEnabled=cutOn;cutApplied=cutOn}if(cutOn){clip.normal.set(...CUT.n);clip.constant=CUT.c(v)}}
+sl.oninput=applyCut;bc.onclick=()=>setCut(!cutOn);
+const bd=document.getElementById('bd');bd.onclick=()=>{dims.visible=!dims.visible;bd.textContent=dims.visible?'Esconder medidas':'Mostrar medidas';bd.classList.toggle('on',!dims.visible)};
+const bn=document.getElementById('bn');bn.onclick=()=>{notes.visible=!notes.visible;bn.textContent=notes.visible?'Esconder nomes':'Mostrar nomes';bn.classList.toggle('on',!notes.visible)};
+document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+window.addEventListener('resize',()=>{W=el.clientWidth;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
+function start(k){go(k);(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam)})()}
+
+const DX=3.2;
+function cnt(){return [s.children.length,dims.children.length,notes.children.length]}
+function shift(n0,dx,dy){[s,dims,notes].forEach((gr,i)=>{for(let k=n0[i];k<gr.children.length;k++){gr.children[k].position.x+=dx;gr.children[k].position.y+=dy}})}
+(function(){// Portão do corredor: vão ≈ 1,00 (entre a parede da Loja 2 e o muro do posto). +z = lado da rua, -z = lado dos fundos.
+// Muro do posto em x>0 (dobradiças), parede da Loja 2 em x<0 (ferrolho / cadeado).
+const WALL=0xB9B6AE,STL=0x1A1A1A;
+box(0.15,2.6,2.4,-0.575,1.3,0,WALL);box(0.15,2.6,2.4,0.575,1.3,0,0xA9A49A,0.35);box(1.3,0.04,2.4,0,-0.02,0,0xD8CFBE);
+note('parede da Loja 2',-0.6,2.75,0.4);note('muro do posto (vizinho)',0.6,2.75,0.4);
+const G=new THREE.Group();G.position.set(0.485,0,0);s.add(G);
+const GW_=0.95,GH_=2.0,y0=0.05;
+const gb=(w,h,d,x,y,z,c)=>box(w,h,d,x,y,z,c||STL,undefined,G);
+gb(0.03,GH_,0.03,-0.02,y0+GH_/2,0);gb(0.03,GH_,0.03,-GW_+0.015,y0+GH_/2,0);gb(GW_,0.03,0.03,-GW_/2,y0+0.015,0);gb(GW_,0.03,0.03,-GW_/2,y0+GH_-0.015,0);gb(GW_,0.03,0.03,-GW_/2,y0+GH_/2,0);
+{const xa=-GW_+0.03,xb=-0.035,ya=y0+0.03,yb=y0+GH_-0.03,nx=Math.round((xb-xa)/0.15),ny=Math.round((yb-ya)/0.15);
+ for(let k=0;k<=nx;k++)gb(0.0045,yb-ya,0.0045,xa+k*(xb-xa)/nx,(ya+yb)/2,-0.012);
+ for(let k=0;k<=ny;k++)gb(xb-xa,0.0045,0.0045,(xa+xb)/2,ya+k*(yb-ya)/ny,-0.016);
+ const L=GW_-0.02,p=L/Math.round(L/0.09),b=0.03,h=0.12,ts=new THREE.Shape();ts.moveTo(0,0);
+ for(let u=0;u<L-1e-6;u+=p){ts.lineTo(u,b);ts.lineTo(u+0.15*p,h);ts.lineTo(u+0.3*p,b+0.45*(h-b));ts.lineTo(u+0.45*p,h);ts.lineTo(u+0.62*p,b)}
+ ts.lineTo(L,b);ts.lineTo(L,0);ts.lineTo(0,0);const tm=new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:0.003,bevelEnabled:false}),mat(STL));tm.position.set(-GW_+0.01,y0+GH_,-0.0015);G.add(tm);}
+// dobradiças no muro do posto
+[0.35,1.05,1.75].forEach(y=>cyl(0.013,0.12,0.49,y,0.02,'y',0x8A8A8A));
+// ferrolho do lado dos fundos (-z) + porta-cadeado pelo lado da rua (+z), lado da parede da Loja 2
+gb(0.18,0.04,0.02,-GW_+0.1,1.05,-0.03,0x8A8A8A);cyl(0.008,0.12,-GW_-0.01,1.05,-0.03,'x',0x9A9A9A,G);
+gb(0.05,0.08,0.012,-GW_+0.04,1.20,0.025,0x2A2A2A);box(0.03,0.08,0.012,-0.47,1.20,0.03,0x2A2A2A);box(0.035,0.05,0.02,-0.47,1.12,0.05,0xC9A227);
+box(0.04,2.05,0.04,-0.48,1.075,-0.04,STL);  // batente na parede da Loja 2
+// arco de abertura (para o lado da rua)
+{const a=new THREE.Mesh(new THREE.RingGeometry(GW_-0.01,GW_,48,1,Math.PI/2,Math.PI/2),new THREE.MeshBasicMaterial({color:0xE8833A,side:THREE.DoubleSide}));a.rotation.x=-Math.PI/2;a.position.set(0.485,0.01,0);s.add(a)}
+sprite('↻ ABRE PARA DENTRO (LADO DOS FUNDOS)',0.1,0.08,-0.75,'#FFFFFF','#E8833A',s,0.03);
+window.setG=d=>{G.rotation.y=d*Math.PI/180};
+TAG=['rua','fundos','ambos'];
+dim([-0.5,2.4,0.1],[0.5,2.4,0.1],'vão ≈ 1,00 (medir)');dim([0.75,0,0.1],[0.75,2.05,0.1],'2,00 + pé');dim([0.9,2.05,0.1],[0.9,2.17,0.1],'dentes 0,12');
+TAG=['rua'];note('porta-cadeado (lado da rua)',-0.25,1.35,0.3);note('tela soldada Q-92 por dentro',0,0.6,0.2);note('dobradiças no muro do posto',0.35,1.9,0.25);
+TAG=['fundos','aberto'];note('ferrolho (lado dos fundos)',-0.2,0.9,-0.3);note('fica 10 cm antes da porta lateral',0,2.4,-0.4);
+TAG=null;
+})();
+{const n0=cnt();(function(){// Ventilação de metalon 1,00 × 0,20 (sem vidro) com travessa no meio e tela fina anti-inseto. +z = fora, -z = dentro.
+const WALL=0xB9B6AE,STL=0x1A1A1A,BW=1.00,BH=0.20,SIL=2.70,T=0.14,WW=2.2;
+box((WW-BW)/2,1.0,T,-BW/2-(WW-BW)/4,SIL-0.6+0.5,0,WALL);box((WW-BW)/2,1.0,T,BW/2+(WW-BW)/4,SIL-0.6+0.5,0,WALL);
+box(BW,0.6,T,0,SIL-0.3,0,WALL);box(BW,0.2,T,0,SIL+BH+0.1,0,WALL);
+box(WW,0.02,1.2,0,3.0,-0.5,0xF4F4F2,0.6);note('forro PVC 3,00',0.6,3.08,-0.6);
+// quadro de metalon 30×20 chumbado no vão
+box(BW,0.02,0.03,0,SIL+BH-0.01,0.02,STL);box(BW,0.02,0.03,0,SIL+0.01,0.02,STL);box(0.02,BH,0.03,-BW/2+0.01,SIL+BH/2,0.02,STL);box(0.02,BH,0.03,BW/2-0.01,SIL+BH/2,0.02,STL);
+// travessa de metalon cruzando no meio
+box(0.02,BH-0.02,0.03,0,SIL+BH/2,0.02,STL);
+// tela fina anti-inseto (por dentro)
+box(BW-0.02,BH-0.02,0.002,0,SIL+BH/2,-0.002,0x555555,0.25);
+for(let k=0;k<=60;k++)box(0.0012,BH-0.02,0.0012,-BW/2+0.01+k*(BW-0.02)/60,SIL+BH/2,-0.003,0x444444);
+for(let k=0;k<=12;k++)box(BW-0.02,0.0012,0.0012,0,SIL+0.01+k*(BH-0.02)/12,-0.004,0x444444);
+TAG=['v_fora','v_dentro','ambos'];
+dim([-BW/2,SIL+BH+0.25,0.1],[BW/2,SIL+BH+0.25,0.1],'1,00');dim([BW/2+0.2,SIL,0.1],[BW/2+0.2,SIL+BH,0.1],'0,20',[1,0,0]);
+dim([-BW/2,SIL-0.12,0.1],[0,SIL-0.12,0.1],'0,50');dim([0,SIL-0.12,0.1],[BW/2,SIL-0.12,0.1],'0,50');
+TAG=['v_fora'];note('quadro de metalon (sem vidro)',-0.25,SIL-0.3,0.3);note('travessa no meio',0,SIL+0.42,0.3);
+TAG=['v_dentro'];note('tela fina anti-inseto (colocada depois)',0,SIL-0.3,-0.35);note('peitoril 2,70 · topo 2,90',-0.5,SIL+0.45,-0.3);
+TAG=null;
+})();shift(n0,DX,-1.6);}
+sprite('1 · PORTÃO LATERAL (corredor)',0,2.75,0.6,'#FFFFFF','#0F6E56',s,0.034);
+sprite('2 · VENTILAÇÃO 1,00 × 0,20 (4 un.)',DX,1.75,0.6,'#FFFFFF','#0F6E56',s,0.034);
+TAG=null;
+const V={
+ambos:{p:[1.6,2.0,9.5],t:[1.6,1.2,0],nocut:1,a:0,c:'Os dois itens do pedido: 1) portão lateral do corredor (2,00 m, tela + dentes, abre para dentro) e 2) ventilação de metalon 1,00 × 0,20 com travessa no meio, sem vidro (4 unidades). Use os botões para ver cada um de perto.'},
+rua:{p:[0.1,1.3,3.4],t:[0,1.1,0],nocut:1,a:0,c:'Portão lateral, lado da rua: 2,00 m com tela soldada (igual ao portão da frente) e chapa de dentes em cima, preto. Dobradiças no muro do posto; porta-cadeado acessível pelo lado da rua.'},
+fundos:{p:[0.1,1.3,-3.4],t:[0,1.1,0],nocut:1,a:0,c:'Portão lateral, lado dos fundos: ferrolho do lado dos fundos, travando no batente da parede da Loja 2. Fica 10 cm antes da porta lateral da Loja 2.'},
+aberto:{p:[-0.2,4.0,-2.8],t:[0.1,0.7,-0.5],nocut:1,a:-90,c:'Portão lateral aberto: gira nas dobradiças do muro do posto para DENTRO (lado dos fundos) e encosta no muro do vizinho — o corredor fica livre.'},
+v_fora:{p:[DX+0.1,1.0,1.9],t:[DX,1.15,0],nocut:1,a:0,c:'Ventilação vista de fora: vão 1,00 × 0,20 a 2,70–2,90 m do piso, quadro de metalon e uma travessa de metalon cruzando no meio. SEM VIDRO e sem folha.'},
+v_dentro:{p:[DX+0.1,0.9,-1.9],t:[DX,1.1,0],nocut:1,a:0,c:'Ventilação vista de dentro: aba no quadro para prender depois a tela fina anti-inseto (a tela não entra no orçamento).'}};
+const CUT={n:[0,-1,0],c:v=>v,fmt:v=>'corte na altura de '+v.toFixed(2).replace('.',',')+' m'};
+sl.min=0.05;sl.max=2.2;sl.step=0.01;sl.value=1.05;
+const _go=go;go=function(k){setG(V[k].a);_go(k)};
+start('ambos');
+</script></body></html>
