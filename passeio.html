@@ -51,7 +51,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
 <li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
 <li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
-<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 6 basculantes; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para o lado da rua; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto, encostado no muro.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
+<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 6 basculantes; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
 <span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
 </main>
 <script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script>
@@ -399,7 +399,7 @@ box(0.2,0.42,0.2,3.72,0.1+0.21,3.85,0x1A1A1A);   // gabinete embaixo da mesa
 // pedidos em montagem
 [[3.45,2.35,0xB08850],[3.5,2.62,0xEFEFEF],[3.4,2.85,0xB08850]].forEach(([x,z,c])=>box(0.26,0.22,0.2,x,0.85+0.11,z,c));
 
-// ===== PORTÃO DO CORREDOR (nota 22/12): 10 cm antes da porta lateral, 2,00 m, tela + dentes, dobradiças no muro do posto, abre para a rua =====
+// ===== PORTÃO DO CORREDOR (nota 22/12): 10 cm antes da porta lateral, 2,00 m, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) =====
 const CG=new THREE.Group();CG.position.set(4.985,0,1.96);s.add(CG);
 {const gm=new THREE.MeshLambertMaterial({color:0x1A1A1A});const W=0.95,H=2.0,y0=0.05;
  const gb=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gm);m.position.set(x,y,z);CG.add(m)};
@@ -479,7 +479,7 @@ const STOPS={
 const stopNames={avenida:'Calçada',patio:'Pátio',corredor:'Corredor',lateral:'Porta lateral',atend:'Atendimento',cozinha:'Cozinha',fundos:'Fundos',banh:'Banheiros'};
 function enterWalk(k){const st=STOPS[k||'avenida'];frame.visible=true;
  if(!walk.on){walk.on=true;ctl.enabled=false;sprites.forEach(sp=>sp.visible=false);
-  roof.visible=true;mods.forEach((m,i)=>m.visible=!(i===2||i===3));CG.rotation.y=Math.PI/2;pFundos.rotation.y=Math.PI/2;pFundos.position.set(2.63,1.075,-5.55);
+  roof.visible=true;mods.forEach((m,i)=>m.visible=!(i===2||i===3));CG.rotation.y=-Math.PI/2;pFundos.rotation.y=Math.PI/2;pFundos.position.set(2.63,1.075,-5.55);
   pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.65,1.05,-6.35+0.0);cars.forEach(c=>c.visible=true);buildSolids();
   document.getElementById('wk').style.display='flex';document.getElementById('pad').style.display='grid';document.getElementById('vw').style.display='none'}
  cam.fov=65;cam.updateProjectionMatrix();
