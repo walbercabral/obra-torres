@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obra Torres – Porta lateral da Loja 2 (3D para o serralheiro)</title><style>body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2C2C2A;background:#F7F6F2;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}.sub{color:#5F5E5A;margin:0 0 12px}
+h2{font-size:18px;margin:26px 0 8px;color:#0F6E56}
+#v{width:100%;height:540px;border-radius:12px;overflow:hidden;background:#ECEAE3;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.vb{padding:8px 13px;border:1px solid #B4B2A9;border-radius:8px;background:#fff;color:#2C2C2A;font-size:14px;cursor:pointer}.vb.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+#slbox{display:none;align-items:center;gap:10px;background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px}#slbox input{flex:1}
+#cap{background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:10px 14px;font-size:14px}
+.card{background:#fff;border:1px solid #E0DED6;border-radius:12px;padding:12px 16px}.card li{margin:4px 0}
+img.d{width:100%;border-radius:12px;border:1px solid #E0DED6;background:#fff}
+.warn{background:#FAEEDA;border:1px solid #EF9F27;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}</style></head><body><main>
+<h1>Obra Torres – Porta lateral da Loja 2 (3D para o serralheiro)</h1><p class="sub">Porta de ferro 1,00 × 2,10, abrindo para fora · medidas em metros · sem valores (pedido de orçamento)</p>
+<div id="v"></div>
+<div class="bar"><button class="vb" data-v="fora">Vista de fora</button><button class="vb" data-v="dentro">Vista de dentro</button><button class="vb" data-v="aberta">Aberta</button><button class="vb" data-v="corte">Corte</button><button class="vb" id="bc">Ligar corte</button><button class="vb" id="bd">Esconder medidas</button><button class="vb" id="bn">Esconder nomes</button></div>
+<div id="slbox"><span>Mover o corte</span><input type="range" id="sl"><b id="slv"></b></div>
+<div id="cap"></div>
+<h2>Especificação</h2><div class="card"><ul><li><b>Vão: 1,00 × 2,10 m</b> na parede do corredor da Loja 2 (bloco 14 cm), colado na parede interna, do lado da cozinha. <b>Medir no local antes de fabricar.</b></li><li>Marco em tubo 50 × 30 mm (parede 2 mm) chumbado com grapas; folha com quadro em metalon 40 × 40 mm (parede 2 mm), travessa no meio e <b>chapa de aço nº 14 dos dois lados</b> (cega).</li><li><b>Abre para fora</b> (para o corredor), girando para o <b>lado direito de quem está dentro</b>: dobradiças do lado da parede interna (à esquerda de quem olha do corredor).</li><li>3 dobradiças de rolamento reforçadas + 2 pinos antiarrombamento do lado das dobradiças (importante em porta que abre para fora, com as dobradiças expostas).</li><li><b>Fechadura com chave só pelo lado de fora</b> (cilindro externo) a ~1,05 m, com puxador fixo por fora; por dentro abre sem chave.</li><li><b>Por dentro: 2 ferrolhos reforçados</b> a ~0,40 e ~1,70 m, do <b>lado esquerdo de quem sai</b> (lado da fechadura), travando no marco.</li><li>Acabamento: fundo anticorrosivo e esmalte/PU preto, igual às outras portas.</li></ul></div>
+<div class="warn"><b>Atenção:</b> aberta a 90° a porta fecha o corredor de 1,00 m; aberta a 180° encosta no muro e cobre parte da boqueta por fora. Prever um retentor/batedor de chão. O lado das dobradiças e o sentido de abertura devem ser conferidos na obra antes de fabricar.</div>
+
+<p class="sub" style="margin-top:14px">Obra Torres · Av. das Torres, Manaus · contato: Walber</p>
+</main><script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script>const el=document.getElementById('v'),cap=document.getElementById('cap');
+let W=el.clientWidth||360,H=el.clientHeight||480;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);el.appendChild(r.domElement);
+const s=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,W/H,0.05,120);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+s.add(new THREE.HemisphereLight(0xffffff,0x8c8c8c,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(4,8,6);s.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-4,3,-6);s.add(dl2);
+const clip=new THREE.Plane(new THREE.Vector3(-1,0,0),1e6);
+const M={};function mat(c,o){const k=c+'_'+(o||1);if(!M[k])M[k]=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:o!==undefined,opacity:o===undefined?1:o});return M[k]}
+function box(w,h,d,x,y,z,c,o,g){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);(g||s).add(m);return m}
+function cyl(r_,len,x,y,z,ax,c,g){const m=new THREE.Mesh(new THREE.CylinderGeometry(r_,r_,len,16),mat(c));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;(g||s).add(m);return m}
+let TAG=null;const dims=new THREE.Group();s.add(dims);const notes=new THREE.Group();s.add(notes);
+function sprite(txt,x,y,z,col,bg,g,sc){const cv=document.createElement('canvas');const c=cv.getContext('2d');c.font='bold 40px Arial';const w=c.measureText(txt).width+28;cv.width=w;cv.height=60;c.font='bold 40px Arial';c.fillStyle=bg||'rgba(255,255,255,0.94)';c.fillRect(0,0,w,60);c.fillStyle=col||'#185FA5';c.textBaseline='middle';c.fillText(txt,14,32);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,sizeAttenuation:false}));sp.renderOrder=20;const k=(sc||0.034)/60;sp.scale.set(w*k,60*k,1);sp.position.set(x,y,z);sp.userData.v=TAG;(g||notes).add(sp);return sp}
+const dm=new THREE.MeshBasicMaterial({color:0x185FA5,depthTest:false});
+function line(a,b,g){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const L=A.distanceTo(B);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,L,6),dm);m.renderOrder=15;m.position.copy(A.clone().add(B).multiplyScalar(0.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());m.userData.v=TAG;(g||dims).add(m)}
+function dim(a,b,txt,tick){line(a,b);const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const d=B.clone().sub(A).normalize();const t=tick||(Math.abs(d.y)>0.9?[1,0,0]:[0,1,0]);const T=new THREE.Vector3(...t).multiplyScalar(0.03);
+ [A,B].forEach(p=>line([p.x-T.x,p.y-T.y,p.z-T.z],[p.x+T.x,p.y+T.y,p.z+T.z]));const mid=A.clone().add(B).multiplyScalar(0.5);sprite(txt,mid.x,mid.y,mid.z,'#185FA5',undefined,dims)}
+function note(txt,x,y,z){return sprite(txt,x,y,z,'#2C2C2A','rgba(255,248,235,0.95)',notes,0.03)}
+let curView=null;
+function go(k){const v=V[k];curView=k;[dims,notes].forEach(gr=>gr.children.forEach(o=>o.visible=!o.userData.v||o.userData.v.includes(k)));const f=Math.max(1,1.45/cam.aspect);cam.position.set(v.t[0]+(v.p[0]-v.t[0])*f,v.t[1]+(v.p[1]-v.t[1])*f,v.t[2]+(v.p[2]-v.t[2])*f);ctl.target.set(...v.t);ctl.update();cap.textContent=v.c;
+ if(v.cut!==undefined){setCut(true,v.cut)}else if(v.nocut){setCut(false)}
+ document.querySelectorAll('.vb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+const sl=document.getElementById('sl'),bc=document.getElementById('bc'),slv=document.getElementById('slv');
+let cutOn=false;
+function setCut(on,val){cutOn=on;if(val!==undefined)sl.value=val;bc.classList.toggle('on',on);bc.textContent=on?'Tirar corte':'Ligar corte';document.getElementById('slbox').style.display=on?'flex':'none';applyCut()}
+let cutApplied=false;function applyCut(){const v=parseFloat(sl.value);slv.textContent=CUT.fmt(v);if(cutOn!==cutApplied){Object.values(M).forEach(m=>{m.clippingPlanes=cutOn?[clip]:[];m.needsUpdate=true});r.localClippingEnabled=cutOn;cutApplied=cutOn}if(cutOn){clip.normal.set(...CUT.n);clip.constant=CUT.c(v)}}
+sl.oninput=applyCut;bc.onclick=()=>setCut(!cutOn);
+const bd=document.getElementById('bd');bd.onclick=()=>{dims.visible=!dims.visible;bd.textContent=dims.visible?'Esconder medidas':'Mostrar medidas';bd.classList.toggle('on',!dims.visible)};
+const bn=document.getElementById('bn');bn.onclick=()=>{notes.visible=!notes.visible;bn.textContent=notes.visible?'Esconder nomes':'Mostrar nomes';bn.classList.toggle('on',!notes.visible)};
+document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+window.addEventListener('resize',()=>{W=el.clientWidth;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
+function start(k){go(k);(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam)})()}
+
+const BL=0x1B1C1E,WALL=0xB9B6AE,MAR=0x111111,GRY=0x6B6B6B;
+// +z = fora (corredor), -z = dentro (cozinha). Visto de fora: dobradiças à ESQUERDA (x<0), fechadura e ferrolhos à DIREITA (x>0).
+function wallWithOpening(cx,ow,oh,wh,ww){box((ww-ow)/2,wh,0.14,cx-ow/2-(ww-ow)/4,wh/2,0,WALL);box((ww-ow)/2,wh,0.14,cx+ow/2+(ww-ow)/4,wh/2,0,WALL);box(ow,wh-oh,0.14,cx,oh+(wh-oh)/2,0,WALL);box(ww,0.04,1.6,cx,-0.02,0.2,0xD8CFBE)}
+const OW=1.0,OH=2.10;wallWithOpening(0,OW,OH,3.0,2.6);
+// marco 50×30 na face de fora
+box(0.05,OH,0.03,-OW/2+0.025,OH/2,0.055,MAR);box(0.05,OH,0.03,OW/2-0.025,OH/2,0.055,MAR);box(OW,0.05,0.03,0,OH-0.025,0.055,MAR);
+// folha (gira para fora pela dobradiça da esquerda); grupo com pivô na dobradiça
+const leaf=new THREE.Group();s.add(leaf);const fw=OW-0.11,fh=OH-0.06,y0=0.005,HX=-fw/2;leaf.position.set(HX,0,0.07);
+function lb(w,h,d,x,y,z,c){return box(w,h,d,x-HX,y,z-0.07,c,undefined,leaf)}
+function lc(r_,len,x,y,z,ax,c){return cyl(r_,len,x-HX,y,z-0.07,ax,c,leaf)}
+lb(0.04,fh,0.04,-fw/2+0.02,y0+fh/2,0.03,GRY);lb(0.04,fh,0.04,fw/2-0.02,y0+fh/2,0.03,GRY);lb(fw,0.04,0.04,0,y0+0.02,0.03,GRY);lb(fw,0.04,0.04,0,y0+fh-0.02,0.03,GRY);lb(fw-0.08,0.04,0.04,0,y0+fh/2,0.03,GRY);
+lb(fw,fh,0.002,0,y0+fh/2,0.051,BL);lb(fw,fh,0.002,0,y0+fh/2,0.009,BL);           // chapa nº 14 fora e dentro
+// fechadura: cilindro só por fora + puxador fixo por fora
+lb(0.05,0.16,0.012,fw/2-0.07,1.05,0.058,0x2A2A2A);lc(0.011,0.02,fw/2-0.07,1.02,0.068,'z',0xC9A227);
+lc(0.013,0.30,fw/2-0.07,1.30,0.10,'y',0xBFBFBF);[1.17,1.43].forEach(y=>lc(0.007,0.04,fw/2-0.07,y,0.08,'z',0xBFBFBF));
+// por dentro: borboleta da fechadura (sem chave) + 2 ferrolhos do lado da fechadura
+lb(0.05,0.12,0.012,fw/2-0.07,1.05,0.002,0x2A2A2A);lb(0.05,0.012,0.02,fw/2-0.07,1.05,-0.008,0x8A8A8A);
+[0.40,1.70].forEach(y=>{lb(0.12,0.035,0.012,fw/2-0.09,y,0.002,0x2A2A2A);lc(0.008,0.10,fw/2+0.0,y,-0.004,'x',0x9A9A9A)});
+// receptores dos ferrolhos no marco (dentro)
+[0.40,1.70].forEach(y=>box(0.03,0.05,0.03,OW/2-0.025,y,0.02,0x2A2A2A));
+// 3 dobradiças reforçadas + pinos antiarrombamento
+[0.30,1.04,1.78].forEach(y=>cyl(0.013,0.12,-OW/2+0.055,y,0.072,'y',0x8A8A8A));
+[0.70,1.40].forEach(y=>cyl(0.006,0.03,-OW/2+0.07,y,0.03,'x',0xBBBBBB));
+// arco de abertura (fora)
+{const a=new THREE.Mesh(new THREE.RingGeometry(fw-0.01,fw,48,1,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0xD85A30,side:THREE.DoubleSide}));a.rotation.x=-Math.PI/2;a.position.set(HX,0.01,0.07);s.add(a)}
+let ang=0;function setAng(d){ang=d;leaf.rotation.y=-d*Math.PI/180}
+// medidas
+TAG=['fora','aberta'];
+dim([-OW/2,2.35,0.12],[OW/2,2.35,0.12],'vão 1,00');dim([-0.75,0,0.12],[-0.75,OH,0.12],'vão 2,10');
+TAG=['fora'];
+dim([0.65,0,0.14],[0.65,1.05,0.14],'fechadura 1,05',[0,0,1]);dim([0.8,1.15,0.14],[0.8,1.45,0.14],'puxador ≈ 0,30',[0,0,1]);
+note('dobradiças (3) – lado esquerdo de fora',-0.55,2.2,0.2);note('fechadura: chave SÓ por fora',0.45,0.85,0.2);note('chapa nº 14 preta, cega',0,0.3,0.15);note('marco 50×30',0.5,2.2,0.15);
+TAG=['dentro'];
+dim([0.62,0,-0.12],[0.62,0.40,-0.12],'0,40',[0,0,1]);dim([0.72,0,-0.12],[0.72,1.70,-0.12],'1,70',[0,0,1]);dim([0.82,0,-0.12],[0.82,1.05,-0.12],'1,05',[0,0,1]);
+note('2 ferrolhos (lado esquerdo de quem sai)',0.2,1.9,-0.2);note('fechadura: abre por dentro sem chave',0.25,1.2,-0.2);note('chapa nº 14 também por dentro',-0.1,0.6,-0.15);note('dobradiças: lado direito de quem está dentro',-0.45,2.25,-0.2);
+TAG=['aberta'];
+note('abre PARA FORA (corredor)',-0.2,2.3,0.6);note('corredor 1,00',0.2,0.15,0.8);
+TAG=['corte'];
+dim([-0.5,1.0,0.12],[0.5,1.0,0.12],'vão 1,00',[0,0,1]);dim([0.62,1.0,-0.07],[0.62,1.0,0.07],'parede 0,14',[1,0,0]);
+note('marco 50×30',-0.47,1.0,0.16);note('folha: quadro 40×40 + chapa dos dois lados',0.1,1.0,-0.15);
+TAG=null;
+const V={
+fora:{p:[0.15,1.3,3.0],t:[0,1.1,0],nocut:1,c:'Vista do corredor (de fora): porta cega de chapa nº 14 preta, vão 1,00 × 2,10. Dobradiças à esquerda de quem olha de fora; fechadura com chave só por fora e puxador fixo à direita. Abre para fora.'},
+dentro:{p:[0.1,1.3,-3.0],t:[0,1.1,0],nocut:1,c:'Vista de dentro (cozinha): chapa nº 14 também por dentro, fechadura que abre sem chave por dentro e 2 ferrolhos (0,40 e 1,70) do lado esquerdo de quem sai. As dobradiças ficam do lado direito de quem está dentro.'},
+aberta:{p:[2.2,2.6,2.8],t:[0,0.9,0.4],nocut:1,c:'Porta aberta para fora, girando para o lado direito de quem está dentro (lado da parede interna). Aberta a 90° ela fecha o corredor de 1,00 m; a 180° encosta no muro e cobre parte da boqueta por fora. O ideal é um retentor/batedor para segurar a porta aberta.'},
+corte:{p:[0.1,2.7,0.9],t:[0,0.95,0],cut:1.05,c:'Corte horizontal na altura da fechadura (1,05 m): parede de 14 cm, marco 50 × 30, folha com quadro 40 × 40 e chapa dos dois lados.'}};
+const CUT={n:[0,-1,0],c:v=>v,fmt:v=>'corte na altura de '+v.toFixed(2).replace('.',',')+' m'};
+sl.min=0.05;sl.max=2.6;sl.step=0.01;sl.value=1.05;
+const _go=go;go=function(k){setAng(k==='aberta'?90:0);_go(k)};
+start('fora');
+</script></body></html>
