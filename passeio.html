@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Obra Torres - Passeio 3D</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2C2C2A;background:#F7F6F2;line-height:1.45;-webkit-user-select:none;user-select:none}
+main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;margin:0 0 2px}.sub{color:#5F5E5A;font-size:13px;margin:0 0 10px}
+#wrap{position:relative}#v{width:100%;height:68vh;min-height:380px;border-radius:12px;overflow:hidden;background:#DCE8F0;touch-action:none}
+#pad{position:absolute;left:10px;bottom:10px;display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px;gap:6px}
+#pad button{border:0;border-radius:12px;background:rgba(20,20,20,0.55);color:#fff;font-size:22px;touch-action:none}
+#cap{font-size:14px;color:#444441;margin:8px 0;min-height:40px}.bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.vb{padding:8px 12px;border:1px solid #B4B2A9;border-radius:8px;background:#fff;color:#2C2C2A;font-size:14px;cursor:pointer}.vb.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+.go{background:#0F6E56;color:#fff;border-color:#0F6E56;font-weight:600}.lb{font-size:12px;color:#888780;width:100%;margin-top:4px}
+.card{background:#fff;border:1px solid #E0DED6;border-radius:12px;padding:10px 14px;font-size:14px}li{margin:2px 0}
+</style></head><body><main>
+<h1>Obra Torres – passeio 3D</h1>
+<p class="sub">Terreno inteiro com as definições até 22/12. Toque em <b>Passear</b>: arraste a tela para olhar em volta e segure as setas para andar.</p>
+<div id="wrap"><div id="v"></div>
+<div id="pad" style="display:none"><span></span><button data-m="f">▲</button><span></span><button data-m="l">⟲</button><button data-m="b">▼</button><button data-m="r">⟳</button></div></div>
+<div id="cap"></div>
+<div class="bar" id="vw">
+<button class="vb go" id="bw">🚶 Passear</button>
+<button class="vb on" data-v="terreno">Terreno</button><button class="vb" data-v="iso">Galpão</button><button class="vb" data-v="frente">Frente</button><button class="vb" data-v="lado">Lado direito</button><button class="vb" data-v="fundos">Fundos</button><button class="vb" data-v="corredor">Corredor e quintal</button><button class="vb" data-v="cima">De cima</button>
+<button class="vb" id="tg">Tirar telha</button><button class="vb" id="tp">Tirar portão</button><button class="vb" id="nt">Noite (LED)</button>
+<button class="vb" data-v="portao" style="display:none"></button><button class="vb" data-v="banh" style="display:none"></button><button class="vb" id="est" style="display:none"></button>
+</div>
+<div class="bar" id="wk" style="display:none">
+<div class="lb">Ir direto para:</div>
+<button class="vb" data-s="avenida">Calçada</button><button class="vb" data-s="patio">Pátio</button><button class="vb" data-s="corredor">Corredor</button><button class="vb" data-s="lateral">Porta lateral</button><button class="vb" data-s="atend">Atendimento</button><button class="vb" data-s="cozinha">Cozinha</button><button class="vb" data-s="fundos">Fundos</button><button class="vb" data-s="banh">Banheiros</button>
+<button class="vb" id="bx">✕ Sair do passeio</button>
+</div>
+<div class="card"><b>O que está neste 3D</b><ul style="padding-left:18px;margin:6px 0">
+<li>Loja 2 com a <b>frente fechada</b> e <b>porta lateral de 0,80 × 2,10</b> no corredor, de 0,10 a 0,90 m da frente (posição A, a única que não bate em equipamento). Boqueta na mesma parede.</li>
+<li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
+<li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
+<li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
+<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
+<span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
+</main>
+<script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const el=document.getElementById('v'),cap=document.getElementById('cap');
+let W=el.clientWidth,H=el.clientHeight;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);el.appendChild(r.domElement);
+const s=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,W/H,0.1,300);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.target.set(0,2,0);ctl.enableDamping=true;
+const hemi=new THREE.HemisphereLight(0xffffff,0x777777,0.85);s.add(hemi);
+const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(8,15,10);s.add(dl);
+function mat(c,o){return new THREE.MeshLambertMaterial({color:c,transparent:o!==undefined,opacity:o===undefined?1:o})}
+function box(w,h,d,x,y,z,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);s.add(m);return m}
+const yAt=x=>4.0-0.075*(x+4);
+const ang=Math.atan(0.075);
+box(16,0.04,18,0.5,-0.02,0,0xC0DD97);
+box(8,0.1,10,0,0.05,0,0xB4B2A9);
+// corredor (12/12): piso de concreto descendo ~1% para a frente, até o nível do pátio
+{const L=10.0,drop=0.13,sl=new THREE.Mesh(new THREE.BoxGeometry(1,0.06,L),mat(0xDAD6CC));sl.position.set(4.5,0.03-drop/2-0.03,0);sl.rotation.x=-Math.atan(drop/L);s.add(sl);}
+const wall=0xE8E4DA;
+box(0.15,4,10,-3.925,2,0,wall);
+(function(){const zs=[[-5,1.7,0,3.4],[1.7,2.4,0,3.4],[2.4,3.2,0,1.10],[2.4,3.2,1.40,3.4],[3.2,3.96,0,3.4],[3.96,4.76,2.10,3.4],[4.76,5,0,3.4]];
+ zs.forEach(([a,b,y1,y2])=>box(0.15,y2-y1,b-a,3.925,(y1+y2)/2,(a+b)/2,wall));
+ box(0.8,2.1,0.04,3.86-0.4,1.05,4.74,0x2B2D30);      // folha aberta 90° para dentro
+ box(0.05,0.03,0.9,3.85,0.83+0.3,2.8,0x9C978D);   // peitoril da boqueta
+})();
+const sh=new THREE.Shape();sh.moveTo(-4,0);sh.lineTo(4,0);sh.lineTo(4,3.4);sh.lineTo(-4,4.0);sh.lineTo(-4,0);
+const bw=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.15,bevelEnabled:false}),mat(wall));bw.position.z=-5;s.add(bw);
+// ---- Fachada: duas lojas ----
+const fac=0xDAD5CB, FH=4.05, fz=5.1;
+box(0.8,FH,0.2,-3.6,FH/2,fz,fac);
+box(2.65,FH-2.3,0.2,-1.875,2.3+(FH-2.3)/2,fz,fac);
+box(3.1,FH,0.2,1.0,FH/2,fz,fac);
+box(1.0,FH,0.2,3.05,FH/2,fz,fac);
+box(0.45,FH,0.2,3.775,FH/2,fz,fac);
+box(2.95,0.15,0.22,-1.875,2.375,fz+0.01,0x141414);
+
+box(2.65,2.3,0.04,-1.875,1.15,fz,0x9CC3D5,0.55);
+[-3.2,-2.32,-1.43,-0.55].forEach(x=>box(0.06,2.3,0.08,x,1.15,fz,0x2B2D30));
+box(2.65,0.06,0.08,-1.875,2.27,fz,0x2B2D30);
+
+
+
+
+box(0.18,FH,0.26,0.2,FH/2,fz,0x2A2523);
+box(8.1,0.12,0.32,0,FH+0.06,fz,0x1A1A1A);
+// arremate do canto direito (ACM preto) escondendo a ponta da telha e da calha
+box(0.68,1.0,0.22,4.34,FH-0.5,fz,0x1A1A1A);box(0.72,0.12,0.32,4.36,FH+0.06,fz,0x1A1A1A);box(0.04,1.0,0.7,4.66,FH-0.5,fz-0.35,0x1A1A1A);
+box(0.15,yAt(0.2)-0.25,10,0.2,(yAt(0.2)-0.25)/2,0,0xE8E4DA,0.9);
+
+const frame=new THREE.Group();s.add(frame);
+const steel=mat(0x444441);
+const orange=mat(0xD85A30);
+function bar(x1,y1,x2,y2,z,th,m){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);const b=new THREE.Mesh(new THREE.BoxGeometry(L,th,th),m);b.position.set((x1+x2)/2,(y1+y2)/2,z);b.rotation.z=Math.atan2(dy,dx);frame.add(b)}
+// vigas de perfil U atravessando os 8 m, a cada ~1,6 m, com beiral de ~35 cm no corredor (como na obra)
+for(let i=0;i<7;i++){const z=-4.8+i*1.6;bar(-4,yAt(-4)-0.13,4.35,yAt(4.35)-0.13,z,0.08,orange)}
+// terças ao longo dos 10 m (estimativa)
+for(let i=0;i<7;i++){const x=-3.7+i*7.4/6;const m=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.075,10),steel);m.position.set(x,yAt(x)-0.05,0);m.rotation.z=-ang;frame.add(m)}
+const roof=new THREE.Group();s.add(roof);
+const tl=new THREE.Mesh(new THREE.BoxGeometry(8.35,0.03,10.1),mat(0xB4B2A9,0.92));tl.position.set(0.15,yAt(0.15)+0.01,0);tl.rotation.z=-ang;roof.add(tl);
+for(let z=-4.8;z<=4.8;z+=0.5){const rb=new THREE.Mesh(new THREE.BoxGeometry(8.35,0.04,0.05),mat(0x888780));rb.position.set(0.15,yAt(0.15)+0.04,z);rb.rotation.z=-ang;roof.add(rb)}
+roof.add(new THREE.ArrowHelper(new THREE.Vector3(1,-0.075,0).normalize(),new THREE.Vector3(-2.8,yAt(-2.8)+0.35,0),5,0x185FA5,0.7,0.4));
+const blue=0x378ADD;
+const ca=box(0.25,0.18,12.5,4.45,yAt(4.3)-0.12,-1.1,blue);ca.rotation.x=-0.01;
+const dh=yAt(4.3)-0.27;
+
+// ÁGUA DE CHUVA DOS FUNDOS (22/12): descidas encostadas nos muros e cano enterrado até a caixa 60×60
+const pv=(a,b,rad,m)=>{const L=a.distanceTo(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,L,12),m);c.position.copy(a.clone().add(b).multiplyScalar(0.5));c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());s.add(c);return c};
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z),buried=mat(0x378ADD,0.55);
+// 1) descida da calha principal: no canto do muro do posto com o L (fora do caminho do corredor)
+{const top=yAt(4.3)-0.2;box(0.2,0.12,0.55,4.72,top+0.02,-7.15,blue);   // bocal + curva da calha até o muro
+ pv(V3(4.9,top,-7.2),V3(4.9,0.05,-7.2),0.05,mat(blue));
+ box(0.3,0.06,0.3,4.85,0.03,-7.2,0x9C978D);}                            // caixa de areia/inspeção no pé da descida
+// 2) calha nova na queda dos fundos: a faixa do telhado que passa do L (≈0,65 m) jogava água no barranco
+{const xc=2.74,top=yAt(xc)-0.12;
+ box(0.2,0.15,0.75,xc,top,-7.68,blue);                                  // calha curta, caindo para o L
+ box(0.04,0.15,0.2,xc,top,-8.05,blue);                                  // tampa da ponta
+ pv(V3(xc,top-0.08,-7.48),V3(xc,0.05,-7.48),0.05,mat(blue));            // descida encostada no muro em L, pelo lado de fora
+ box(0.3,0.06,0.3,xc,0.03,-7.62,0x9C978D);}
+// 3) canos enterrados (azul claro): a descida nova passa por baixo do L, junta com a principal e segue rente ao muro do posto até a caixa
+pv(V3(2.74,-0.12,-7.62),V3(4.85,-0.12,-7.25),0.05,buried);
+pv(V3(4.85,-0.12,-7.2),V3(4.85,-0.12,-3.55),0.05,buried);
+pv(V3(4.85,-0.12,-3.55),V3(4.72,-0.12,-3.5),0.05,buried);
+const dp={},hp={};
+// parede da Loja 2 a 3,00 m da frente (atendimento | cozinha), porta de 1,00 m a 0,70 m da parede do corredor
+(function(){const sh=new THREE.Shape();sh.moveTo(0.27,0);sh.lineTo(2.16,0);sh.lineTo(2.16,2.1);sh.lineTo(3.16,2.1);sh.lineTo(3.16,0);sh.lineTo(3.86,0);sh.lineTo(3.86,yAt(3.86)-0.05);sh.lineTo(0.27,yAt(0.27)-0.05);sh.lineTo(0.27,0);
+ const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.14,bevelEnabled:false}),mat(0xD9D4C8));m.position.set(0,0,1.93);s.add(m);})();
+// ---- Fundos: banheiros, laje, caixa d'água e puxada ----
+const wcCol=0xEDE6D6;
+box(1,2.5,2,-3.5,1.25,-6,wcCol);
+box(1,2.5,2,-2.5,1.25,-6,wcCol);
+box(0.04,2.5,2,-3,1.25,-6,0xBDB5A3);
+box(2.2,0.14,2.2,-3,2.43,-6,0xB4B2A9);   // laje: topo a 2,50 m
+const tq=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.75,1.0,28),mat(0x1F4E79));tq.position.set(-3,2.5+0.5,-6);s.add(tq);   // caixa 2.000 L: 1,13 m com a tampa
+const tqTop=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.8,0.13,28),mat(0x1F4E79));tqTop.position.set(-3,2.5+1.0+0.065,-6);s.add(tqTop);
+const doorM=mat(0x5B3A22);
+const pWC1=box(0.7,2.1,0.04,-3.5,1.05,-4.98,0x5B3A22);
+const pWC2=box(0.04,2.1,0.7,-1.98,1.05,-6,0x5B3A22);
+const pFundos=box(1.0,2.15,0.04,2.15,1.075,-4.98,0x2B2D30);
+// calçada de trás (12/12): 3 m de largura, 7 cm abaixo do piso do galpão, indo até o corredor
+box(4.6,0.08,3,0.3,-0.01,-6.5,0xDAD6CC);box(1.4,0.08,2.35,3.3,-0.01,-6.175,0xDAD6CC);
+box(2,0.08,1,-3,-0.01,-7.5,0xDAD6CC);     // atrás dos banheiros
+box(1,0.08,2.35,4.5,-0.01,-6.175,0xDAD6CC);    // trecho do corredor atrás do galpão
+function lbl(txt,x,y,z,col){const cv=document.createElement('canvas');cv.width=1000;cv.height=96;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,0.92)';c.fillRect(0,0,1000,96);c.fillStyle=col||'#2C2C2A';c.font='bold 38px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,500,50);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.renderOrder=10;sp.scale.set(3.75,0.36,1);sp.position.set(x,y,z);s.add(sp);return sp}
+lbl('Calçada de trás: 3 m, 7 cm abaixo do galpão',1,0.9,-6.6,'#185FA5');
+lbl('Chuva dos fundos: 2 descidas → cano enterrado → caixa 60×60',3.6,2.2,-8.6,'#185FA5');
+lbl('Caminho 2 m (a fazer)',2.2,0.8,17,'#5F5E5A');lbl('Calçada das lojas 1,50 m (a fazer)',0.5,0.8,7.4,'#5F5E5A');lbl('Piso da entrada (já feito)',-0.5,0.8,26.5,'#5F5E5A');lbl('Sem piso (terra)',-1.8,0.8,13,'#8A4B1F');
+lbl('Corredor: caimento ~1% para a frente',4.5,0.9,1.5,'#185FA5');
+// NOVO (12/12): a puxada separada sai; a cobertura do galpão continua 3 m para trás, com a mesma queda para a direita
+{const XC=2.657;
+ const sh1=new THREE.Mesh(new THREE.BoxGeometry(XC+4,0.03,3.0),mat(0xB4B2A9,0.92));sh1.position.set((XC-4)/2,yAt((XC-4)/2)+0.01,-6.5);sh1.rotation.z=-ang;roof.add(sh1);
+ const sh2=new THREE.Mesh(new THREE.BoxGeometry(4.35-XC,0.03,2.35),mat(0xB4B2A9,0.92));sh2.position.set((XC+4.35)/2,yAt((XC+4.35)/2)+0.01,-6.175);sh2.rotation.z=-ang;roof.add(sh2);   // recorte: não passa do muro em L
+ for(let x=-3.6;x<=3.7;x+=1.0){const d=x<XC?3.0:2.35;box(0.075,0.04,d,x,yAt(x)-0.06,-5-d/2,0x2A2A2A)}
+ const bm=new THREE.Mesh(new THREE.BoxGeometry(XC+4,0.1,0.075),mat(0x2A2A2A));bm.position.set((XC-4)/2,yAt((XC-4)/2)-0.12,-7.95);bm.rotation.z=-ang;s.add(bm);
+ [-3.95,0.2,2.2].forEach(x=>box(0.1,yAt(x)-0.15,0.1,x,(yAt(x)-0.15)/2,-7.95,0x2A2A2A));}                  // pilares de apoio (sugestão)
+
+const brick=0xC26A43;
+box(0.15,2.5,14,-4.075,1.25,-12,brick);
+// muro diagonal com ABERTURA proposta de 1,20 m junto à quina da Loja 2 (passagem corredor ↔ quintal)
+{const A=new THREE.Vector3(4,0,-5),B=new THREE.Vector3(-4,0,-19),Lt=A.distanceTo(B),J=new THREE.Vector3(4+(-7.35+5)*8/14,0,-7.35),f=A.distanceTo(J)/Lt,P=A.clone().lerp(B,f),Lw=P.distanceTo(B);
+ const dg=new THREE.Mesh(new THREE.BoxGeometry(Lw,2.5,0.15),mat(brick));dg.position.set((P.x+B.x)/2,1.25,(P.z+B.z)/2);dg.rotation.y=-Math.atan2(14,8);s.add(dg);}
+// PROPOSTA: muro do posto prolongado +5 m (até 7,65 m atrás do galpão) e barranco cavado até essa linha
+box(0.15,2.5,5.0,5.08,1.25,-4.85,0xBDB8AD);   // muro novo (alvenaria) emendando no muro do posto
+box(Math.abs(5-(4+(-7.35+5)*8/14))+0.15,2.5,0.15,(5+(4+(-7.35+5)*8/14))/2,1.25,-7.35,0xBDB8AD); // perna do L: fecha para a esquerda até o muro de trás (diagonal)
+const tri=new THREE.Shape();tri.moveTo(-4,5);tri.lineTo(-4,19);tri.lineTo(4,5);tri.lineTo(-4,5);
+const tg2=new THREE.Mesh(new THREE.ShapeGeometry(tri),mat(0xE3DCCB));tg2.rotation.x=Math.PI/2;tg2.position.y=0.01;s.add(tg2);
+// ---- Barranco atrás do muro diagonal (forma ilustrativa) ----
+(function(){const g=new THREE.PlaneGeometry(44,44,88,88);g.rotateX(-Math.PI/2);g.translate(0,0,-14);
+const nx=0.868,nz=-0.496,pos=g.attributes.position;
+for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);const d=nx*(x-0)+nz*(z+12);let h=Math.max(0,Math.min(6,(d-0.3)*0.9));if(x<-4.2&&z>-19)h=0;if(z>-4.6)h=0;if(z>-7.6&&x>4+(z+5)*8/14-0.3&&x<5.3)h=0;if(x>5.25&&z>-7.5)h=0;pos.setY(i,h>0?h:-0.05)}
+g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xC9A070}));s.add(m)})();
+// ---- Fossa (já construída) e linha de esgoto ----
+box(1.2,0.12,1.5,-2.8,0.06,-15,0x9C978D);
+// esgoto (12/12): o tubo da fossa vai direto para os 2 vasos sanitários (WC 1 e WC 2)
+(function(){const seg=(p,q,w)=>{const L=p.distanceTo(q);const tr=new THREE.Mesh(new THREE.BoxGeometry(w||0.3,0.03,L),mat(0x7A4A2A));tr.position.copy(p.clone().add(q).multiplyScalar(0.5));tr.rotation.y=Math.atan2(q.x-p.x,q.z-p.z);s.add(tr)};
+ const F=new THREE.Vector3(-2.6,0.03,-14.2),J=new THREE.Vector3(-3.0,0.03,-7.6),V1=new THREE.Vector3(-3.5,0.03,-6.9),V2=new THREE.Vector3(-2.5,0.03,-6.9);
+ seg(F,J);seg(J,V1,0.2);seg(J,V2,0.2);
+ [V1,V2].forEach(v=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.25,12),mat(0xE8E4DA));c.position.set(v.x,0.12,v.z);s.add(c)});
+ lbl('Esgoto dos 2 vasos → fossa',-3.1,0.9,-10.5,'#7A3E12')})();
+// ---- Ramal da direita em espera (V até a fossa) ----
+(function(){const a=new THREE.Vector3(3.0,0.02,-5.6),b=new THREE.Vector3(-2.3,0.02,-14.3);const L=a.distanceTo(b);const tr=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.03,L),mat(0xB58A5E,0.7));tr.position.copy(a.clone().add(b).multiplyScalar(0.5));tr.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);s.add(tr);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.35,16),mat(0xD85A30));cap.position.set(3.0,0.17,-5.6);s.add(cap)})();
+// ---- Revestimento amadeirado (porcelanato 20 x 122) ----
+(function(){
+const W=2048,Hc=1036,cv=document.createElement('canvas');cv.width=W;cv.height=Hc;const g=cv.getContext('2d');
+const rowH=Hc/4.05*0.2, plL=W/8*1.22;let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+for(let r=0;r*rowH<Hc;r++){const y=Hc-(r+1)*rowH;const off=(r%2)*plL/2;for(let x=-off;x<W;x+=plL){const l=36+rnd()*10;g.fillStyle='hsl(28,'+(26+rnd()*6)+'%,'+l+'%)';g.fillRect(x,y,plL,rowH);
+g.strokeStyle='rgba(60,38,22,0.18)';g.lineWidth=1;for(let k=0;k<5;k++){const yy=y+4+rnd()*(rowH-8);g.beginPath();g.moveTo(x+4,yy);g.bezierCurveTo(x+plL*0.3,yy+rnd()*4-2,x+plL*0.7,yy+rnd()*4-2,x+plL-4,yy);g.stroke()}
+g.fillStyle='rgba(35,22,12,0.55)';g.fillRect(x,y,2,rowH)}g.fillStyle='rgba(35,22,12,0.6)';g.fillRect(0,y,W,2)}
+g.fillStyle='#FFFFFF';g.font='bold 110px Arial';g.textAlign='center';g.textBaseline='middle';
+g.fillText('LOJA 1',W*(2.1/8),Hc*(1-3.35/4.05));g.fillText('LOJA 2',W*(7.05/8),Hc*(1-3.35/4.05));
+g.fillRect(W*(2.1/8)-60,Hc*(1-3.35/4.05)+70,120,8);g.fillRect(W*(7.05/8)-60,Hc*(1-3.35/4.05)+70,120,8);
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1/8,1/4.05);tex.offset.set(0.5,0);
+const sh=new THREE.Shape();[[-4,0],[-3.2,0],[-3.2,2.3],[-0.55,2.3],[-0.55,0],[4,0],[4,4.05],[-4,4.05]].forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
+const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({map:tex}));m.position.z=5.1+0.111;s.add(m);
+// toldos de 1 m de profundidade
+const blk=mat(0x121314);function toldo(x0,x1){const w=x1-x0,cx=(x0+x1)/2,z0=5.21;
+box(w,0.03,1.0,cx,2.62,z0+0.5,0x2A2C30,0.75);
+box(w,0.12,0.06,cx,2.6,z0+1.0,0x121314);box(0.06,0.1,1.0,x0,2.6,z0+0.5,0x121314);box(0.06,0.1,1.0,x1,2.6,z0+0.5,0x121314);
+[x0+0.1,x1-0.1].forEach(x=>{const a=new THREE.Vector3(x,3.35,z0),b=new THREE.Vector3(x,2.66,z0+0.98);const L=a.distanceTo(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,L,8),blk);c.position.copy(a.clone().add(b).multiplyScalar(0.5));c.lookAt(b);c.rotateX(Math.PI/2);s.add(c)})}
+toldo(-3.35,-0.4);
+// floreira com plantas (~60 cm)
+box(2.85,0.3,0.5,0.975,0.15,5.47,0x2A2523);
+for(let i=0;i<7;i++){const x=-0.3+i*0.42;const sp=new THREE.Mesh(new THREE.SphereGeometry(0.2,14,10),mat(i%2?0x3E7A3A:0x5A9A4E));sp.scale.set(1,1.35,1);sp.position.set(x,0.3+0.26,5.47);s.add(sp)}
+})();
+// ---- LED da fachada (modo noite) ----
+const night=new THREE.Group();night.visible=false;s.add(night);
+const ledM=new THREE.MeshBasicMaterial({color:0xFFD08A});
+function led(w,h,d,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ledM);m.position.set(x,y,z);night.add(m)}
+function spot(x,y,z,tx,ty,tz,inten,ang,dist){const l=new THREE.SpotLight(0xFFC27A,inten,dist,ang,0.85,1.2);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);night.add(l);night.add(l.target)}
+function pt(x,y,z,inten,dist,c){const l=new THREE.PointLight(c||0xFFC27A,inten,dist,1.5);l.position.set(x,y,z);night.add(l)}
+// 1. topo: perfil lavando a madeira
+led(7.8,0.03,0.04,0,3.97,5.26);
+[-3.2,-1.6,0,1.6,3.2].forEach(x=>spot(x,3.95,5.5,x,0.8,5.2,7,0.75,7));
+// 2. sob os toldos
+[[-3.35,-0.4]].forEach(([a,b])=>{const cx=(a+b)/2,w=b-a;led(w-0.1,0.02,0.03,cx,2.55,6.17);spot(cx,2.5,5.8,cx,0,6.2,6,0.95,5)});
+// 3. letreiros com halo
+pt(-1.9,3.35,5.4,4,1.8);pt(3.05,3.35,5.4,4,1.8);
+// 4. pilar central
+led(0.03,3.7,0.03,0.2,1.95,5.245);
+// 5. floreira de baixo para cima
+[-0.1,0.975,2.05].forEach(x=>spot(x,0.32,5.65,x,1.8,5.25,5,0.6,3));
+function setNight(on){night.visible=on;hemi.intensity=on?0.12:0.85;dl.intensity=on?0.03:0.6;r.setClearColor(on?0x0B1020:0x000000,on?1:0);el.style.background=on?'#0B1020':'#ECEAE3'}
+
+// ===== FRENTE DO TERRENO: pátio, vagas, muros, portão de metalon =====
+// lote 9 m: x -4 .. 5 · frente do galpão z=5 · alinhamento da avenida z=29 · portão recuado 4,10 m (z≈24,9)
+box(9,0.06,24,0.5,0.0,17,0x9C7A58);                 // pátio SEM PISO ainda (terra)
+// PISOS (22/12): feito = cinza-escuro · a fazer = concreto claro
+const PF=0x9E9B94,PN=0xDAD6CC;
+box(7,0.05,4.4,-0.5,0.045,26.8,PF);                  // piso da entrada já feito (7 × 4,10 + 0,30 além do portão)
+function piso(pts,c,y){const sh=new THREE.Shape();pts.forEach((p,i)=>i?sh.lineTo(p[0],-p[1]):sh.moveTo(p[0],-p[1]));const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.05,bevelEnabled:false}),mat(c));m.rotation.x=-Math.PI/2;m.position.y=y||0.02;s.add(m);return m}
+piso([[3,24.6],[3,19],[5,14.42],[5,6.7],[3,6.7],[3,14.0],[1,18.58],[1,24.6]],PN);   // caminho de 2 m contornando o muro da direita
+piso([[-4,5.2],[5,5.2],[5,6.7],[-4,6.7]],PN);                                     // calçada da frente das lojas, 1,50 m
+
+box(14,0.04,1.4,0.5,0.0,29.7,0xCFCBC2);             // calçada 1,40 m
+box(60,0.02,12,0.5,-0.02,36.4,0x3A3D40);            // Av. das Torres
+for(let x=-26;x<28;x+=4)box(2,0.01,0.15,x,0.01,36.4,0xF2F0EA); // faixa da avenida
+box(8,0.04,20,-9,-0.02,19,0xBEB9AD);box(8,0.04,20,10,-0.02,19,0xBEB9AD); // vizinhos (ilustrativo)
+// muros laterais
+box(0.15,2.5,14,-4.08,1.25,12,0xD9D4C8);            // muro novo 14 m × 2,50 (esquerda)
+box(0.15,3.2,10,-4.08,1.6,24,0xC9C3B6);             // parede do vizinho 10 m × 3,20
+// lado direito (12/12): muro do poste 10 m (x=3, z 19..29) + muro diagonal 5 m até o muro do posto
+const zD=19-Math.sqrt(25-4);                        // ≈ 14,42
+box(0.15,2.5,zD+2.35,5.08,1.25,(zD-2.35)/2,0xBDB8AD); // muro do posto: termina 2,65 m ANTES do fundo do galpão (z=-2,35)
+(function(){const a=new THREE.Vector3(3.0,0,19),b=new THREE.Vector3(5.0,0,zD);const L=a.distanceTo(b);
+ const m=new THREE.Mesh(new THREE.BoxGeometry(0.15,2.5,L),mat(0xD9D4C8));m.position.set((a.x+b.x)/2,1.25,(a.z+b.z)/2);m.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);s.add(m)})();
+// caixa de esgoto 60×60 no corredor (posição pela foto)
+box(0.6,0.14,0.6,4.47,0.07,-3.5,0xA8A39A);box(0.46,0.02,0.46,4.47,0.145,-3.5,0x2E2B28); // caixa de esgoto 60×60 (aberta)
+box(0.6,0.03,0.6,4.47,0.02,-2.75,0x8A6A45);   // tampa de madeira ao lado, como na foto
+(function(){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,0.92)';c.fillRect(0,0,512,96);c.fillStyle='#7A3E12';c.font='bold 40px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('Caixa de esgoto 60×60',256,50);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.renderOrder=10;sp.scale.set(1.9,0.36,1);sp.position.set(4.47,1.1,-3.5);s.add(sp)})();
+// faixa de 2 m com o poste (direita da entrada)
+box(2,0.08,10,4,0.04,24,0xC9C4B9);
+box(0.15,2.2,10,3.0,1.1,24,0xD9D4C8);             // muro do poste (10 m), onde o portão encosta
+const poste=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,9,12),mat(0xB9B5AC));poste.position.set(4.2,4.5,28.4);s.add(poste);
+box(2.6,0.08,0.08,4.2,8.5,28.4,0x8E897F);
+// vagas 1–6 (5 × 2,5 m, de frente para o muro da direita)
+const lineM=0xF2C230;
+const xMax=z=>(z<=zD?5:(z<19?5-(z-zD)/(19-zD)*2:3))-0.2;
+for(let i=0;i<=6;i++){const z=5.5+i*2.5,L=Math.min(4.8,xMax(z));box(L,0.012,0.08,L/2,0.035,z,L<4.79?0xD03B2E:lineM)}
+box(0.08,0.012,15,0.04,0.035,13,lineM);
+// vaga 7 (na frente do portão)
+box(0.08,0.012,4.1,-3.0,0.035,27,lineM);box(0.08,0.012,4.1,-0.6,0.035,27,lineM);
+// carros ilustrativos
+const cars=[];function car(x,z,rotY,c){const g=new THREE.Group();cars.push(g);
+ const b=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.75,1.75),mat(c));b.position.y=0.55;g.add(b);
+ const tp=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.6,1.6),mat(0x2E3440,0.85));tp.position.set(-0.2,1.2,0);g.add(tp);
+ [[-1.3,0.8],[1.3,0.8],[-1.3,-0.8],[1.3,-0.8]].forEach(([a,b2])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(0.33,0.33,0.22,14),mat(0x1E1E1C));w.rotation.x=Math.PI/2;w.position.set(a,0.33,b2);g.add(w)});
+ g.position.set(x,0,z);g.rotation.y=rotY;s.add(g)}
+
+
+function chao(txt,sub,x,z,w,d,rot){const cv=document.createElement('canvas');cv.width=512;cv.height=Math.round(512*d/w);const c=cv.getContext('2d');
+ c.fillStyle='#F2C230';c.textAlign='center';c.textBaseline='middle';
+ if(sub){c.font='bold 150px Arial';c.fillText(txt,256,cv.height*0.42);c.font='bold 60px Arial';c.fillText(sub,256,cv.height*0.78)}
+ else{c.font='bold 170px Arial';c.fillText(txt,256,cv.height/2)}
+ const tx=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshLambertMaterial({map:tx,transparent:true}));
+ m.rotation.x=-Math.PI/2;m.rotation.z=rot||0;m.position.set(x,0.04,z);s.add(m)}
+chao('IDOSO','VAGA 1',1.6,6.75,3.0,2.0,-Math.PI/2);
+for(let i=1;i<6;i++){const z=6.75+i*2.5;chao(String(i+1)+(xMax(z+1.25)<4.79?' ⚠':''),null,1.3,z,2.0,2.0,-Math.PI/2)}
+chao('7',null,-1.8,27.4,2.0,2.0,0);
+(function(){const cv=document.createElement('canvas');cv.width=256;cv.height=384;const c=cv.getContext('2d');
+ c.fillStyle='#1F5FA8';c.fillRect(0,0,256,384);c.strokeStyle='#fff';c.lineWidth=10;c.strokeRect(10,10,236,364);
+ c.fillStyle='#fff';c.textAlign='center';c.font='bold 120px Arial';c.fillText('E',128,140);c.font='bold 46px Arial';c.fillText('IDOSO',128,250);c.font='26px Arial';c.fillText('Vaga exclusiva',128,320);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.75),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv)}));
+ m.rotation.y=-Math.PI/2;m.position.set(4.99,1.7,6.75);s.add(m)})();
+
+// jardim de 20 cm junto aos muros esquerdo e direito, com plantas de ~60 cm
+(function(){const z0=5.35,z1=24.7,L=z1-z0,zc=(z0+z1)/2;
+ const leaf=[0x3E7D3A,0x4F9A45,0x2F6B34],soil=0x5A3E2B,curb=0xCFCBC2;
+ [[-3.9,1]].forEach(([xc,dir])=>{
+  box(0.2,0.08,L,xc,0.04,zc,soil);
+  box(0.04,0.15,L,xc+dir*0.12,0.075,zc,curb);
+  for(let z=z0+0.25,k=0;z<z1-0.1;z+=0.45,k++){
+   const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[k%3]));
+   m.scale.set(1,2.3,1);m.position.set(xc,0.08+0.3,z);s.add(m)}
+ });
+ [[4.9,5.35,zD-0.1],[2.9,19.1,24.7]].forEach(([xc,a,b])=>{box(0.2,0.08,b-a,xc,0.04,(a+b)/2,soil);for(let z=a+0.25,k=0;z<b-0.1;z+=0.45,k++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[k%3]));m.scale.set(1,2.3,1);m.position.set(xc,0.38,z);s.add(m)}});
+ {const a=new THREE.Vector3(2.9,0,19.0),b=new THREE.Vector3(4.9,0,zD);for(let f=0.08;f<1;f+=0.095){const p=a.clone().lerp(b,f);const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[Math.round(f*30)%3]));m.scale.set(1,2.3,1);m.position.set(p.x-0.1,0.38,p.z);s.add(m)}}
+})();
+// portão: 6 módulos de metalon preto, 6 cm entre módulos, moldura e travessa 30×30, barras 20×20, pés 10 cm
+const gateM=new THREE.MeshLambertMaterial({color:0x1A1A1A});
+function gbox(g,w,h,d,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gateM);m.position.set(x,y,z);g.add(m)}
+const gateZ=24.9,gx0=-4,gx1=3,gap=0.06,mw=((gx1-gx0)-5*gap)/6;const mods=[];
+for(let i=0;i<6;i++){const g=new THREE.Group();const cx=gx0+mw/2+i*(mw+gap);
+ const y0=0.1,hh=2.0;
+ gbox(g,0.03,hh,0.03,-mw/2+0.015,y0+hh/2,0);gbox(g,0.03,hh,0.03,mw/2-0.015,y0+hh/2,0);
+ gbox(g,mw,0.03,0.03,0,y0+0.015,0);gbox(g,mw,0.03,0.03,0,y0+hh-0.015,0);gbox(g,mw,0.03,0.03,0,y0+1.0,0);
+ for(let k=1;k<=7;k++)gbox(g,0.02,hh-0.06,0.02,-mw/2+0.03+k*(mw-0.06)/8,y0+hh/2,0);
+ gbox(g,0.03,0.1,0.03,-mw/2+0.08,0.05,0);gbox(g,0.03,0.1,0.03,mw/2-0.08,0.05,0);
+ g.position.set(cx,0,gateZ);s.add(g);mods.push(g)}
+const V={
+terreno:{p:[-15,17,44],t:'Pisos (22/12): cinza-escuro já feito na entrada; claro = a fazer (caminho de 2 m contornando o muro da direita, calçada de 1,50 m das lojas, corredor e calçada de trás); terra = sem piso. Terreno inteiro (9 × 50 m): da Av. das Torres, calçada de 1,40 m e vaga 7, portão de metalon preto recuado ≈ 4,10 m, lado direito com o muro do poste de 10 m e o muro diagonal de 5 m até o muro do posto (12/12) — as vagas 5 e 6, em vermelho, batem no muro diagonal; estacionamento com 7 vagas pintadas de amarelo: 6 no pátio, de frente para o muro da direita (a vaga 1, mais perto das lojas, é de idoso, com placa no muro); jardim de 20 cm com plantas de ~60 cm junto aos muros dos dois lados, e 1 na frente do portão, galpão com as duas lojas, banheiros e fundos em triângulo. Poço artesiano não desenhado (posição a confirmar). Muros e vizinhos ilustrativos.'},
+portao:{p:[1.3,2.3,34],t:'Portão: 6 módulos de metalon preto (~1,12 m), moldura e travessa do meio em 30 × 30, barras 20 × 20 a cada ~12 cm, 6 cm entre módulos, pés de 10 cm encaixando no chão (2,10 m visíveis). Ele encosta no muro do poste, à direita.'},
+iso:{p:[13,10,16],t:'Visão geral. Arraste para girar e use a roda do mouse ou dois dedos para aproximar.'},
+frente:{p:[0,2.4,19],t:'Fachada (22/12): Loja 1 com vitrine e toldo; Loja 2 com a frente fechada (tijolo, com o mesmo porcelanato amadeirado). A entrada da Loja 2 passa a ser a porta lateral de 0,80 × 2,10 no corredor, junto à frente.'},
+lado:{p:[11,8,-2],t:'Corredor de 1 m: as vigas passam da parede e seguram a calha. No fundo, o corredor dá direto no barranco: terra e água descem por aqui.'},
+fundos:{p:[3,16,-22],t:'Fundos: área em triângulo fechada pelo muro de 14 m e pelo muro diagonal até a quina da Loja 2. Banheiros com laje e caixa de 2.000 L; cobertura do galpão prolongada 3 m para trás (no lugar da puxada), cobrindo banheiros e calçada até a porta dos fundos da Loja 2, a 1,35 m da parede direita (medido em 12/12). Fossa perto da ponta, junto ao muro de 14 m, com dois ramais de esgoto em V: o da esquerda vai direto aos 2 vasos sanitários (WC 1 e WC 2) e o da direita em espera, tampado (laranja). Altura dos muros: ilustrativa.'},
+banh:{p:[-12,8,-17],t:'Banheiros: WC 1 abre para dentro da Loja 1; WC 2 abre de lado para a calçada coberta, que leva à porta dos fundos da Loja 2. Caixa d\'água sobre a laje.'},
+corredor:{p:[9,9,-12],t:'Fim do corredor (12/12): o muro do posto termina 2,65 m antes do fundo do galpão; ali fica a caixa de esgoto de 60 × 60. Muro novo de alvenaria em L: emenda no fim do muro do posto, segue 5,00 m na mesma linha (2,65 até o fundo do galpão + 2,35 atrás dele) e fecha para a esquerda até o muro de trás (diagonal, ~2,35 m). O muro de trás é quebrado entre a quina da Loja 2 e o L (~2,70 m), deixando a circulação: o corredor passa a ir até atrás do galpão. Barranco cavado dentro do L. Calçada de trás com 3 m, 7 cm abaixo do piso do galpão, indo até o corredor; o corredor desce ~1% até o nível da frente, para a chuva escoar.'},
+cima:{p:[0.01,24,0.01],t:'De cima: a telha vai inteira, com 8 m, no sentido da queda. A seta mostra a água descendo para a calha.'}};
+function go(k){const v=V[k];roof.visible=k!=='corredor';{const b=document.getElementById('tg');if(b){b.textContent=roof.visible?'Tirar telha':'Pôr telha';b.classList.toggle('on',!roof.visible)}}cars.forEach(c=>c.visible=k!=='frente');cam.position.set(...v.p);ctl.target.set(k==='portao'?-0.5:(k==='corredor'?3.5:0),k==='cima'?0:(k==='portao'?1.1:2),k==='fundos'?-9:(k==='corredor'?-6:(k==='banh'?-4:(k==='terreno'?10:(k==='portao'?24.9:0)))));ctl.update();cap.textContent=v.t;
+document.querySelectorAll('.vb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const tg=document.getElementById('tg');
+tg.onclick=()=>{roof.visible=!roof.visible;tg.textContent=roof.visible?'Tirar telha':'Pôr telha';tg.classList.toggle('on',!roof.visible);
+if(!roof.visible)cap.textContent='Sem a telha: vigas de perfil U atravessando os 8 m a cada ~1,6 m, com a ponta saindo para o corredor (beiral da calha), como está na obra. As terças ao longo dos 10 m são estimativa.'};
+document.getElementById('est').onclick=()=>{go('iso');if(roof.visible)tg.onclick();cam.position.set(12,10,15);ctl.update()};
+const ntb=document.getElementById('nt');ntb.onclick=()=>{const on=!night.visible;setNight(on);ntb.classList.toggle('on',on);ntb.textContent=on?'Dia':'Noite (LED)';if(on){go('frente');cap.textContent='Noite: LED quente (3000 K) no topo lavando a madeira, sob os toldos, atrás dos letreiros, no pilar central e na floreira.'}};
+const tpb=document.getElementById('tp');let gOn=true;
+tpb.onclick=()=>{gOn=!gOn;tpb.textContent=gOn?'Tirar portão':'Pôr portão';tpb.classList.toggle('on',!gOn);
+ const order=gOn?[0,1,2,3,4,5]:[5,4,3,2,1,0];order.forEach((i,n)=>setTimeout(()=>{mods[i].visible=gOn},n*250));
+ cap.textContent=gOn?'Portão montado: 6 módulos travados com ferrolho e cadeado.':'Portão desmontado: os módulos saem um a um, começando pela direita (junto ao muro do poste), e a entrada de 7 m fica livre.'};
+box(0.8,0.03,1.0,4.45,2.45,4.36,0x2A2C30,0.75);
+
+const EQG=new THREE.Group();s.add(EQG);
+function eq(x1,z1,x2,z2,h,c){const w=Math.abs(x2-x1),d=Math.abs(z2-z1);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set((x1+x2)/2,0.1+h/2,(z1+z2)/2);EQG.add(m)}
+eq(0.3,4.15,1.77,4.86,0.96,0xF2F2F0);eq(1.85,4.2,2.55,4.86,1.9,0xEDEDEB);eq(0.3,2.15,0.75,3.9,1.8,0xB89A6A);eq(3.16,2.1,3.86,3.95,0.75,0x8A6A4A);
+eq(3.26,0.2,3.86,1.85,0.9,0xC0C0C0);eq(3.26,-0.6,3.86,0.15,0.9,0xD0D0D0);eq(2.96,-2.75,3.86,-1.95,0.9,0x555555);eq(2.96,-4.86,3.86,-3.6,0.85,0x333333);
+eq(0.3,-4.86,1.55,-4.26,0.9,0xC8C8C8);eq(0.3,-3.7,1.08,-2.23,0.96,0xF2F2F0);eq(0.3,-2.0,0.9,-0.4,0.9,0xC0C0C0);eq(0.3,1.86,2.0,1.26,0.9,0xC0C0C0);
+
+// ===== PASSEIO EM 1ª PESSOA =====
+const walk={on:false,yaw:0,pitch:0,keys:{},hold:null};
+const EYE=1.6;let solids=[];
+function buildSolids(){solids=[];const bb=new THREE.Box3();s.traverse(o=>{if(!o.isMesh||!o.visible)return;let p=o;while(p){if(!p.visible)return;p=p.parent}
+ bb.setFromObject(o);if(bb.max.y>0.6&&bb.min.y<1.3&&(bb.max.y-bb.min.y)>0.4)solids.push(o)})}
+const rc=new THREE.Raycaster();
+function blocked(pos,dir){rc.set(new THREE.Vector3(pos.x,0.9,pos.z),dir);rc.far=0.35;let h=rc.intersectObjects(solids,false);if(h.length)return true;
+ rc.set(new THREE.Vector3(pos.x,1.5,pos.z),dir);return rc.intersectObjects(solids,false).length>0}
+const sprites=[];s.traverse(o=>{if(o.isSprite)sprites.push(o)});
+function setCam(){cam.rotation.order='YXZ';cam.rotation.set(walk.pitch,walk.yaw,0)}
+const STOPS={
+ avenida:{p:[1,29.5],y:0,t:'Na calçada da Av. das Torres, olhando para o terreno. Portão aberto para você entrar.'},
+ patio:{p:[-1.5,20],y:0,t:'No pátio: vagas à direita, muro de 14 m à esquerda, galpão à frente.'},
+ lateral:{p:[4.5,7.5],y:0,t:'Entrada do corredor: a porta lateral de 0,80 × 2,10 da Loja 2 fica logo depois da quina, à direita de quem entra.'},
+ atend:{p:[0.9,3.0],y:-Math.PI*0.5,t:'Atendimento da Loja 2: porta lateral e boqueta na parede do corredor, freezers na frente fechada.'},
+ cozinha:{p:[1.9,0.6],y:0,t:'Cozinha da Loja 2, olhando para os fundos: bancadas, chapa e fogão à direita (parede do corredor), pia de lavagem e freezer à esquerda, porta dos fundos de 1,00 m.'},
+ fundos:{p:[-0.6,-6.4],y:-Math.PI*0.5,t:'Calçada coberta dos fundos, de costas para os banheiros: porta da Loja 2 (1,00 m) à direita, muro em L no fim do corredor à frente.'},
+ corredor:{p:[4.5,-1.5],y:Math.PI,t:'Corredor de 1 m, olhando para a frente: por aqui entram os equipamentos e o cliente chega à porta lateral.'},
+ banh:{p:[-0.4,-6.6],y:Math.PI*0.5,t:'Na frente dos banheiros: WC 2 abre para a calçada, caixa d\'água em cima da laje.'}
+};
+const stopNames={avenida:'Calçada',patio:'Pátio',corredor:'Corredor',lateral:'Porta lateral',atend:'Atendimento',cozinha:'Cozinha',fundos:'Fundos',banh:'Banheiros'};
+function enterWalk(k){const st=STOPS[k||'avenida'];
+ if(!walk.on){walk.on=true;ctl.enabled=false;sprites.forEach(sp=>sp.visible=false);
+  roof.visible=true;mods.forEach(m=>m.visible=false);pFundos.rotation.y=Math.PI/2;pFundos.position.set(1.65+0.02,1.075,-4.5);
+  pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.65,1.05,-6.35+0.0);cars.forEach(c=>c.visible=true);buildSolids();
+  document.getElementById('wk').style.display='flex';document.getElementById('pad').style.display='grid';document.getElementById('vw').style.display='none'}
+ cam.fov=65;cam.updateProjectionMatrix();
+ cam.position.set(st.p[0],EYE+(st.p[1]<5.2&&st.p[1]>-5&&st.p[0]<3.9?0.1:0),st.p[1]);walk.yaw=st.y;walk.pitch=-0.05;setCam();cap.textContent=st.t;
+ document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k))}
+function exitWalk(){walk.on=false;ctl.enabled=true;sprites.forEach(sp=>sp.visible=true);cam.fov=40;cam.updateProjectionMatrix();
+ pFundos.rotation.y=0;pFundos.position.set(2.15,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-6);mods.forEach(m=>m.visible=true);
+ document.getElementById('wk').style.display='none';document.getElementById('pad').style.display='none';document.getElementById('vw').style.display='flex';go('terreno')}
+// arrastar para olhar
+let drag=null;
+r.domElement.addEventListener('pointerdown',e=>{if(!walk.on)return;drag={x:e.clientX,y:e.clientY};r.domElement.setPointerCapture(e.pointerId)});
+r.domElement.addEventListener('pointermove',e=>{if(!walk.on||!drag)return;walk.yaw+=(e.clientX-drag.x)*0.006;walk.pitch=Math.max(-1.2,Math.min(1.2,walk.pitch+(e.clientY-drag.y)*0.004));drag={x:e.clientX,y:e.clientY};setCam()});
+['pointerup','pointercancel'].forEach(ev=>r.domElement.addEventListener(ev,()=>drag=null));
+addEventListener('keydown',e=>walk.keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>walk.keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-m]').forEach(b=>{const m=b.dataset.m;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();walk.hold=m});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(walk.hold===m)walk.hold=null}))});
+let last=performance.now();
+function stepWalk(){const now=performance.now(),dt=Math.min(0.05,(now-last)/1000);last=now;if(!walk.on)return;
+ const k=walk.keys;let f=0,t=0,sd=0;
+ if(k['w']||k['arrowup']||walk.hold==='f')f=1;if(k['s']||k['arrowdown']||walk.hold==='b')f=-1;
+ if(k['a']||k['arrowleft']||walk.hold==='l')t=1;if(k['d']||k['arrowright']||walk.hold==='r')t=-1;
+ if(t){walk.yaw+=t*1.6*dt;setCam()}
+ if(f){const dir=new THREE.Vector3(-Math.sin(walk.yaw),0,-Math.cos(walk.yaw)).multiplyScalar(f);
+  if(!blocked(cam.position,dir)){cam.position.addScaledVector(dir,1.5*dt)}
+  else{ // desliza ao longo da parede
+   ['x','z'].forEach(ax=>{const d=new THREE.Vector3(ax==='x'?Math.sign(dir.x):0,0,ax==='z'?Math.sign(dir.z):0);if(d.lengthSq()&&!blocked(cam.position,d))cam.position[ax]+=dir[ax]*1.5*dt})}
+  const inside=cam.position.z<5&&cam.position.z>-5&&cam.position.x>-3.85&&cam.position.x<3.85;cam.position.y=EYE+(inside?0.1:0)}}
+document.getElementById('bw').onclick=()=>enterWalk('avenida');
+document.getElementById('bx').onclick=exitWalk;
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>enterWalk(b.dataset.s));
+
+go('terreno');
+(function loop(){requestAnimationFrame(loop);if(walk.on)stepWalk();else{last=performance.now();ctl.update()}r.render(s,cam)})();
+window.addEventListener('resize',()=>{W=el.clientWidth;H=el.clientHeight;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
+</script></body></html>
