@@ -51,7 +51,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
 <li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
 <li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
-<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 4 ventilações de metalon 1,00 × 0,20 com travessa no meio, sem vidro, com tela fina (nenhuma no canto da coifa); coifa 3,00 × 1,50 a 2,00 m, duto central e exaustor de 50 cm saindo pelo telhado; porta dos fundos a 1,65 m da parede direita; ralo no meio da largura da cozinha (2,26 m da parede do fundo), com tubo de lado até a linha do esgoto e daí para a caixa de gordura na calçada de trás; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
+<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 4 ventilações de metalon 1,00 × 0,20 com travessa no meio, sem vidro, com tela fina (nenhuma no canto da coifa); coifa 3,00 × 1,50 a 2,00 m, duto central e exaustor de 50 cm saindo pelo telhado; porta dos fundos a 1,65 m da parede direita; cerâmica branca nas paredes da cozinha até 2,10 m e no piso; ralo no meio da largura da cozinha (2,26 m da parede do fundo), com tubo de lado até a linha do esgoto e daí para a caixa de gordura na calçada de trás; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
 <span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
 </main>
 <script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script>
@@ -433,6 +433,28 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
  const t2=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.02,(rz+0.05)-(-5.6+0.3)),pm);t2.position.set(ex,0.09,((rz+0.05)+(-5.6+0.3))/2);s.add(t2);   // trecho reto para os fundos
  const cg=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.06,0.6),mat(0x8A857C));cg.position.set(ex,0.01,-5.6);s.add(cg);
  lbl('Ralo (meio da cozinha) → caixa de gordura → esgoto',rx,0.6,-2.6,'#7A3E12');}
+// ===== CERÂMICA BRANCA NA COZINHA (22/12): paredes até 2,10 m e piso =====
+{const F=0.1,H=2.10;
+ const tex=(w,h,tw,th)=>{const cv=document.createElement('canvas');cv.width=256;cv.height=256;const c=cv.getContext('2d');c.fillStyle='#F7F7F4';c.fillRect(0,0,256,256);c.strokeStyle='#D6D6D0';c.lineWidth=3;c.strokeRect(0,0,256,256);const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(w/tw,h/th);return tx};
+ const wallM=(w,h)=>new THREE.MeshLambertMaterial({map:tex(w,h,0.33,0.33)});
+ // painel com recortes: lista de [u1,u2,y1,y2] buracos; eixo u ao longo da parede
+ function panel(L,holes,place){const gaps=holes.filter(h=>h[3]>=H).sort((p,q)=>p[0]-q[0]),inner=holes.filter(h=>h[3]<H);
+  const segs=[];let u=0;gaps.forEach(g=>{if(g[0]>u)segs.push([u,g[0]]);u=Math.max(u,g[1])});if(u<L)segs.push([u,L]);
+  segs.forEach(([a,b])=>{const sh=new THREE.Shape();sh.moveTo(a,0);sh.lineTo(b,0);sh.lineTo(b,H);sh.lineTo(a,H);sh.lineTo(a,0);
+   inner.filter(h=>h[0]>=a&&h[1]<=b).forEach(([p,q,y1,y2])=>{const pt=new THREE.Path();pt.moveTo(p,y1);pt.lineTo(q,y1);pt.lineTo(q,y2);pt.lineTo(p,y2);pt.lineTo(p,y1);sh.holes.push(pt)});
+   const g=new THREE.ShapeGeometry(sh);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++){uv.setXY(i,uv.getX(i)/0.33,uv.getY(i)/0.33)}
+   const tx=tex(1,1,1,1);tx.repeat.set(1,1);const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide}));place(m);m.position.y+=F;s.add(m)})}
+ // divisória (x=0,27), de z=-4,86 a 1,86
+ panel(6.72,[],m=>{m.rotation.y=Math.PI/2;m.position.set(0.276,0,1.86)});
+ // parede do corredor (x=3,86), porta lateral z 0,86..1,86 -> u = 1,86 - z
+ panel(6.72,[[5.72,6.72,0,H+0.01]],m=>{m.rotation.y=-Math.PI/2;m.position.set(3.844,0,-4.86);});
+ // parede do fundo (z=-4,86), porta x 1,21..2,21
+ panel(3.59,[[1.21-0.27,2.21-0.27,0,H+0.01]],m=>{m.position.set(0.27,0,-4.844)});
+ // parede interna, face da cozinha (z=1,86): porta x 1,07..2,07; passa-prato x 2,16..3,16 (1,00–1,50)
+ panel(3.59,[[1.07-0.27,2.07-0.27,0,H+0.01],[2.16-0.27,3.16-0.27,1.0,1.5]],m=>{m.rotation.y=Math.PI;m.position.set(3.86,0,1.854)});
+ // piso cerâmico
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(3.59,6.72),new THREE.MeshLambertMaterial({map:tex(3.59,6.72,0.6,0.6)}));fl.rotation.x=-Math.PI/2;fl.position.set(2.065,0.102,-1.5);s.add(fl);}
+
 // ===== PAREDE INTERNA AJUSTÁVEL (22/12) =====
 const PW={d:3.00,e:0.80,w:1.00,sw:'at',pp:true,ppe:1.89,ppw:1.00,pph:0.50,pps:1.00};const pwG=new THREE.Group();s.add(pwG);const pwMat=mat(0xE8833A);const swMat=new THREE.MeshBasicMaterial({color:0xE8833A,transparent:true,opacity:0.22,side:THREE.DoubleSide});
 function fmt(v){return v.toFixed(2).replace('.',',')}
