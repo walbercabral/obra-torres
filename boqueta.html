@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obra Torres – Boqueta da Loja 2 (3D para o serralheiro)</title><style>body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2C2C2A;background:#F7F6F2;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}.sub{color:#5F5E5A;margin:0 0 12px}
+h2{font-size:18px;margin:26px 0 8px;color:#0F6E56}
+#v{width:100%;height:540px;border-radius:12px;overflow:hidden;background:#ECEAE3;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.vb{padding:8px 13px;border:1px solid #B4B2A9;border-radius:8px;background:#fff;color:#2C2C2A;font-size:14px;cursor:pointer}.vb.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+#slbox{display:none;align-items:center;gap:10px;background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px}#slbox input{flex:1}
+#cap{background:#fff;border:1px solid #E0DED6;border-radius:10px;padding:10px 14px;font-size:14px}
+.card{background:#fff;border:1px solid #E0DED6;border-radius:12px;padding:12px 16px}.card li{margin:4px 0}
+img.d{width:100%;border-radius:12px;border:1px solid #E0DED6;background:#fff}
+.warn{background:#FAEEDA;border:1px solid #EF9F27;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}</style></head><body><main>
+<h1>Obra Torres – Boqueta da Loja 2 (3D para o serralheiro)</h1><p class="sub">2 opções: abrir para cima (com pistões) ou correr para a direita · medidas em metros · sem valores (pedido de orçamento)</p>
+<div id="v"></div>
+<div class="bar"><button class="vb" data-v="a_fora">A – fechada (fora)</button><button class="vb" data-v="a_aberta">A – aberta</button><button class="vb" data-v="a_dentro">A – por dentro</button><button class="vb" data-v="b_dentro">B – fechada (dentro)</button><button class="vb" data-v="b_aberta">B – aberta</button><button class="vb" data-v="b_fora">B – por fora</button><button class="vb" id="bc">Ligar corte</button><button class="vb" id="bd">Esconder medidas</button><button class="vb" id="bn">Esconder nomes</button></div>
+<div id="slbox"><span>Mover o corte</span><input type="range" id="sl"><b id="slv"></b></div>
+<div id="cap"></div>
+<h2>Especificação</h2><div class="card"><ul><li><b>Vão da boqueta: 1,20 × 0,30 m</b>, peitoril a 1,00 m do piso, na parede do corredor (bloco 14 cm). Marco em cantoneira nos dois lados. Granito do peitoril todo para dentro da loja. <b>Medir no local.</b></li><li><b>OPÇÃO A – abre para cima (por fora):</b> folha de ≈ 1,30 × 0,42 m em chapa nº 14 dos dois lados com quadro em metalon 20 × 20; dobradiça piano em cima com pinos antiarrombamento; <b>2 pistões a gás</b> (amortecedores) que seguram a folha aberta a ~80° + <b>haste de segurança com trava</b> (para não cair com vento ou pistão fraco). Fecha só por dentro: 2 orelhas soldadas na folha entram por rasgos no marco e <b>2 ferrolhos internos</b> travam. Aberta, protege o motoboy da chuva.</li><li><b>OPÇÃO B – de correr para a direita (por dentro):</b> folha de ≈ 1,30 × 0,42 m em chapa nº 14 dos dois lados, <b>suspensa em trilho superior</b> (perfil U + 2 roldanas), passando ~2 cm acima do granito; corre para a <b>direita de quem está dentro</b> (≈ 1,35 m de curso, encostada na parede). Segurança: <b>trava anti-levantamento</b> no trilho (não sai do trilho), <b>ferrolho de piso</b> e <b>porta-cadeado</b> na posição fechada, batente no fim do curso. Puxador concha por dentro; por fora não tem nada.</li><li>Acabamento: fundo anticorrosivo e esmalte/PU <b>preto</b>, igual às portas.</li></ul></div>
+<div class="warn"><b>Pedir orçamento das duas opções.</b> A opção A protege da chuva quando aberta, mas a folha fica do lado de fora (pistões trocados com o tempo). A opção B fica toda por dentro (mais protegida), mas ocupa ≈ 1,35 m de parede à direita da boqueta. Nas duas, não abre por fora.</div>
+
+<p class="sub" style="margin-top:14px">Obra Torres · Av. das Torres, Manaus · contato: Walber</p>
+</main><script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script>const el=document.getElementById('v'),cap=document.getElementById('cap');
+let W=el.clientWidth||360,H=el.clientHeight||480;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);el.appendChild(r.domElement);
+const s=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,W/H,0.05,120);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+s.add(new THREE.HemisphereLight(0xffffff,0x8c8c8c,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(4,8,6);s.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-4,3,-6);s.add(dl2);
+const clip=new THREE.Plane(new THREE.Vector3(-1,0,0),1e6);
+const M={};function mat(c,o){const k=c+'_'+(o||1);if(!M[k])M[k]=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:o!==undefined,opacity:o===undefined?1:o});return M[k]}
+function box(w,h,d,x,y,z,c,o,g){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);(g||s).add(m);return m}
+function cyl(r_,len,x,y,z,ax,c,g){const m=new THREE.Mesh(new THREE.CylinderGeometry(r_,r_,len,16),mat(c));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;(g||s).add(m);return m}
+let TAG=null;const dims=new THREE.Group();s.add(dims);const notes=new THREE.Group();s.add(notes);
+function sprite(txt,x,y,z,col,bg,g,sc){const cv=document.createElement('canvas');const c=cv.getContext('2d');c.font='bold 40px Arial';const w=c.measureText(txt).width+28;cv.width=w;cv.height=60;c.font='bold 40px Arial';c.fillStyle=bg||'rgba(255,255,255,0.94)';c.fillRect(0,0,w,60);c.fillStyle=col||'#185FA5';c.textBaseline='middle';c.fillText(txt,14,32);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,sizeAttenuation:false}));sp.renderOrder=20;const k=(sc||0.034)/60;sp.scale.set(w*k,60*k,1);sp.position.set(x,y,z);sp.userData.v=TAG;(g||notes).add(sp);return sp}
+const dm=new THREE.MeshBasicMaterial({color:0x185FA5,depthTest:false});
+function line(a,b,g){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const L=A.distanceTo(B);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,L,6),dm);m.renderOrder=15;m.position.copy(A.clone().add(B).multiplyScalar(0.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());m.userData.v=TAG;(g||dims).add(m)}
+function dim(a,b,txt,tick){line(a,b);const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const d=B.clone().sub(A).normalize();const t=tick||(Math.abs(d.y)>0.9?[1,0,0]:[0,1,0]);const T=new THREE.Vector3(...t).multiplyScalar(0.03);
+ [A,B].forEach(p=>line([p.x-T.x,p.y-T.y,p.z-T.z],[p.x+T.x,p.y+T.y,p.z+T.z]));const mid=A.clone().add(B).multiplyScalar(0.5);sprite(txt,mid.x,mid.y,mid.z,'#185FA5',undefined,dims)}
+function note(txt,x,y,z){return sprite(txt,x,y,z,'#2C2C2A','rgba(255,248,235,0.95)',notes,0.03)}
+let curView=null;
+function go(k){const v=V[k];curView=k;[dims,notes].forEach(gr=>gr.children.forEach(o=>o.visible=!o.userData.v||o.userData.v.includes(k)));const f=Math.max(1,1.45/cam.aspect);cam.position.set(v.t[0]+(v.p[0]-v.t[0])*f,v.t[1]+(v.p[1]-v.t[1])*f,v.t[2]+(v.p[2]-v.t[2])*f);ctl.target.set(...v.t);ctl.update();cap.textContent=v.c;
+ if(v.cut!==undefined){setCut(true,v.cut)}else if(v.nocut){setCut(false)}
+ document.querySelectorAll('.vb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+const sl=document.getElementById('sl'),bc=document.getElementById('bc'),slv=document.getElementById('slv');
+let cutOn=false;
+function setCut(on,val){cutOn=on;if(val!==undefined)sl.value=val;bc.classList.toggle('on',on);bc.textContent=on?'Tirar corte':'Ligar corte';document.getElementById('slbox').style.display=on?'flex':'none';applyCut()}
+let cutApplied=false;function applyCut(){const v=parseFloat(sl.value);slv.textContent=CUT.fmt(v);if(cutOn!==cutApplied){Object.values(M).forEach(m=>{m.clippingPlanes=cutOn?[clip]:[];m.needsUpdate=true});r.localClippingEnabled=cutOn;cutApplied=cutOn}if(cutOn){clip.normal.set(...CUT.n);clip.constant=CUT.c(v)}}
+sl.oninput=applyCut;bc.onclick=()=>setCut(!cutOn);
+const bd=document.getElementById('bd');bd.onclick=()=>{dims.visible=!dims.visible;bd.textContent=dims.visible?'Esconder medidas':'Mostrar medidas';bd.classList.toggle('on',!dims.visible)};
+const bn=document.getElementById('bn');bn.onclick=()=>{notes.visible=!notes.visible;bn.textContent=notes.visible?'Esconder nomes':'Mostrar nomes';bn.classList.toggle('on',!notes.visible)};
+document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+window.addEventListener('resize',()=>{W=el.clientWidth;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
+function start(k){go(k);(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam)})()}
+
+// Boqueta 1,20 × 0,30 (peitoril 1,00) na parede do corredor. +z = fora (corredor), -z = dentro (atendimento).
+// Direita de quem está DENTRO = -x.
+const WALL=0xB9B6AE,BL=0x1B1C1E,GRY=0x5A5A5A,GRAN=0x3A3A3C,ORG=0xE8833A;
+const OW=1.20,OH=0.30,SIL=1.00,TOP=SIL+OH,WW=3.6,WH=2.6,T=0.14;
+// parede com vão
+box((WW-OW)/2,WH,T,-OW/2-(WW-OW)/4,WH/2,0,WALL);box((WW-OW)/2,WH,T,OW/2+(WW-OW)/4,WH/2,0,WALL);
+box(OW,SIL,T,0,SIL/2,0,WALL);box(OW,WH-TOP,T,0,TOP+(WH-TOP)/2,0,WALL);
+box(WW,0.04,2.4,0,-0.02,0,0xD8CFBE);
+// granito do peitoril, todo para dentro
+box(OW+0.10,0.03,T+0.30,0,SIL+0.015,-0.15,GRAN);
+// marco de cantoneira em volta do vão (dos dois lados)
+[[0,TOP+0.015,OW+0.06,0.03],[0,SIL-0.015,OW+0.06,0.03]].forEach(([x,y,w,h])=>{box(w,h,0.02,x,y,T/2+0.01,0x222222);box(w,h,0.02,x,y,-T/2-0.01,0x222222)});
+[-1,1].forEach(sg=>{box(0.03,OH+0.06,0.02,sg*(OW/2+0.015),SIL+OH/2,T/2+0.01,0x222222);box(0.03,OH+0.06,0.02,sg*(OW/2+0.015),SIL+OH/2,-T/2-0.01,0x222222)});
+const A=new THREE.Group(),B=new THREE.Group();s.add(A);s.add(B);
+// ===== OPÇÃO A: folha por fora, articulada em cima, abre para cima (vira cobertura para o motoboy) =====
+const fa=new THREE.Group();fa.position.set(0,TOP+0.06,T/2+0.03);A.add(fa);
+const FW=OW+0.10,FH=OH+0.12;
+function fab(w,h,d,x,y,z,c){return box(w,h,d,x,y,z,c,undefined,fa)}
+fab(FW,FH,0.002,0,-FH/2,0.032,BL);fab(FW,FH,0.002,0,-FH/2,0.002,BL);
+[[0,-0.01,FW,0.02],[0,-FH+0.01,FW,0.02]].forEach(([x,y,w,h])=>fab(w,0.02,0.03,x,y,0.017,GRY));[-1,1].forEach(sg=>fab(0.02,FH,0.03,sg*(FW/2-0.01),-FH/2,0.017,GRY));
+// dobradiça piano em cima (fixa no marco) + pinos
+box(FW,0.025,0.025,0,TOP+0.06,T/2+0.03,0x8A8A8A,undefined,A);
+// orelhas internas que entram por rasgos no marco + ferrolhos por dentro
+[-0.4,0.4].forEach(x=>{fab(0.03,0.05,0.06,x,-FH+0.06,-0.02,0x2A2A2A);
+ box(0.12,0.03,0.012,x+0.03,SIL+0.05,-T/2-0.015,0x2A2A2A,undefined,A);cyl(0.007,0.09,x,SIL+0.05,-T/2-0.03,'x',0x9A9A9A,A)});
+// 2 pistões a gás (amortecedores) + haste de segurança
+const pist=[];[-1,1].forEach(sg=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,1,10),mat(0x9A9A9A));A.add(p);pist.push({p,sg})});
+const haste=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,1,8),mat(0xC9A227));A.add(haste);
+function setA(d){fa.rotation.x=-d*Math.PI/180;fa.updateMatrixWorld();
+ pist.forEach(({p,sg})=>{const a=new THREE.Vector3(sg*(OW/2+0.06),SIL-0.05,T/2+0.01);const b=new THREE.Vector3(sg*(FW/2-0.04),-FH+0.08,0.03).applyMatrix4(fa.matrix);
+  const L=a.distanceTo(b);p.scale.set(1,L,1);p.position.copy(a.clone().add(b).multiplyScalar(0.5));p.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize())});
+ const a=new THREE.Vector3(0,SIL-0.03,T/2+0.01),b=new THREE.Vector3(0,-FH+0.02,0.03).applyMatrix4(fa.matrix);haste.visible=d>45;const L=a.distanceTo(b);haste.scale.set(1,L,1);haste.position.copy(a.clone().add(b).multiplyScalar(0.5));haste.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize())}
+// ===== OPÇÃO B: folha por dentro, de correr para a DIREITA de quem está dentro (-x), suspensa em trilho =====
+const GW=OW+0.10,GH=OH+0.12,y0=SIL+0.02,zb=-T/2-0.035;
+box(2*GW+0.25,0.04,0.05,-GW/2-0.05,y0+GH+0.04,zb,0x7A7A7A,undefined,B);                 // trilho superior (perfil U) chumbado na parede
+const fb=new THREE.Group();B.add(fb);
+function fbb(w,h,d,x,y,z,c){return box(w,h,d,x,y,z,c,undefined,fb)}
+fbb(GW,GH,0.002,0,y0+GH/2,zb-0.015,BL);fbb(GW,GH,0.002,0,y0+GH/2,zb+0.015,BL);
+fbb(GW,0.02,0.03,0,y0+0.01,zb,GRY);fbb(GW,0.02,0.03,0,y0+GH-0.01,zb,GRY);[-1,1].forEach(sg=>fbb(0.02,GH,0.03,sg*(GW/2-0.01),y0+GH/2,zb,GRY));
+[-0.4,0.4].forEach(x=>{cyl(0.018,0.02,x,y0+GH+0.035,zb,'z',0x333333,fb)});          // roldanas
+fbb(0.03,0.09,0.03,GW/2-0.06,y0+GH/2,zb-0.03,0x8A8A8A);                              // puxador concha por dentro
+// travas: ferrolho de piso no granito + porta-cadeado no fim do curso; trava anti-levantamento no trilho
+fbb(0.10,0.03,0.012,-GW/2+0.08,y0+0.06,zb-0.02,0x2A2A2A);
+box(0.04,0.06,0.03,OW/2+0.10,y0+GH/2,zb-0.01,0x2A2A2A,undefined,B);box(0.035,0.04,0.016,OW/2+0.10,y0+GH/2-0.06,zb-0.03,0xC9A227,undefined,B);
+box(0.03,0.08,0.06,-1.55,y0+GH/2,zb,0x2A2A2A,undefined,B);                           // batente do fim do curso
+function setB(f){fb.position.x=-f*(GW+0.02)}
+let OPT='A';
+TAG=['a_fora','a_aberta','a_dentro','b_dentro','b_aberta','b_fora'];
+dim([-OW/2,TOP+0.25,0.12],[OW/2,TOP+0.25,0.12],'vão 1,20');dim([OW/2+0.25,SIL,0.12],[OW/2+0.25,TOP,0.12],'0,30',[1,0,0]);dim([OW/2+0.45,0,0.12],[OW/2+0.45,SIL,0.12],'peitoril 1,00',[1,0,0]);
+TAG=['a_aberta'];note('2 pistões a gás seguram aberta',OW/2+0.3,1.6,0.5);note('haste de segurança (trava)',-0.3,1.75,0.6);note('vira cobertura para o motoboy',0,2.05,0.6);
+TAG=['a_fora'];note('folha chapa nº 14 por fora',0,1.15,0.25);note('dobradiça piano em cima, com pinos',0,1.55,0.2);
+TAG=['a_dentro'];note('2 ferrolhos por dentro travam a folha',0,0.85,-0.3);note('granito todo para dentro',0.3,1.05,-0.45);
+TAG=['b_dentro'];note('folha de correr por dentro, suspensa no trilho',-0.3,1.62,-0.3);note('porta-cadeado + ferrolho de piso',OW/2+0.15,0.85,-0.3);note('trava anti-levantamento',-1.2,1.55,-0.25);
+TAG=['b_aberta'];note('corre para a DIREITA de quem está dentro',-1.1,1.7,-0.3);dim([-OW/2-GW-0.05,1.55,-0.2],[-OW/2+0.05,1.55,-0.2],'curso ≈ 1,32');
+TAG=['b_fora'];note('por fora só o vão (folha fica por dentro)',0,0.85,0.3);
+TAG=null;
+const V={
+a_fora:{p:[0.2,1.3,2.4],t:[0,1.15,0],nocut:1,o:'A',v:0,c:'OPÇÃO A – abre para cima. Vista do corredor, fechada: folha de chapa nº 14 (quadro em metalon 20 × 20) por fora, articulada em cima por dobradiça piano com pinos antiarrombamento.'},
+a_aberta:{p:[1.6,1.7,2.3],t:[0,1.3,0.3],nocut:1,o:'A',v:80,c:'OPÇÃO A aberta: a folha sobe ~80° e fica presa por 2 pistões a gás (amortecedores) e uma haste de segurança com trava. Aberta, ela vira uma pequena cobertura sobre a boqueta, protegendo o motoboy da chuva.'},
+a_dentro:{p:[0.2,1.3,-2.3],t:[0,1.15,0],nocut:1,o:'A',v:0,c:'OPÇÃO A por dentro: 2 orelhas soldadas na folha entram por rasgos no marco e 2 ferrolhos por dentro travam a folha fechada. Não abre por fora.'},
+b_dentro:{p:[-0.3,1.35,-2.9],t:[-0.1,1.15,0],nocut:1,o:'B',v:0,c:'OPÇÃO B – de correr. Vista de dentro, fechada: folha de chapa nº 14 dos dois lados, suspensa em trilho em cima (roldanas), passando 2 cm acima do granito. Trava com ferrolho de piso e porta-cadeado; trava anti-levantamento no trilho.'},
+b_aberta:{p:[-0.8,1.4,-2.6],t:[-0.6,1.2,0],nocut:1,o:'B',v:1,c:'OPÇÃO B aberta: a folha corre para a DIREITA de quem está dentro e fica encostada na parede (precisa de ≈ 1,35 m de parede livre à direita do vão — tem: até a frente sobram ≈ 1,46 m). Batente no fim do curso.'},
+b_fora:{p:[0.2,1.3,2.4],t:[0,1.15,0],nocut:1,o:'B',v:0,c:'OPÇÃO B vista do corredor: por fora só aparece o vão com o marco; a folha fica por dentro e não tem como ser aberta de fora.'}};
+const CUT={n:[-1,0,0],c:v=>v,fmt:v=>'corte em x = '+v.toFixed(2).replace('.',',')+' m'};
+sl.min=-1.5;sl.max=1.5;sl.step=0.01;sl.value=0;
+const _go=go;go=function(k){const v=V[k];A.visible=v.o==='A';B.visible=v.o==='B';if(v.o==='A')setA(v.v);else setB(v.v);_go(k)};
+setA(0);setB(0);start('a_fora');
+</script></body></html>
