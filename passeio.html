@@ -451,7 +451,7 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
  // parede do fundo (z=-4,86), porta x 1,21..2,21
  panel(3.59,[[1.21-0.27,2.21-0.27,0,H+0.01]],m=>{m.position.set(0.27,0,-4.844)});
  // parede interna, face da cozinha (z=1,86): porta x 1,07..2,07; passa-prato x 2,16..3,16 (1,00–1,50)
- panel(3.59,[[1.07-0.27,2.07-0.27,0,H+0.01],[2.16-0.27,3.16-0.27,1.0,1.5]],m=>{m.rotation.y=Math.PI;m.position.set(3.86,0,1.854)});
+ panel(3.59,[[3.86-2.07,3.86-1.07,0,H+0.01],[3.86-3.16,3.86-2.16,1.0,1.5]],m=>{m.rotation.y=Math.PI;m.position.set(3.86,0,1.854)});   // u medido a partir da parede do corredor
  // piso cerâmico
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(3.59,6.72),new THREE.MeshLambertMaterial({map:tex(3.59,6.72,0.6,0.6)}));fl.rotation.x=-Math.PI/2;fl.position.set(2.065,0.102,-1.5);s.add(fl);}
 
