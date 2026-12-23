@@ -74,7 +74,12 @@ const ang=Math.atan(0.075);
 box(16,0.04,18,0.5,-0.02,0,0xC0DD97);
 box(8,0.1,10,0,0.05,0,0xB4B2A9);
 // corredor (12/12): piso de concreto descendo ~1% para a frente, até o nível do pátio
-{const L=10.0,drop=0.13,sl=new THREE.Mesh(new THREE.BoxGeometry(1,0.06,L),mat(0xDAD6CC));sl.position.set(4.5,0.03-drop/2-0.03,0);sl.rotation.x=-Math.atan(drop/L);s.add(sl);}
+{const L=10.0,drop=0.13,sl=new THREE.Mesh(new THREE.BoxGeometry(1,0.06,L),mat(0xDAD6CC));sl.position.set(4.5,0.03-drop/2-0.03,0);sl.rotation.x=-Math.atan(drop/L);s.add(sl);
+ // NOVO (22/12): corredor todo em piso cerâmico (mantém o caimento para a frente)
+ const cv=document.createElement('canvas');cv.width=128;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#DDD8CE';c.fillRect(0,0,128,128);c.strokeStyle='#9E978A';c.lineWidth=4;c.strokeRect(0,0,128,128);
+ const tf=(w,h)=>{const T=new THREE.CanvasTexture(cv);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.repeat.set(w/0.45,h/0.45);return new THREE.MeshLambertMaterial({map:T})};
+ const ce=new THREE.Mesh(new THREE.PlaneGeometry(1,L),tf(1,L));ce.rotation.x=-Math.PI/2-Math.atan(drop/L);ce.position.set(4.5,-0.022,0);s.add(ce);
+ const cb=new THREE.Mesh(new THREE.PlaneGeometry(1,2.35),tf(1,2.35));cb.rotation.x=-Math.PI/2;cb.position.set(4.5,0.04,-6.175);s.add(cb);}
 const wall=0xE8E4DA;
 box(0.15,4,10,-3.925,2,0,wall);
 (function(){  // parede do corredor: montada em buildWall() (porta lateral acompanha a parede interna)
@@ -162,7 +167,7 @@ box(1,0.08,2.35,4.5,-0.01,-6.175,0xDAD6CC);    // trecho do corredor atrás do g
 box(4.28,0.06,1.0,-1.94,-0.02,-8.5,0xC9C4B8);
 // NOVO (22/12): calçada coberta dos fundos com piso cerâmico e paredes (fundo do galpão e banheiros) com cerâmica até 2,10
 {const tx=(w,h,t)=>{const cv=document.createElement('canvas');cv.width=128;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#F3F1EC';c.fillRect(0,0,128,128);c.strokeStyle='#CFCBC2';c.lineWidth=3;c.strokeRect(0,0,128,128);const T=new THREE.CanvasTexture(cv);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.repeat.set(w/t,h/t);return T};
- const fl=(x1,x2,z1,z2)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x2-x1,z2-z1),new THREE.MeshLambertMaterial({map:tx(x2-x1,z2-z1,0.45)}));m.rotation.x=-Math.PI/2;m.position.set((x1+x2)/2,0.033,(z1+z2)/2);s.add(m)};
+ const fl=(x1,x2,z1,z2)=>{const T=tx(x2-x1,z2-z1,0.45);const m=new THREE.Mesh(new THREE.PlaneGeometry(x2-x1,z2-z1),new THREE.MeshLambertMaterial({map:T,color:0xC8C4BC}));m.rotation.x=-Math.PI/2;m.position.set((x1+x2)/2,0.033,(z1+z2)/2);s.add(m)};
  fl(-2.0,2.66,-8.0,-5.0);fl(-4.0,-2.0,-8.0,-7.0);
  const wl=(L,cx,cz,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(L,2.10),new THREE.MeshLambertMaterial({map:tx(L,2.10,0.33),side:THREE.DoubleSide}));m.position.set(cx,0.03+1.05,cz);m.rotation.y=ry;s.add(m)};
  wl(3.66,-0.17,-5.006,0);wl(1.34,3.33,-5.006,0);   // parede dos fundos (fora): de 2,00 até a porta e depois da porta até o corredor
