@@ -518,6 +518,9 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
  {const y=F+1.20,x1=3.50,x2=3.85,xc=(x1+x2)/2,inx=new THREE.MeshLambertMaterial({color:0xC9CDD1}),kr=new THREE.MeshLambertMaterial({color:0xC89B62});
   [[2.00,3.425],[3.435,4.86]].forEach(([a,b])=>{B(x2-x1,0.025,b-a,xc,y-0.0125,(a+b)/2,inx);B(0.012,0.04,b-a,x1+0.006,y-0.02,(a+b)/2,inx);[a+0.06,(a+b)/2,b-0.06].forEach(z=>B(0.06,0.16,0.03,x2-0.03,y-0.10,z,inx))});
   [[2.30,0.26],[2.65,0.30],[3.95,0.26],[4.30,0.30]].forEach(([z,h])=>B(0.18,h,0.26,3.66,y+h/2,z,kr))}   // sacolas de pedido na fila
+ // ar-condicionado split 12.000 BTU no atendimento (no lugar da ventilação): evaporadora na parede do corredor e condensadora no corredor, em suporte alto
+ {const wm=new THREE.MeshLambertMaterial({color:0xF4F4F2}),gm=new THREE.MeshLambertMaterial({color:0xBFC3C7});B(0.20,0.29,0.85,3.75,F+2.695,4.0,wm);B(0.01,0.03,0.80,3.645,F+2.58,4.0,gm);
+  B(0.29,0.55,0.78,4.16,2.30,4.0,new THREE.MeshLambertMaterial({color:0xD8D8D8}));const fan=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.01,24),gm);fan.rotation.z=Math.PI/2;fan.position.set(4.31,2.30,3.92);s.add(fan);B(0.30,0.03,0.04,4.15,2.01,3.75,blk);B(0.30,0.03,0.04,4.15,2.01,4.25,blk)}
  // fogão industrial 6 bocas 1,06 × 0,82 × 0,80: grelhas
  for(let i=0;i<3;i++)for(let j=0;j<2;j++)B(0.30,0.03,0.30,3.25+j*0.40,F+0.815,-4.68+i*0.34,blk);                            // 2: bancada móvel com rodízios, da porta até o muro
  // buffet quente 1,46 × 0,58 × 1,36 (8 cubas), encostado na divisória
@@ -547,7 +550,7 @@ function buildWall(){while(pwG.children.length)pwG.remove(pwG.children[0]);
   const hitWall=e.z1<zf-0.01&&e.z2>zb+0.01;const hitSw=e.x1<xr&&e.x2>xl&&e.z1<sz2&&e.z2>sz1;const pz1=toC?zf:zb-0.8,pz2=toC?zf+0.8:zb;const hitPs=!hitSw&&e.x1<xr&&e.x2>xl&&e.z1<pz2&&e.z2>pz1;
   if(hitWall||hitSw||hitPs){pr.push(e.n+(hitWall?' (na parede)':(hitSw?' (no giro da porta)':' (na frente da porta, do lado do '+(toC?'atendimento':'cozinha')+')')));e.m.material=mat(0xD23B3B)}});
  // porta lateral do corredor 0,80 × 2,10: colada na parede interna, do lado da cozinha, abrindo para fora (corredor)
- const d2=zb-0.60,d1=d2-1.00,WALL=0xE8E4DA;const HOLES=[[d1,d2,0,2.2],[2.4,3.2,1.30,1.70],[3.50,4.50,2.8,3.0],[-0.25,0.75,2.8,3.0],[-1.80,-0.80,2.8,3.0]];
+ const d2=zb-0.60,d1=d2-1.00,WALL=0xE8E4DA;const HOLES=[[d1,d2,0,2.2],[2.4,3.2,1.30,1.70],[-0.25,0.75,2.8,3.0],[-1.80,-0.80,2.8,3.0]];
  {const zs=[-5,5];HOLES.forEach(o=>zs.push(o[0],o[1]));const u=[...new Set(zs)].sort((a,b)=>a-b);
   for(let i=0;i<u.length-1;i++){const a=u[i],b=u[i+1];if(b-a<0.005)continue;const m=(a+b)/2;const hs=HOLES.filter(o=>m>o[0]&&m<o[1]).sort((p,q)=>p[2]-q[2]);let y=0;
    const seg=(y1,y2)=>{if(y2-y1<0.005)return;const w=new THREE.Mesh(new THREE.BoxGeometry(0.15,y2-y1,b-a),mat(WALL));w.position.set(3.925,(y1+y2)/2,m);pwG.add(w)};
