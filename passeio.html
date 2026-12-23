@@ -159,7 +159,15 @@ const pFundos=box(1.0,2.15,0.04,2.16,1.075,-4.98,0x2B2D30);
 box(4.6,0.08,3,0.3,-0.01,-6.5,0xDAD6CC);box(1.4,0.08,2.35,3.3,-0.01,-6.175,0xDAD6CC);
 box(2,0.08,1,-3,-0.01,-7.5,0xDAD6CC);     // atrás dos banheiros
 box(1,0.08,2.35,4.5,-0.01,-6.175,0xDAD6CC);    // trecho do corredor atrás do galpão
-box(4.28,0.06,1.0,-1.94,-0.02,-8.5,0xC9C4B8);   // NOVO (22/12): faixa de piso de 1 m sem cerâmica, fora da cobertura, do pilar do meio até o muro do vizinho, 2 cm abaixo da calçada coberta
+box(4.28,0.06,1.0,-1.94,-0.02,-8.5,0xC9C4B8);
+// NOVO (22/12): calçada coberta dos fundos com piso cerâmico e paredes (fundo do galpão e banheiros) com cerâmica até 2,10
+{const tx=(w,h,t)=>{const cv=document.createElement('canvas');cv.width=128;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#F3F1EC';c.fillRect(0,0,128,128);c.strokeStyle='#CFCBC2';c.lineWidth=3;c.strokeRect(0,0,128,128);const T=new THREE.CanvasTexture(cv);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.repeat.set(w/t,h/t);return T};
+ const fl=(x1,x2,z1,z2)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x2-x1,z2-z1),new THREE.MeshLambertMaterial({map:tx(x2-x1,z2-z1,0.45)}));m.rotation.x=-Math.PI/2;m.position.set((x1+x2)/2,0.033,(z1+z2)/2);s.add(m)};
+ fl(-2.0,2.66,-8.0,-5.0);fl(-4.0,-2.0,-8.0,-7.0);
+ const wl=(L,cx,cz,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(L,2.10),new THREE.MeshLambertMaterial({map:tx(L,2.10,0.33),side:THREE.DoubleSide}));m.position.set(cx,0.03+1.05,cz);m.rotation.y=ry;s.add(m)};
+ wl(3.66,-0.17,-5.006,0);wl(1.34,3.33,-5.006,0);   // parede dos fundos (fora): de 2,00 até a porta e depois da porta até o corredor
+ wl(1.30,-1.994,-6.40,Math.PI/2);                 // lateral do WC2 (sem a porta)
+ wl(2.0,-3.0,-7.006,0);}                          // fundo dos banheiros   // NOVO (22/12): faixa de piso de 1 m sem cerâmica, fora da cobertura, do pilar do meio até o muro do vizinho, 2 cm abaixo da calçada coberta
 // churrasqueira 0,80 × 0,60 × ≈ 2,30 (inox) na faixa nova, de costas para o quintal, chaminé fora da cobertura
 {const cx=-0.55,cz=-8.32,b=0.01,ix=new THREE.MeshLambertMaterial({color:0xB8BCC0}),dk=new THREE.MeshLambertMaterial({color:0x2A2A2A}),g=new THREE.Group();
  const Bx=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||ix);o.position.set(x,y,z);g.add(o)};
