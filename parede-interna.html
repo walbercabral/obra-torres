@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obra Torres – Parede interna da Loja 2 (porta 0,85)</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#F6F5F0;color:#2C2C2A}
+main{max-width:980px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:20px 0 8px;color:#0F6E56}
+.sub{color:#5F5E5A;font-size:14px;margin:0 0 10px}
+.card{background:#fff;border:1px solid #DDDAD0;border-radius:12px;padding:12px;margin:8px 0}
+#v{width:100%;height:56vh;min-height:330px;border-radius:12px;overflow:hidden;background:#E9EEF2}
+svg{width:100%;height:auto;background:#fff;border-radius:12px;border:1px solid #DDDAD0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #E6E3DA;padding:7px 6px;text-align:left;vertical-align:top}th{background:#F1EFE8}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btns button{border:1px solid #B4B2A9;background:#fff;border-radius:10px;padding:8px 12px;font-size:14px}
+</style></head><body><main>
+<h1>Parede interna da Loja 2 – porta 0,85 × 2,10</h1>
+<p class="sub">Parede entre a cozinha e o atendimento. Vista <b>de dentro da cozinha, olhando dos fundos para a rua</b>: a divisória com a Loja 1 fica à <b>esquerda</b> e o muro do corredor à <b>direita</b>. Medidas em metros, no osso (sem reboco e sem cerâmica).</p>
+<div id="v"></div>
+<div class="btns"><button data-c="coz">Ver da cozinha</button><button data-c="at">Ver do atendimento</button><button data-c="cima">Ver de cima</button></div>
+
+<h2>Vista da parede (da cozinha)</h2>
+<div id="el"></div>
+
+<h2>Medidas</h2>
+<div class="card"><table>
+<tr><th>Da esquerda para a direita</th><th>Largura</th><th>Altura</th></tr>
+<tr><td><b>Paredinha</b> colada na divisória com a Loja 1</td><td><b>0,80</b></td><td>parede cheia</td></tr>
+<tr><td><b>Porta</b> (abre para o atendimento)</td><td><b>0,85</b> de vão</td><td><b>2,10</b></td></tr>
+<tr><td>Parede entre a porta e o passa-prato</td><td>0,24</td><td>parede cheia</td></tr>
+<tr><td><b>Passa-prato</b></td><td><b>1,00</b></td><td>vão de 0,50: peitoril a <b>0,90</b> do piso, topo a 1,40 (sem granito)</td></tr>
+<tr><td>Parede até o muro do corredor</td><td>0,70</td><td>parede cheia</td></tr>
+<tr><td colspan="3" style="background:#F7F6F1">Total entre a divisória e o muro do corredor: <b>3,59</b>. Verga em cima da porta (2,10) e do passa-prato (1,40), passando pelo menos 0,20 para cada lado. A parede fica a 3,00 da face de fora da frente (atendimento com 2,86 livres).</td></tr>
+</table></div>
+<p class="sub">Desenho para orientação do construtor. Conferir as medidas com trena antes de levantar.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+// segmentos (a partir da divisória)
+const W=3.59,P1=0.80,PD=0.85,G=0.24,PP=1.00,R=W-P1-PD-G-PP; // R=0,70
+const dA=P1,dB=P1+PD,ppA=dB+G,ppB=ppA+PP,HW=3.0,DH=2.10,PS=0.90,PT=1.40;
+// ---------- ELEVAÇÃO ----------
+(function(){const S=150,ox=70,oy=30;const X=u=>ox+u*S,Y=h=>oy+(HW-h)*S;
+ let o=`<svg viewBox="0 0 ${X(W)+80} ${Y(0)+120}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,sans-serif">`;
+ const rect=(u1,h1,u2,h2,f,st)=>o+=`<rect x="${X(u1)}" y="${Y(h2)}" width="${(u2-u1)*S}" height="${(h2-h1)*S}" fill="${f}" stroke="${st||'none'}" stroke-width="1.5"/>`;
+ const T=(u,h,t,s,a,c,w)=>o+=`<text x="${X(u)}" y="${Y(h)}" font-size="${s||13}" text-anchor="${a||'middle'}" fill="${c||'#2C2C2A'}" font-weight="${w||400}">${t}</text>`;
+ const dh=(u1,u2,yy,t)=>{o+=`<line x1="${X(u1)}" y1="${yy}" x2="${X(u2)}" y2="${yy}" stroke="#185FA5"/><line x1="${X(u1)}" y1="${yy-5}" x2="${X(u1)}" y2="${yy+5}" stroke="#185FA5"/><line x1="${X(u2)}" y1="${yy-5}" x2="${X(u2)}" y2="${yy+5}" stroke="#185FA5"/><text x="${(X(u1)+X(u2))/2}" y="${yy-5}" font-size="13" text-anchor="middle" fill="#185FA5" font-weight="600">${t}</text>`};
+ const dv=(u,h1,h2,t,a)=>{o+=`<line x1="${X(u)}" y1="${Y(h1)}" x2="${X(u)}" y2="${Y(h2)}" stroke="#185FA5"/><line x1="${X(u)-5}" y1="${Y(h1)}" x2="${X(u)+5}" y2="${Y(h1)}" stroke="#185FA5"/><line x1="${X(u)-5}" y1="${Y(h2)}" x2="${X(u)+5}" y2="${Y(h2)}" stroke="#185FA5"/><text x="${X(u)+(a==='end'?-6:6)}" y="${(Y(h1)+Y(h2))/2+4}" font-size="12" text-anchor="${a||'start'}" fill="#185FA5" font-weight="600">${t}</text>`};
+ rect(-0.15,0,0,HW,'#B9B4A8');rect(W,0,W+0.15,HW,'#B9B4A8');
+ rect(0,0,W,HW,'#E8E4DA','#8A8780');
+ rect(dA,0,dB,DH,'#fff','#5F5E5A');rect(ppA,PS,ppB,PT,'#fff','#5F5E5A');
+ rect(dA-0.2,DH,dB+0.2,DH+0.12,'#C8BFAE');rect(ppA-0.2,PT,ppB+0.2,PT+0.12,'#C8BFAE');
+ o+=`<line x1="${X(-0.4)}" y1="${Y(0)}" x2="${X(W+0.4)}" y2="${Y(0)}" stroke="#2C2C2A" stroke-width="2"/>`;
+ T(dA+PD/2,1.1,'PORTA',14,'middle','#2C2C2A',700);T(dA+PD/2,0.95,'0,85 × 2,10',12);T(dA+PD/2,0.8,'abre p/ o atendimento',11,'middle','#5F5E5A');
+ T(ppA+PP/2,1.18,'PASSA-PRATO',12,'middle','#2C2C2A',700);T(ppA+PP/2,1.04,'1,00 × 0,50',11);
+ T(dA-0.21,DH+0.17,'verga',10,'start','#7A6E58');T(ppA-0.2,PT+0.17,'verga',10,'start','#7A6E58');
+ T(-0.07,1.6,'divisória (Loja 1)',11,'middle','#5F5E5A');o=o.replace(/(divisória \(Loja 1\)<\/text>)$/,'$1');
+ T(W+0.075,1.6,'muro do corredor',11,'middle','#5F5E5A');
+ T(P1/2,1.6,'paredinha',12,'middle','#5F5E5A',600);
+ const y1=Y(0)+28,y2=Y(0)+62;dh(0,dA,y1,'0,80');dh(dA,dB,y1,'0,85');dh(dB,ppA,y1,'0,24');dh(ppA,ppB,y1,'1,00');dh(ppB,W,y1,'0,70');dh(0,W,y2,'3,59 (divisória → muro do corredor)');
+ dv(dB+0.06,0,DH,'2,10');dv(ppB+0.06,0,PS,'0,90');dv(ppB+0.06,PS,PT,'0,50');
+ T(W/2,HW-0.12,'vista da cozinha (olhando dos fundos para a rua) — esquerda: divisória · direita: corredor',12,'middle','#5F5E5A');
+ o+='</svg>';document.getElementById('el').innerHTML=o;
+ // texto vertical das paredes laterais
+ document.querySelectorAll('#el text').forEach(t=>{if(t.textContent==='divisória (Loja 1)'||t.textContent==='muro do corredor'){const x=t.getAttribute('x'),y=t.getAttribute('y');t.setAttribute('transform',`rotate(-90 ${x} ${y})`)}});
+})();
+// ---------- 3D ----------
+(function(){const el=document.getElementById('v');const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));el.appendChild(r.domElement);
+ const s=new THREE.Scene();s.background=new THREE.Color(0xE9EEF2);const cam=new THREE.PerspectiveCamera(50,1,0.05,100);
+ s.add(new THREE.HemisphereLight(0xffffff,0x998877,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(3,8,-6);s.add(dl);
+ const M=c=>new THREE.MeshLambertMaterial({color:c});const B=(w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);s.add(m);return m};
+ // eixo x: 0 = face da divisória (esquerda vista da cozinha); z: + = atendimento (rua), - = cozinha
+ // vista da cozinha olhando para +z: esquerda = -x ... então espelhamos: x_mundo = -u
+ const U=u=>-u;
+ B(5,0.05,6,U(W/2),-0.025,0,0xD9D4C8);
+ B(0.15,HW,6,U(-0.075),HW/2,0,0xB9B4A8);B(0.15,HW,6,U(W+0.075),HW/2,0,0xB9B4A8);
+ const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(W,0);sh.lineTo(W,HW);sh.lineTo(0,HW);sh.lineTo(0,0);
+ const h1=new THREE.Path();h1.moveTo(dA,0.001);h1.lineTo(dB,0.001);h1.lineTo(dB,DH);h1.lineTo(dA,DH);h1.lineTo(dA,0.001);sh.holes.push(h1);
+ const h2=new THREE.Path();h2.moveTo(ppA,PS);h2.lineTo(ppB,PS);h2.lineTo(ppB,PT);h2.lineTo(ppA,PT);h2.lineTo(ppA,PS);sh.holes.push(h2);
+ const g=new THREE.ExtrudeGeometry(sh,{depth:0.14,bevelEnabled:false});const wall=new THREE.Mesh(g,M(0xE8E4DA));wall.scale.x=-1;wall.position.set(0,0,-0.07);s.add(wall);
+ const ed=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x8A8780}));ed.scale.x=-1;ed.position.copy(wall.position);s.add(ed);
+ // folha da porta aberta para o atendimento (dobradiça do lado da paredinha)
+ const lf=B(0.04,DH-0.02,PD-0.04,U(dA)-0.03,(DH-0.02)/2,0.07+(PD-0.04)/2,0x8A5A2B);
+ const lbl=(t,x,y,z,c)=>{const cv=document.createElement('canvas');const q=cv.getContext('2d');q.font='bold 30px sans-serif';const w=q.measureText(t).width+24;cv.width=w;cv.height=46;q.font='bold 30px sans-serif';q.fillStyle='rgba(255,255,255,.9)';q.fillRect(0,0,w,46);q.fillStyle=c||'#2C2C2A';q.fillText(t,12,33);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(w/230,46/230,1);sp.position.set(x,y,z);s.add(sp)};
+ lbl('paredinha 0,80',U(P1/2),1.15,-0.2,'#5F5E5A');lbl('porta 0,85 × 2,10',U(dA+PD/2),2.35,-0.2,'#185FA5');lbl('0,24',U(dB+G/2),0.55,-0.2,'#5F5E5A');lbl('passa-prato 1,00 × 0,50',U(ppA+PP/2),1.62,-0.25,'#185FA5');lbl('peitoril 0,90',U(ppA+PP/2),0.75,-0.25,'#185FA5');lbl('0,70',U(ppB+R/2),1.0,-0.2,'#5F5E5A');
+ lbl('divisória (Loja 1)',U(-0.1),2.7,-1.5,'#5F5E5A');lbl('muro do corredor',U(W+0.1),2.7,-1.5,'#5F5E5A');lbl('COZINHA',U(W/2),0.3,-2.2,'#0F6E56');lbl('ATENDIMENTO',U(W/2),0.3,2.2,'#0F6E56');
+ const ctl=new THREE.OrbitControls(cam,r.domElement);
+ const V={coz:[[U(W/2),1.7,-6.2],[U(W/2),1.2,0]],at:[[U(W/2),1.7,6.2],[U(W/2),1.2,0]],cima:[[U(W/2),7,-0.3],[U(W/2),0,0]]};
+ const go=k=>{cam.position.set(...V[k][0]);ctl.target.set(...V[k][1]);ctl.update()};go('coz');document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(b.dataset.c));
+ const rs=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();
+ (function a(){requestAnimationFrame(a);ctl.update();r.render(s,cam)})();})();
+</script></body></html>
