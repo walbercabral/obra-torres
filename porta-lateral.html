@@ -104,7 +104,8 @@ const COL=0.65,PD=0.85,DH=2.10,HW=3.0,SHOW=2.6; // mostra 2,60 de parede
  const lbl=(t,x,y,z,c)=>{const cv=document.createElement('canvas');const q=cv.getContext('2d');q.font='bold 30px sans-serif';const ww=q.measureText(t).width+24;cv.width=ww;cv.height=46;q.font='bold 30px sans-serif';q.fillStyle='rgba(255,255,255,.9)';q.fillRect(0,0,ww,46);q.fillStyle=c||'#2C2C2A';q.fillText(t,12,33);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(ww/230,46/230,1);sp.position.set(x,y,z);s.add(sp)};
  lbl('coluna 0,65 (não furar)',-0.15,2.5,COL/2,'#7A6440');lbl('vão 0,85 × 2,10',-0.15,2.3,COL+PD/2,'#185FA5');lbl('parede interna',-0.5,2.8,-0.1,'#5F5E5A');lbl('corredor',0.7,0.3,2.2,'#0F6E56');lbl('cozinha',-1.0,0.3,1.4,'#0F6E56');lbl('folha abre p/ fora',0.6,1.2,COL+PD+0.05,'#2C2C2A');
  const ctl=new THREE.OrbitControls(cam,r.domElement);
- const V={in:[[-3.8,1.7,0.75],[0,1.2,0.75]],out:[[0.85,1.6,3.4],[0.05,1.1,0.7]],cima:[[-0.2,5.5,1.1],[0,0,1.1]]};
+ s.scale.z=-1;   // espelha para ficar igual à vista de dentro (parede interna à direita)
+ const V={in:[[-3.8,1.7,-0.75],[0,1.2,-0.75]],out:[[0.95,1.7,1.7],[0.05,1.1,-0.9]],cima:[[-0.2,5.5,-1.1],[0,0,-1.1]]};
  const go=k=>{cam.position.set(...V[k][0]);ctl.target.set(...V[k][1]);ctl.update()};go('in');document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(b.dataset.c));
  const rs=()=>{const ww=el.clientWidth,hh=el.clientHeight;r.setSize(ww,hh);cam.aspect=ww/hh;cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();
  (function a(){requestAnimationFrame(a);ctl.update();r.render(s,cam)})();})();
