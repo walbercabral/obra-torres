@@ -14,7 +14,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 .warn{background:#FFF6E5;border-color:#F0C674}
 </style></head><body><main>
 <h1>Porta lateral da Loja 2 – 0,85 × 2,10</h1>
-<p class="sub">Porta de ferro na parede do corredor, do lado da cozinha. Ela fica <b>a 0,70 m da parede interna</b> (a parede entre a cozinha e o atendimento), porque ali tem uma <b>coluna</b> que não pode ser furada. Medidas em metros.</p>
+<p class="sub">Porta de ferro na parede do corredor, do lado da cozinha. Ela fica <b>a 0,65 m da parede interna</b> (a parede entre a cozinha e o atendimento), porque ali tem uma <b>coluna</b> que não pode ser furada. Medidas em metros.</p>
 <div id="v"></div>
 <div class="btns"><button data-c="in">Ver de dentro (cozinha)</button><button data-c="out">Ver do corredor</button><button data-c="cima">Ver de cima</button></div>
 
@@ -28,8 +28,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <div class="card"><table>
 <tr><th>Item</th><th>Medida / definição</th></tr>
 <tr><td><b>Vão da porta</b></td><td><b>0,85 de largura × 2,10 de altura</b></td></tr>
-<tr><td><b>Distância da parede interna</b></td><td><b>0,70</b> da face da parede interna (lado da cozinha) até o começo do vão. Esse trecho é a <b>coluna</b> — não furar. (Mínimo 0,65 se a coluna permitir.)</td></tr>
-<tr><td>Posição no corredor</td><td>O vão vai de <b>3,84 a 4,69 m</b> da face de fora da frente da loja (e começa a 5,17 m da parede do fundo, por dentro).</td></tr>
+<tr><td><b>Distância da parede interna</b></td><td><b>0,65</b> da face da parede interna (lado da cozinha) até o começo do vão. Esse trecho é a <b>coluna</b> — não furar.</td></tr>
+<tr><td>Posição no corredor</td><td>O vão vai de <b>3,79 a 4,64 m</b> da face de fora da frente da loja (e começa a 5,22 m da parede do fundo, por dentro).</td></tr>
 <tr><td>Abertura</td><td><b>Abre para fora</b> (para o corredor). Dobradiças do <b>lado do fundo</b>; a folha abre encostando no muro do posto para não fechar o corredor (dobradiça que permita ~180° ou retentor).</td></tr>
 <tr><td>Fechadura</td><td>Do <b>lado da parede interna</b> (à direita de quem está dentro). Chave só por fora, <b>sem puxador por fora</b>.</td></tr>
 <tr><td>Por dentro</td><td><b>2 ferrolhos</b> (≈ 0,40 e 1,70 m do piso) do lado da fechadura.</td></tr>
@@ -43,27 +43,27 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 // u = distância a partir da face da parede interna, indo para o fundo
-const COL=0.70,PD=0.85,DH=2.10,HW=3.0,SHOW=2.6; // mostra 2,60 de parede
+const COL=0.65,PD=0.85,DH=2.10,HW=3.0,SHOW=2.6; // mostra 2,60 de parede
 // ---------- ELEVAÇÃO (de dentro: parede interna à DIREITA, fundo à esquerda) ----------
 (function(){const S=170,ox=40,oy=30;const X=u=>ox+(SHOW-u)*S,Y=h=>oy+(HW-h)*S;
  let o=`<svg viewBox="0 0 ${X(-0.2)+30} ${Y(0)+105}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,sans-serif">`;
  const rect=(u1,h1,u2,h2,f,st)=>o+=`<rect x="${X(u2)}" y="${Y(h2)}" width="${(u2-u1)*S}" height="${(h2-h1)*S}" fill="${f}" stroke="${st||'none'}" stroke-width="1.5"/>`;
  const T=(u,h,t,s,a,c,w)=>o+=`<text x="${X(u)}" y="${Y(h)}" font-size="${s||13}" text-anchor="${a||'middle'}" fill="${c||'#2C2C2A'}" font-weight="${w||400}">${t}</text>`;
  const dh=(u1,u2,yy,t)=>{o+=`<line x1="${X(u1)}" y1="${yy}" x2="${X(u2)}" y2="${yy}" stroke="#185FA5"/><line x1="${X(u1)}" y1="${yy-5}" x2="${X(u1)}" y2="${yy+5}" stroke="#185FA5"/><line x1="${X(u2)}" y1="${yy-5}" x2="${X(u2)}" y2="${yy+5}" stroke="#185FA5"/><text x="${(X(u1)+X(u2))/2}" y="${yy-5}" font-size="14" text-anchor="middle" fill="#185FA5" font-weight="700">${t}</text>`};
- const dv=(u,h1,h2,t)=>{o+=`<line x1="${X(u)}" y1="${Y(h1)}" x2="${X(u)}" y2="${Y(h2)}" stroke="#185FA5"/><line x1="${X(u)-5}" y1="${Y(h1)}" x2="${X(u)+5}" y2="${Y(h1)}" stroke="#185FA5"/><line x1="${X(u)-5}" y1="${Y(h2)}" x2="${X(u)+5}" y2="${Y(h2)}" stroke="#185FA5"/><text x="${X(u)+6}" y="${(Y(h1)+Y(h2))/2+4}" font-size="14" fill="#185FA5" font-weight="700">${t}</text>`};
+ const dv=(u,h1,h2,t)=>{o+=`<line x1="${X(u)}" y1="${Y(h1)}" x2="${X(u)}" y2="${Y(h2)}" stroke="#185FA5"/><line x1="${X(u)-5}" y1="${Y(h1)}" x2="${X(u)+5}" y2="${Y(h1)}" stroke="#185FA5"/><line x1="${X(u)-5}" y1="${Y(h2)}" x2="${X(u)+5}" y2="${Y(h2)}" stroke="#185FA5"/><text text-anchor="end" x="${X(u)-6}" y="${(Y(h1)+Y(h2))/2+4}" font-size="14" fill="#185FA5" font-weight="700">${t}</text>`};
  rect(0,0,SHOW,HW,'#E8E4DA','#8A8780');rect(-0.14,0,0,HW,'#B9B4A8');
  rect(0,0,COL,HW,'#D6CCBA');for(let h=0.15;h<HW;h+=0.3)o+=`<line x1="${X(COL)}" y1="${Y(h)}" x2="${X(0)}" y2="${Y(h+0.25)}" stroke="#B9A98C"/>`;
  T(COL/2,2.5,'COLUNA',13,'middle','#7A6440',700);T(COL/2,2.33,'não furar',11,'middle','#7A6440');
  rect(COL,0,COL+PD,DH,'#fff','#2C2C2A');rect(COL-0.2,DH,COL+PD+0.2,DH+0.12,'#C8BFAE');T(COL+PD+0.2,DH+0.17,'verga',10,'start','#7A6E58');
  T(COL+PD/2,1.25,'PORTA',16,'middle','#2C2C2A',800);T(COL+PD/2,1.07,'vão 0,85 × 2,10',13);T(COL+PD/2,0.9,'abre para fora',11,'middle','#5F5E5A');
  // fechadura (lado da parede interna) e ferrolhos; dobradiças do lado do fundo
- o+=`<rect x="${X(COL+0.07)}" y="${Y(1.08)}" width="7" height="22" fill="#2C2C2A"/>`;T(COL+0.1,0.93,'fechadura',10,'middle','#2C2C2A');
+ o+=`<rect x="${X(COL+0.07)}" y="${Y(1.08)}" width="7" height="22" fill="#2C2C2A"/>`;T(COL+0.16,1.15,'fechadura',10,'end','#2C2C2A');
  [0.40,1.70].forEach(h=>{o+=`<rect x="${X(COL+0.12)}" y="${Y(h)-3}" width="16" height="6" fill="#5F5E5A"/>`});T(COL+0.2,1.74,'ferrolho',10,'start','#5F5E5A');T(COL+0.2,0.44,'ferrolho',10,'start','#5F5E5A');
  [0.25,1.05,1.85].forEach(h=>{o+=`<rect x="${X(COL+PD)-3}" y="${Y(h)-10}" width="6" height="20" fill="#8A6A3A"/>`});T(COL+PD-0.04,0.05,'dobradiças',10,'end','#8A6A3A');
  T(-0.07,1.5,'parede interna',11,'middle','#5F5E5A');
  T(SHOW-0.35,1.5,'← para o fundo da cozinha',11,'middle','#5F5E5A');
  o+=`<line x1="${X(SHOW)}" y1="${Y(0)}" x2="${X(-0.25)}" y2="${Y(0)}" stroke="#2C2C2A" stroke-width="2"/>`;
- dh(0,COL,Y(0)+28,'0,70');dh(COL,COL+PD,Y(0)+28,'0,85');dh(0,COL+PD,Y(0)+64,'1,55 (parede interna → fim do vão)');dv(COL+PD+0.12,0,DH,'2,10');
+ dh(0,COL,Y(0)+28,'0,65');dh(COL,COL+PD,Y(0)+28,'0,85');dh(0,COL+PD,Y(0)+64,'1,50 (parede interna → fim do vão)');dv(COL+PD+0.12,0,DH,'2,10');
  T(SHOW/2,HW-0.12,'vista de dentro da cozinha, olhando para o corredor',12,'middle','#5F5E5A');
  o+='</svg>';document.getElementById('el').innerHTML=o;
  document.querySelectorAll('#el text').forEach(t=>{if(t.textContent==='parede interna'){t.setAttribute('transform',`rotate(-90 ${t.getAttribute('x')} ${t.getAttribute('y')})`)}});
@@ -82,7 +82,7 @@ const COL=0.70,PD=0.85,DH=2.10,HW=3.0,SHOW=2.6; // mostra 2,60 de parede
  o+=`<path d="M${X(COL)},${Y(0.9)} A${PD*S},${PD*S} 0 0 1 ${X(COL+PD)},${Y(0.9+PD)}" fill="none" stroke="#2C2C2A" stroke-dasharray="5 4"/>`;
  T(COL+PD+0.05,1.72,'folha aberta 90°',10,'end','#2C2C2A');T(COL/2,0.68,'coluna',10,'middle','#7A6440',700);
  const dh=(u1,u2,yy,t)=>{o+=`<line x1="${X(u1)}" y1="${yy}" x2="${X(u2)}" y2="${yy}" stroke="#185FA5"/><line x1="${X(u1)}" y1="${yy-5}" x2="${X(u1)}" y2="${yy+5}" stroke="#185FA5"/><line x1="${X(u2)}" y1="${yy-5}" x2="${X(u2)}" y2="${yy+5}" stroke="#185FA5"/><text x="${(X(u1)+X(u2))/2}" y="${yy-5}" font-size="13" text-anchor="middle" fill="#185FA5" font-weight="700">${t}</text>`};
- dh(0,COL,Y(0.62),'0,70');dh(COL,COL+PD,Y(0.62),'0,85');
+ dh(0,COL,Y(0.62),'0,65');dh(COL,COL+PD,Y(0.62),'0,85');
  o+='</svg>';document.getElementById('pl').innerHTML=o;})();
 // ---------- 3D ----------
 (function(){const el=document.getElementById('v');const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));el.appendChild(r.domElement);
@@ -102,7 +102,7 @@ const COL=0.70,PD=0.85,DH=2.10,HW=3.0,SHOW=2.6; // mostra 2,60 de parede
  // folha aberta para o corredor (dobradiça no lado do fundo)
  B(PD-0.04,DH-0.02,0.04,0.15+(PD-0.04)/2,(DH-0.02)/2,COL+PD-0.02,0x1F2124);
  const lbl=(t,x,y,z,c)=>{const cv=document.createElement('canvas');const q=cv.getContext('2d');q.font='bold 30px sans-serif';const ww=q.measureText(t).width+24;cv.width=ww;cv.height=46;q.font='bold 30px sans-serif';q.fillStyle='rgba(255,255,255,.9)';q.fillRect(0,0,ww,46);q.fillStyle=c||'#2C2C2A';q.fillText(t,12,33);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(ww/230,46/230,1);sp.position.set(x,y,z);s.add(sp)};
- lbl('coluna 0,70 (não furar)',-0.15,2.5,COL/2,'#7A6440');lbl('vão 0,85 × 2,10',-0.15,2.3,COL+PD/2,'#185FA5');lbl('parede interna',-0.5,2.8,-0.1,'#5F5E5A');lbl('corredor',0.7,0.3,2.2,'#0F6E56');lbl('cozinha',-1.0,0.3,1.4,'#0F6E56');lbl('folha abre p/ fora',0.6,1.2,COL+PD+0.05,'#2C2C2A');
+ lbl('coluna 0,65 (não furar)',-0.15,2.5,COL/2,'#7A6440');lbl('vão 0,85 × 2,10',-0.15,2.3,COL+PD/2,'#185FA5');lbl('parede interna',-0.5,2.8,-0.1,'#5F5E5A');lbl('corredor',0.7,0.3,2.2,'#0F6E56');lbl('cozinha',-1.0,0.3,1.4,'#0F6E56');lbl('folha abre p/ fora',0.6,1.2,COL+PD+0.05,'#2C2C2A');
  const ctl=new THREE.OrbitControls(cam,r.domElement);
  const V={in:[[-3.8,1.7,0.75],[0,1.2,0.75]],out:[[0.85,1.6,3.4],[0.05,1.1,0.7]],cima:[[-0.2,5.5,1.1],[0,0,1.1]]};
  const go=k=>{cam.position.set(...V[k][0]);ctl.target.set(...V[k][1]);ctl.update()};go('in');document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(b.dataset.c));
