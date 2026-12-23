@@ -153,7 +153,7 @@ const tq=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.75,1.0,28),mat(0x1F4E79
 const tqTop=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.8,0.13,28),mat(0x1F4E79));tqTop.position.set(-3,2.5+1.0+0.065,-6);s.add(tqTop);
 const doorM=mat(0x5B3A22);
 const pWC1=box(0.7,2.1,0.04,-3.5,1.05,-4.98,0x5B3A22);
-const pWC2=box(0.04,2.1,0.7,-1.98,1.05,-6,0x5B3A22);
+const pWC2=box(0.04,2.1,0.7,-1.98,1.05,-5.42,0x5B3A22);   // porta do WC2 (22/12): colada na parede do galpão; aberta, deita na parede
 const pFundos=box(1.0,2.15,0.04,2.16,1.075,-4.98,0x2B2D30);
 // calçada de trás (12/12): 3 m de largura, 7 cm abaixo do piso do galpão, indo até o corredor
 box(4.6,0.08,3,0.3,-0.01,-6.5,0xDAD6CC);box(1.4,0.08,2.35,3.3,-0.01,-6.175,0xDAD6CC);
@@ -403,7 +403,9 @@ mulher(2.98,3.45,0,true,0xB33A3A);          // sentada no computador, de frente 
 mulher(2.98,2.55,0,false,0x2E7D5B);
 mulher(2.98,4.4,0,true,0x3A5BA0);
 mulher(1.42,-1.17,0,false,0xE0E0E0);mulher(2.80,-1.17,Math.PI,false,0xE0E0E0);   // 2 auxiliares de cozinha, uma de cada lado do buffet
-mulher(2.62,-4.33,0,false,0xF2F2F2);   // cozinheira no fogão          // 3º usuário sentado, com notebook
+mulher(2.62,-4.33,0,false,0xF2F2F2);
+mulher(-0.55,-7.55,Math.PI/2,false,0x8B2E2E);   // churrasqueiro na churrasqueira (de frente para as grelhas)
+mulher(0.75,-5.95,-Math.PI/2,false,0xE0E0E0);   // auxiliar na bancada de inox da parede dos fundos, mexendo na carne   // cozinheira no fogão          // 3º usuário sentado, com notebook
 {const nb=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.02,0.34),mat(0x9A9A9A));base.position.set(3.42,0.86,4.4);nb.add(base);const tela=new THREE.Mesh(new THREE.BoxGeometry(0.015,0.23,0.34),mat(0x1A1A1A));tela.position.set(3.56,0.98,4.4);tela.rotation.z=0.2;nb.add(tela);ppl.add(nb)}         // em pé, montando os pedidos junto à boqueta
 // computador na mesa (tampo a 0,85)
 box(0.05,0.32,0.52,3.74,0.85+0.08+0.16,3.45,0x111111);box(0.06,0.08,0.05,3.74,0.85+0.04,3.45,0x333333);box(0.12,0.01,0.2,3.74,0.855,3.45,0x333333);
@@ -534,6 +536,13 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
   B(0.29,0.55,0.78,4.16,2.30,4.0,new THREE.MeshLambertMaterial({color:0xD8D8D8}));const fan=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.01,24),gm);fan.rotation.z=Math.PI/2;fan.position.set(4.31,2.30,3.92);s.add(fan);B(0.30,0.03,0.04,4.15,2.01,3.75,blk);B(0.30,0.03,0.04,4.15,2.01,4.25,blk)}
  // impressora térmica do atendimento (igual à da cozinha, ≈ 14 × 20 × 15) na mesa, entre os dois atendentes sentados
  {const T=F+0.76,pz=3.93;B(0.199,0.146,0.14,3.72,T+0.073,pz,new THREE.MeshLambertMaterial({color:0x1C1C1C}));B(0.01,0.03,0.08,3.615,T+0.11,pz,new THREE.MeshLambertMaterial({color:0xF4F4F0}))}
+ // FUNDOS (22/12): brasa na churrasqueira, bancada de inox 1,80 na parede dos fundos (com carne), bancada com pia ao lado do WC2 e botijão P45 na quina do corredor
+ {const br=new THREE.MeshBasicMaterial({color:0xFF6A1A});B(0.70,0.04,0.50,-0.55,0.01+0.97,-8.32,br);for(let i=0;i<9;i++)B(0.07,0.05,0.07,-0.85+(i%3)*0.28+((i*7)%5)*0.02,0.01+1.00,-8.50+Math.floor(i/3)*0.17,new THREE.MeshBasicMaterial({color:i%2?0xFFB020:0xD8400A}));
+  const bx1=-0.18,bx2=1.62,bz1=-5.62,bz2=-5.02,H=0.90,c=(bx1+bx2)/2,cz=(bz1+bz2)/2;B(bx2-bx1,0.04,bz2-bz1,c,H-0.02,cz);B(bx2-bx1-0.06,0.02,bz2-bz1-0.06,c,0.20,cz);B(bx2-bx1,0.12,0.02,c,H+0.06,bz2-0.01);[bx1+0.04,c,bx2-0.04].forEach(x=>[bz1+0.04,bz2-0.04].forEach(z=>C(0.02,H-0.04,x,(H-0.04)/2,z)));
+  B(0.40,0.03,0.30,0.75,H+0.015,-5.40,new THREE.MeshLambertMaterial({color:0xF2EBDD}));B(0.26,0.05,0.18,0.72,H+0.055,-5.40,new THREE.MeshLambertMaterial({color:0xA8322D}));B(0.18,0.04,0.12,1.05,H+0.02,-5.35,new THREE.MeshLambertMaterial({color:0xB8402F}));
+  const wx1=-2.0,wx2=-1.45,wz1=-7.0,wz2=-5.85,wc=(wx1+wx2)/2,wzc=(wz1+wz2)/2;B(wx2-wx1,0.04,wz2-wz1,wc,H-0.02,wzc);B(0.40,0.20,0.40,wc+0.02,H-0.12,wzc,new THREE.MeshLambertMaterial({color:0x8E9296}));B(0.02,0.12,wz2-wz1,wx1+0.01,H+0.06,wzc);B(wx2-wx1-0.06,0.02,wz2-wz1-0.06,wc,0.20,wzc);[[wx1+0.04,wz1+0.04],[wx2-0.04,wz1+0.04],[wx1+0.04,wz2-0.04],[wx2-0.04,wz2-0.04]].forEach(([x,z])=>C(0.02,H-0.04,x,(H-0.04)/2,z));C(0.012,0.32,wx1+0.05,H+0.16,wzc);
+  const gas=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,1.12,24),new THREE.MeshLambertMaterial({color:0x2E6FB7}));gas.position.set(4.66,0.01+0.56+0.06,-7.0);s.add(gas);C(0.16,0.10,4.66,0.06,-7.0,new THREE.MeshLambertMaterial({color:0x2E6FB7}));C(0.06,0.10,4.66,1.24,-7.0,new THREE.MeshLambertMaterial({color:0x9A9A9A}));
+  lbl('Botijão P45 (quina do corredor)',4.5,1.8,-6.9,'#185FA5');lbl('Bancada com pia (ao lado do WC2)',-1.7,1.5,-6.4,'#5F5E5A');lbl('Bancada de inox 1,80 (parede dos fundos)',0.7,1.6,-5.6,'#5F5E5A')}
  // fogão industrial 6 bocas 1,06 × 0,82 × 0,80: grelhas
  for(let i=0;i<3;i++)for(let j=0;j<2;j++)B(0.30,0.03,0.30,3.25+j*0.40,F+0.815,-4.68+i*0.34,blk);                            // 2: bancada móvel com rodízios, da porta até o muro
  // buffet quente 1,46 × 0,58 × 1,36 (8 cubas), encostado na divisória
@@ -612,13 +621,13 @@ const stopNames={avenida:'Calçada',patio:'Pátio',corredor:'Corredor',lateral:'
 function enterWalk(k){const st=STOPS[k||'avenida'];frame.visible=true;
  if(!walk.on){walk.on=true;ctl.enabled=false;sprites.forEach(sp=>sp.visible=false);
   roof.visible=true;mods.forEach((m,i)=>m.visible=!(i===2||i===3));CG.rotation.y=-Math.PI/2;pFundos.rotation.y=Math.PI/2;pFundos.position.set(2.64,1.075,-5.55);
-  pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.65,1.05,-6.35+0.0);cars.forEach(c=>c.visible=true);buildSolids();
+  pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.63,1.05,-5.09);cars.forEach(c=>c.visible=true);buildSolids();
   document.getElementById('wk').style.display='flex';document.getElementById('pad').style.display='grid';document.getElementById('vw').style.display='none'}
  cam.fov=65;cam.updateProjectionMatrix();
  cam.position.set(st.p[0],EYE+(st.p[1]<5.2&&st.p[1]>-5&&st.p[0]<3.9?0.1:0),st.p[1]);walk.yaw=st.y;walk.pitch=-0.05;setCam();cap.textContent=st.t;
  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k))}
 function exitWalk(){frame.visible=true;walk.on=false;ctl.enabled=true;sprites.forEach(sp=>sp.visible=true);cam.fov=40;cam.updateProjectionMatrix();
- pFundos.rotation.y=0;pFundos.position.set(2.16,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-6);mods.forEach(m=>m.visible=true);CG.rotation.y=0;
+ pFundos.rotation.y=0;pFundos.position.set(2.16,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-5.42);mods.forEach(m=>m.visible=true);CG.rotation.y=0;
  document.getElementById('wk').style.display='none';document.getElementById('pad').style.display='none';document.getElementById('vw').style.display='flex';go('terreno')}
 // arrastar para olhar
 let drag=null;
