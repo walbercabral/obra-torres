@@ -36,7 +36,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <div id="pwv" style="margin:6px 0"></div>
 <label>Distância da frente</label><input type="range" id="sd" min="1.50" max="6.50" step="0.05" value="3.00" style="width:100%">
 <label>Porta: distância da parede esquerda (divisória com a Loja 1)</label><input type="range" id="so" min="0" max="2.59" step="0.05" value="0.80" style="width:100%">
-<label><input type="checkbox" id="ppc" checked> Passa-prato 1,00 × 0,50 (peitoril a 1,00 m) — distância da divisória</label><input type="range" id="spp" min="0" max="2.59" step="0.05" value="1.89" style="width:100%">
+<label><input type="checkbox" id="ppc" checked> Passa-prato 1,00 × 0,50 (peitoril a 0,90 m, na altura da bancada) — distância da divisória</label><input type="range" id="spp" min="0" max="2.59" step="0.05" value="1.89" style="width:100%">
 <div class="bar"><span style="align-self:center">Largura da porta:</span><button class="vb" data-w="0.80">0,80</button><button class="vb" data-w="0.90">0,90</button><button class="vb on" data-w="1.00">1,00</button>
 <span style="align-self:center;margin-left:8px">Abre para:</span><button class="vb" data-sw="coz">cozinha</button><button class="vb on" data-sw="at">atendimento</button></div>
 <div id="pws" style="font-weight:600"></div>
@@ -548,7 +548,7 @@ function buildWall(){while(pwG.children.length)pwG.remove(pwG.children[0]);
  const bq=(zf<=2.2)?'':(zb>=3.4?' A boqueta fica na COZINHA.':' A parede passa na boqueta.');
  const at=3.59*(4.86-zf),cz=3.59*(zb+4.86);
  if(PW.pp&&pl<xr&&pr2>xl)pr.push('a porta e o passa-prato se cruzam');
- document.getElementById('pwv').innerHTML='Porta lateral 1,00 × 2,10 a <b>'+fmt(5.0-d2)+' a '+fmt(5.0-d1)+' m</b> da frente (cozinha, abre para o corredor)<br>Parede a <b>'+fmt(PW.d)+' m</b> da frente · porta de <b>'+fmt(PW.w)+'</b> a <b>'+fmt(PW.e)+' m</b> da divisória (sobram '+fmt(3.86-xr)+' até o corredor)'+(PW.pp?'<br>Passa-prato '+fmt(PW.ppw)+' × '+fmt(PW.pph)+', peitoril '+fmt(PW.pps)+', a '+fmt(PW.ppe)+' m da divisória':'')+'<br>Atendimento ≈ <b>'+fmt(at)+' m²</b> · Cozinha ≈ <b>'+fmt(cz)+' m²</b>';
+ document.getElementById('pwv').innerHTML='Porta lateral 1,00 × 2,10 a <b>'+fmt(5.0-d2)+' a '+fmt(5.0-d1)+' m</b> da frente (cozinha, abre para o corredor)<br>Parede a <b>'+fmt(PW.d)+' m</b> da frente · porta de <b>'+fmt(PW.w)+'</b> a <b>'+fmt(PW.e)+' m</b> da divisória (sobram '+fmt(3.86-xr)+' até o corredor)'+(PW.pp?'<br>Passa-prato '+fmt(PW.ppw)+' × '+fmt(PW.pph)+', peitoril '+fmt(PW.pps-0.1)+', a '+fmt(PW.ppe)+' m da divisória':'')+'<br>Atendimento ≈ <b>'+fmt(at)+' m²</b> · Cozinha ≈ <b>'+fmt(cz)+' m²</b>';
  document.getElementById('pws').innerHTML=pr.length?'<span style="color:#A32D2D">✗ Bate em: '+pr.join(', ')+'.'+bq+'</span>':'<span style="color:#0F6E56">✓ Não bate em nada.'+bq+'</span>';}
 // ===== PASSEIO EM 1ª PESSOA =====
 const walk={on:false,yaw:0,pitch:0,keys:{},hold:null};
