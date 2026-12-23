@@ -505,6 +505,11 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
  // estante de inox 1,40 × 0,40 × 1,70, 5 prateleiras (atendimento, na divisória)
  {const x1=0.29,x2=1.69,z1=4.46,z2=4.86,xc=(x1+x2)/2,zc=(z1+z2)/2;[[x1+0.02,z1+0.02],[x2-0.02,z1+0.02],[x1+0.02,z2-0.02],[x2-0.02,z2-0.02]].forEach(([x,z])=>B(0.035,1.70,0.035,x,F+0.85,z));
   [0.15,0.535,0.92,1.305,1.69].forEach(h=>B(x2-x1,0.025,z2-z1,xc,F+h,zc))}
+ // prateleira de inox 1,00 × 0,22 no muro do corredor, 0,50 acima da bancada de 2,00 (1,40 do piso), com impressora térmica e suporte do rolo de etiquetas
+ {const y=F+1.40,zc=-1.0,xw=3.844;B(0.22,0.02,1.00,xw-0.11,y,zc);[-0.48,0,0.48].forEach(d=>B(0.02,0.12,0.04,xw-0.06,y-0.07,zc+d));
+  const pr=new THREE.MeshLambertMaterial({color:0x1C1C1C});B(0.199,0.146,0.14,xw-0.115,y+0.083,zc-0.15,pr);B(0.01,0.03,0.08,xw-0.21,y+0.12,zc-0.15,new THREE.MeshLambertMaterial({color:0xF4F4F0}));   // impressora térmica 14 × 19,9 × 14,6
+  const sx=xw-0.10,sz=zc+0.12;B(0.17,0.005,0.12,sx,y+0.013,sz);B(0.15,0.13,0.004,sx,y+0.075,sz-0.058);B(0.15,0.13,0.004,sx,y+0.075,sz+0.058);   // suporte inox do rolo 17 × 12 × 13
+  const rl=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.10,20),new THREE.MeshLambertMaterial({color:0xF4F4F0}));rl.rotation.x=Math.PI/2;rl.position.set(sx,y+0.075,sz);s.add(rl)}
  // fogão industrial 6 bocas 1,06 × 0,82 × 0,80: grelhas
  for(let i=0;i<3;i++)for(let j=0;j<2;j++)B(0.30,0.03,0.30,3.25+j*0.40,F+0.815,-4.68+i*0.34,blk);                            // 2: bancada móvel com rodízios, da porta até o muro
  // buffet quente 1,46 × 0,58 × 1,36 (8 cubas), encostado na divisória
