@@ -358,7 +358,7 @@ tpb.onclick=()=>{gOn=!gOn;tpb.textContent=gOn?'Tirar portão':'Pôr portão';tpb
 
 const EQG=new THREE.Group();s.add(EQG);
 const EQ=[];const FK0=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});function eq(x1,z1,x2,z2,h,c,n){const w=Math.abs(x2-x1),d=Math.abs(z2-z1);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set((x1+x2)/2,0.1+h/2,(z1+z2)/2);EQG.add(m);EQ.push({n,x1:Math.min(x1,x2),x2:Math.max(x1,x2),z1:Math.min(z1,z2),z2:Math.max(z1,z2),m})}
-eq(0.3,4.15,1.77,4.86,0.96,0xF2F2F0,'freezer 2 tampas (atend.)');eq(1.85,4.2,2.55,4.86,1.9,0xEDEDEB,'freezer vertical');eq(0.3,2.15,0.75,3.9,1.8,0xB89A6A,'estante de secos');eq(3.16,2.01,3.86,4.86,0.75,0x8A6A4A,'mesa de atendimento (2,85 m)');
+eq(0.30,4.125,1.83,4.86,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (atend.)');eq(1.88,4.06,2.547,4.86,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (atend.)');eq(0.3,2.15,0.75,3.9,1.8,0xB89A6A,'estante de secos');eq(3.16,2.01,3.86,4.86,0.75,0x8A6A4A,'mesa de atendimento (2,85 m)');
 FK0('bancada inox 1,00 × 0,40 com micro-ondas',0.28,0.68,0.19,1.19);eq(0.28,1.19,1.065,1.857,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (coz.)');eq(3.04,-4.86,3.86,-3.80,0.80,0x8E9296,'fogão 6 bocas 1,06 × 0,82');FK0('bancada inox 1,80 × 0,60 com fritadeira',3.26,3.86,-3.80,-2.00);
 EQ.push({n:'pia inox 1,50',x1:0.27,x2:0.87,z1:-4.86,z2:-3.36,m:{material:mat(0xC9CDD1),userData:{}}});eq(0.3,-3.30,1.035,-1.77,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (coz.)');const FK=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});FK('buffet quente 1,46 (meio da cozinha)',1.81,2.39,-1.90,-0.44);FK('bancada inox 2,00 × 0,70',3.16,3.86,-2.00,0.00);FK('bancada inox com rodízios 1,75 × 0,60',2.09,3.84,1.24,1.84);
 
@@ -495,6 +495,9 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
  B(0.01,0.18,0.62,1.07,F+0.12,1.523,new THREE.MeshLambertMaterial({color:0xBFC3C7}));B(0.03,0.5,0.03,1.08,F+1.2,1.26,new THREE.MeshLambertMaterial({color:0xBFC3C7}));
  // prateleira de inox 1,00 × 0,22 na divisória, acima do freezer 2 portas (a 1,60 m do piso)
  {const y=F+1.60,zc=-2.535;B(0.22,0.02,1.00,0.29+0.11,y,zc);[-0.48,0,0.48].forEach(d=>B(0.02,0.12,0.04,0.29+0.06,y-0.07,zc+d))}
+ // atendimento: freezer 2 portas (tampas/puxadores) e freezer vertical (grade/puxador), mesmos modelos da cozinha
+ {const gm=new THREE.MeshLambertMaterial({color:0xBFC3C7});B(0.76,0.03,0.735,0.68,F+0.845,4.4925,gm);B(0.76,0.03,0.735,1.45,F+0.845,4.4925,gm);B(0.22,0.03,0.03,0.68,F+0.80,4.12,gm);B(0.22,0.03,0.03,1.45,F+0.80,4.12,gm);
+  B(0.62,0.18,0.01,2.2135,F+0.12,4.055,gm);B(0.03,0.5,0.03,2.50,F+1.2,4.05,gm)}
  // fogão industrial 6 bocas 1,06 × 0,82 × 0,80: grelhas
  for(let i=0;i<3;i++)for(let j=0;j<2;j++)B(0.30,0.03,0.30,3.25+j*0.40,F+0.815,-4.68+i*0.34,blk);                            // 2: bancada móvel com rodízios, da porta até o muro
  // buffet quente 1,46 × 0,58 × 1,36 (8 cubas), encostado na divisória
