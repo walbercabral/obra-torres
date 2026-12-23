@@ -383,8 +383,8 @@ tpb.onclick=()=>{gOn=!gOn;tpb.textContent=gOn?'Tirar portão':'Pôr portão';tpb
 const EQG=new THREE.Group();s.add(EQG);
 const EQ=[];const FK0=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});function eq(x1,z1,x2,z2,h,c,n){const w=Math.abs(x2-x1),d=Math.abs(z2-z1);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set((x1+x2)/2,0.1+h/2,(z1+z2)/2);EQG.add(m);EQ.push({n,x1:Math.min(x1,x2),x2:Math.max(x1,x2),z1:Math.min(z1,z2),z2:Math.max(z1,z2),m})}
 eq(0.29,2.005,1.025,3.535,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (atend.)');eq(1.69,4.06,2.357,4.86,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (atend.)');FK0('estante de inox 1,40 × 0,40 × 1,70 (5 prateleiras)',0.29,1.69,4.46,4.86);FK0('mesa de atendimento 2,85 × 0,60 × 0,76 (tampo de madeira, pés de metalon preto)',3.26,3.86,2.01,4.86);
-FK0('estante de inox 1,00 × 0,40 × 1,70 com micro-ondas',0.28,0.68,0.19,1.19);eq(0.28,1.19,1.065,1.857,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (coz.)');eq(3.04,-4.86,3.86,-3.80,0.80,0x8E9296,'fogão 6 bocas 1,06 × 0,82');FK0('bancada inox 1,80 × 0,60 com fritadeira',3.26,3.86,-3.80,-2.00);
-EQ.push({n:'pia inox 1,50',x1:0.27,x2:0.87,z1:-4.86,z2:-3.36,m:{material:mat(0xC9CDD1),userData:{}}});eq(0.3,-3.30,1.035,-1.77,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (coz.)');const FK=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});FK('buffet quente 1,46 (meio da cozinha)',1.81,2.39,-1.90,-0.44);FK('bancada inox 2,00 × 0,70',3.16,3.86,-2.00,0.00);FK('bancada inox 1,80 × 0,60 (6 pés, 2 prateleiras)',2.06,3.86,1.24,1.84);
+FK0('estante de inox 1,00 × 0,40 × 1,70 com micro-ondas',0.28,0.68,-3.30,-2.30);eq(0.28,1.19,1.065,1.857,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (coz.)');eq(3.04,-4.86,3.86,-3.80,0.80,0x8E9296,'fogão 6 bocas 1,06 × 0,82');FK0('bancada inox 1,80 × 0,60 com fritadeira',3.26,3.86,-3.80,-2.00);
+EQ.push({n:'pia inox 1,50',x1:0.27,x2:0.87,z1:-4.86,z2:-3.36,m:{material:mat(0xC9CDD1),userData:{}}});eq(0.3,-0.34,1.035,1.19,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (coz.)');const FK=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});FK('buffet quente 1,46 (meio da cozinha)',1.81,2.39,-1.90,-0.44);FK('bancada inox 2,00 × 0,70',3.16,3.86,-2.00,0.00);FK('bancada inox 1,80 × 0,60 (6 pés, 2 prateleiras)',2.06,3.86,1.24,1.84);
 
 // ===== PESSOAS E COMPUTADOR NO ATENDIMENTO (nota 2, 22/12) =====
 const ppl=new THREE.Group();s.add(ppl);
@@ -513,18 +513,18 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
   [x1+0.03,xc,x2-0.03].forEach(x=>[z1+0.03,z2-0.03].forEach(z=>{B(0.035,H-0.04,0.035,x,F+(H-0.04)/2,z);C(0.022,0.02,x,F+0.01,z,blk)}))}
  bench(3.26,3.86,-3.795,-2.005,0.90,'x',3.85,false);
  // estante de inox 1,00 × 0,40 × 1,70, 5 prateleiras, na divisória (entrada da cozinha); micro-ondas na 3ª prateleira
- {const x1=0.28,x2=0.68,z1=0.19,z2=1.19,xc=(x1+x2)/2,zc=(z1+z2)/2;[[x1+0.02,z1+0.02],[x2-0.02,z1+0.02],[x1+0.02,z2-0.02],[x2-0.02,z2-0.02]].forEach(([x,z])=>B(0.035,1.70,0.035,x,F+0.85,z));
+ {const x1=0.28,x2=0.68,z1=-3.30,z2=-2.30,xc=(x1+x2)/2,zc=(z1+z2)/2;[[x1+0.02,z1+0.02],[x2-0.02,z1+0.02],[x1+0.02,z2-0.02],[x2-0.02,z2-0.02]].forEach(([x,z])=>B(0.035,1.70,0.035,x,F+0.85,z));
   [0.15,0.535,0.92,1.305,1.69].forEach(h=>B(x2-x1,0.025,z2-z1,xc,F+h,zc))}
- {const T=F+0.9325;B(0.338,0.258,0.439,0.46,T+0.129,0.69,blk);B(0.005,0.18,0.30,0.632,T+0.14,0.65,new THREE.MeshLambertMaterial({color:0x3A3D42}))}   // micro-ondas 0,439 × 0,338 × 0,258                     // 3: bancada 1,00 × 0,60 ao lado do fogão, com a fritadeira
+ {const T=F+0.9325;B(0.338,0.258,0.439,0.46,T+0.129,-2.80,blk);B(0.005,0.18,0.30,0.632,T+0.14,-2.84,new THREE.MeshLambertMaterial({color:0x3A3D42}))}   // micro-ondas 0,439 × 0,338 × 0,258                     // 3: bancada 1,00 × 0,60 ao lado do fogão, com a fritadeira
  {const fx=3.56,fz=-2.50,T=F+0.90;B(0.34,0.24,0.46,fx-0.02,T+0.12,fz);B(0.28,0.02,0.36,fx-0.04,T+0.235,fz,new THREE.MeshLambertMaterial({color:0xC9A64A}));
   B(0.10,0.16,0.40,fx+0.18,T+0.32,fz,blk);const cs=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.02,14),blk);cs.rotation.z=Math.PI/2;cs.position.set(fx+0.12,T+0.34,fz+0.12);s.add(cs);
   B(0.30,0.012,0.012,fx-0.28,T+0.27,fz);}                                        // fritadeira elétrica 220 V (cuba 1/2 GN 32 × 26,5)
  // freezer 2 portas (coz.): tampas e puxadores
- {const gm=new THREE.MeshLambertMaterial({color:0xBFC3C7});B(0.735,0.03,0.76,0.6675,F+0.845,-2.92,gm);B(0.735,0.03,0.76,0.6675,F+0.845,-2.15,gm);B(0.03,0.03,0.22,1.04,F+0.80,-2.92,gm);B(0.03,0.03,0.22,1.04,F+0.80,-2.15,gm)}
+ {const gm=new THREE.MeshLambertMaterial({color:0xBFC3C7});B(0.735,0.03,0.76,0.6675,F+0.845,0.04,gm);B(0.735,0.03,0.76,0.6675,F+0.845,0.81,gm);B(0.03,0.03,0.22,1.04,F+0.80,0.04,gm);B(0.03,0.03,0.22,1.04,F+0.80,0.81,gm)}
  // freezer vertical (coz.): grade embaixo e puxador
  B(0.01,0.18,0.62,1.07,F+0.12,1.523,new THREE.MeshLambertMaterial({color:0xBFC3C7}));B(0.03,0.5,0.03,1.08,F+1.2,1.26,new THREE.MeshLambertMaterial({color:0xBFC3C7}));
  // prateleira de inox 1,00 × 0,22 na divisória, acima do freezer 2 portas (a 1,60 m do piso)
- {const y=F+1.60,zc=-2.535;B(0.22,0.02,1.00,0.29+0.11,y,zc);[-0.48,0,0.48].forEach(d=>B(0.02,0.12,0.04,0.29+0.06,y-0.07,zc+d))}
+ {const y=F+1.60,zc=-1.32;B(0.22,0.02,1.00,0.29+0.11,y,zc);[-0.48,0,0.48].forEach(d=>B(0.02,0.12,0.04,0.29+0.06,y-0.07,zc+d))}
  // atendimento: freezer 2 portas (tampas/puxadores) e freezer vertical (grade/puxador), mesmos modelos da cozinha
  {const gm=new THREE.MeshLambertMaterial({color:0xBFC3C7});B(0.735,0.03,0.76,0.6575,F+0.845,2.39,gm);B(0.735,0.03,0.76,0.6575,F+0.845,3.15,gm);B(0.03,0.03,0.22,1.03,F+0.80,2.39,gm);B(0.03,0.03,0.22,1.03,F+0.80,3.15,gm);
   B(0.62,0.18,0.01,2.0235,F+0.12,4.055,gm);B(0.03,0.5,0.03,2.31,F+1.2,4.05,gm)}
