@@ -521,6 +521,8 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
  // ar-condicionado split 12.000 BTU no atendimento (no lugar da ventilação): evaporadora na parede do corredor e condensadora no corredor, em suporte alto
  {const wm=new THREE.MeshLambertMaterial({color:0xF4F4F2}),gm=new THREE.MeshLambertMaterial({color:0xBFC3C7});B(0.20,0.29,0.85,3.75,F+2.695,4.0,wm);B(0.01,0.03,0.80,3.645,F+2.58,4.0,gm);
   B(0.29,0.55,0.78,4.16,2.30,4.0,new THREE.MeshLambertMaterial({color:0xD8D8D8}));const fan=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.01,24),gm);fan.rotation.z=Math.PI/2;fan.position.set(4.31,2.30,3.92);s.add(fan);B(0.30,0.03,0.04,4.15,2.01,3.75,blk);B(0.30,0.03,0.04,4.15,2.01,4.25,blk)}
+ // impressora térmica do atendimento (igual à da cozinha, ≈ 14 × 20 × 15) na mesa, entre os dois atendentes sentados
+ {const T=F+0.76,pz=3.93;B(0.199,0.146,0.14,3.72,T+0.073,pz,new THREE.MeshLambertMaterial({color:0x1C1C1C}));B(0.01,0.03,0.08,3.615,T+0.11,pz,new THREE.MeshLambertMaterial({color:0xF4F4F0}))}
  // fogão industrial 6 bocas 1,06 × 0,82 × 0,80: grelhas
  for(let i=0;i<3;i++)for(let j=0;j<2;j++)B(0.30,0.03,0.30,3.25+j*0.40,F+0.815,-4.68+i*0.34,blk);                            // 2: bancada móvel com rodízios, da porta até o muro
  // buffet quente 1,46 × 0,58 × 1,36 (8 cubas), encostado na divisória
