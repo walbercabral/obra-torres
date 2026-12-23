@@ -360,7 +360,7 @@ const EQG=new THREE.Group();s.add(EQG);
 const EQ=[];const FK0=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});function eq(x1,z1,x2,z2,h,c,n){const w=Math.abs(x2-x1),d=Math.abs(z2-z1);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set((x1+x2)/2,0.1+h/2,(z1+z2)/2);EQG.add(m);EQ.push({n,x1:Math.min(x1,x2),x2:Math.max(x1,x2),z1:Math.min(z1,z2),z2:Math.max(z1,z2),m})}
 eq(0.29,2.005,1.025,3.535,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (atend.)');eq(1.69,4.06,2.357,4.86,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (atend.)');FK0('estante de inox 1,40 × 0,40 × 1,70 (5 prateleiras)',0.29,1.69,4.46,4.86);eq(3.26,2.01,3.86,4.86,0.75,0x8A6A4A,'mesa de atendimento 2,85 × 0,60');
 FK0('estante de inox 1,00 × 0,40 × 1,70 com micro-ondas',0.28,0.68,0.19,1.19);eq(0.28,1.19,1.065,1.857,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (coz.)');eq(3.04,-4.86,3.86,-3.80,0.80,0x8E9296,'fogão 6 bocas 1,06 × 0,82');FK0('bancada inox 1,80 × 0,60 com fritadeira',3.26,3.86,-3.80,-2.00);
-EQ.push({n:'pia inox 1,50',x1:0.27,x2:0.87,z1:-4.86,z2:-3.36,m:{material:mat(0xC9CDD1),userData:{}}});eq(0.3,-3.30,1.035,-1.77,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (coz.)');const FK=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});FK('buffet quente 1,46 (meio da cozinha)',1.81,2.39,-1.90,-0.44);FK('bancada inox 2,00 × 0,70',3.16,3.86,-2.00,0.00);FK('bancada inox com rodízios 1,75 × 0,60',2.09,3.84,1.24,1.84);
+EQ.push({n:'pia inox 1,50',x1:0.27,x2:0.87,z1:-4.86,z2:-3.36,m:{material:mat(0xC9CDD1),userData:{}}});eq(0.3,-3.30,1.035,-1.77,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (coz.)');const FK=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});FK('buffet quente 1,46 (meio da cozinha)',1.81,2.39,-1.90,-0.44);FK('bancada inox 2,00 × 0,70',3.16,3.86,-2.00,0.00);FK('bancada inox 1,80 × 0,60 (6 pés, 2 prateleiras)',2.06,3.86,1.24,1.84);
 
 // ===== PESSOAS E COMPUTADOR NO ATENDIMENTO (nota 2, 22/12) =====
 const ppl=new THREE.Group();s.add(ppl);
@@ -482,7 +482,9 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
   [[x1+0.04,z1+0.04],[x2-0.04,z1+0.04],[x1+0.04,z2-0.04],[x2-0.04,z2-0.04]].forEach(([x,z])=>{C(0.02,lh-0.04,x,F+(rod?0.12:0)+(lh-0.04)/2,z);if(rod){C(0.045,0.04,x,F+0.05,z,blk);B(0.04,0.06,0.04,x,F+0.10,z)}});
   if(esp==='x')B(0.02,0.12,z2-z1,espX,F+H+0.06,zc);if(esp==='z')B(x2-x1,0.12,0.02,xc,F+H+0.06,espX)}
  bench(3.16,3.86,-1.995,-0.005,0.90,'x',3.85,false);                      // 1: bancada 2,00 × 0,70 no muro do corredor
- bench(2.09,3.84,1.24,1.84,0.90,'',0,true);
+ {const x1=2.06,x2=3.855,z1=1.24,z2=1.84,xc=(x1+x2)/2,zc=(z1+z2)/2,H=0.90;      // 2: bancada 1,80 × 0,60 × 0,90, 6 pés e 2 prateleiras (modelo da foto)
+  B(x2-x1,0.04,z2-z1,xc,F+H-0.02,zc);[0.18,0.50].forEach(h=>B(x2-x1-0.06,0.02,z2-z1-0.06,xc,F+h,zc));
+  [x1+0.03,xc,x2-0.03].forEach(x=>[z1+0.03,z2-0.03].forEach(z=>{B(0.035,H-0.04,0.035,x,F+(H-0.04)/2,z);C(0.022,0.02,x,F+0.01,z,blk)}))}
  bench(3.26,3.86,-3.795,-2.005,0.90,'x',3.85,false);
  // estante de inox 1,00 × 0,40 × 1,70, 5 prateleiras, na divisória (entrada da cozinha); micro-ondas na 3ª prateleira
  {const x1=0.28,x2=0.68,z1=0.19,z2=1.19,xc=(x1+x2)/2,zc=(z1+z2)/2;[[x1+0.02,z1+0.02],[x2-0.02,z1+0.02],[x1+0.02,z2-0.02],[x2-0.02,z2-0.02]].forEach(([x,z])=>B(0.035,1.70,0.035,x,F+0.85,z));
@@ -568,7 +570,7 @@ const STOPS={
  cgate:{p:[4.45,4.4],y:0,t:'No corredor, olhando para o portão do corredor (aberto, encostado no muro do posto) e a porta lateral logo depois.'},
  corredor:{p:[4.5,-1.5],y:Math.PI,t:'Corredor de 1 m, olhando para a frente: por aqui entram os equipamentos e o cliente chega à porta lateral.'},
  pcoifa:{p:[1.0,1.6,-0.6],y:-0.69,t:'Canto do fogão: coifa de 3,00 × 1,00 com a borda a 2,00 m do piso e duto central, cobrindo o fogão de 6 bocas (1,06 × 0,82) e a bancada de inox de 1,80 com a fritadeira (do fogão até a bancada de 2,00). A pia de mãos foi para a entrada da cozinha, na divisória. Saída única pelo telhado com exaustor de 50 cm.'},
- pbanc:{p:[2.1,1.6,-3.4],y:3.05,t:'Bancadas de inox (sem cuba, com prateleira embaixo): 1) 2,00 × 0,70 no muro do corredor; 2) 1,75 × 0,60 com rodízios, da porta do atendimento até o muro, embaixo do passa-prato (a porta lateral agora fica 0,60 depois da parede interna, livre). Buffet quente 1,46 × 0,58 × 1,36 (8 cubas) no meio da cozinha, com uma auxiliar de cada lado; cozinheira no fogão.'},
+ pbanc:{p:[2.1,1.6,-3.4],y:3.05,t:'Bancadas de inox (sem cuba, com prateleira embaixo): 1) 2,00 × 0,70 no muro do corredor; 2) 1,80 × 0,60 com 6 pés e 2 prateleiras, da porta do atendimento até o muro, embaixo do passa-prato. Buffet quente 1,46 × 0,58 × 1,36 (8 cubas) no meio da cozinha, com uma auxiliar de cada lado; cozinheira no fogão.'},
  ppia:{p:[2.6,1.6,-1.2],y:0.62,t:'Pia de inox 1,50 × 0,60 (modelo da foto) no canto do fundo com a divisória: cuba do lado esquerdo de quem usa, espelho atrás e prateleira embaixo. O freezer e o apoio foram um pouco para a frente.'},
  pralo:{p:[2.07,1.6,0.3],y:0,t:'Ralo da cozinha (como você desenhou): no meio da largura da cozinha, a 2,26 m da parede do fundo. O tubo vai de lado até a linha do esgoto (0,86 m da parede do corredor) e segue reto para os fundos até a caixa de gordura na calçada de trás.'},
  pmesa:{p:[1.35,2.3],y:-1.85,t:'Mesa do atendimento: uma pessoa no computador e outra montando os pedidos junto à boqueta (1,20 × 0,30, peitoril a 1,00 m).'},
