@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Obra Torres - Passeio 3D</title>
+<title>Obra Torres – Passeio 3D (com anotações)</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2C2C2A;background:#F7F6F2;line-height:1.45;-webkit-user-select:none;user-select:none}
 main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;margin:0 0 2px}.sub{color:#5F5E5A;font-size:13px;margin:0 0 10px}
 #wrap{position:relative}#v{width:100%;height:68vh;min-height:380px;border-radius:12px;overflow:hidden;background:#DCE8F0;touch-action:none}
@@ -51,7 +51,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
 <li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
 <li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
-<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 1,20 × 0,30; mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 4 ventilações de metalon 1,00 × 0,20 com travessa no meio, sem vidro, com tela fina (nenhuma no canto da coifa); coifa 3,00 × 1,00 a 2,00 m, duto central e exaustor de 50 cm saindo pelo telhado; porta dos fundos a 1,20 m da parede direita; porta lateral a 0,60 da parede interna (coluna); cerâmica branca nas paredes da cozinha até 2,10 m e no piso; pia de inox 1,50 × 0,60 com cuba e prateleira no canto do fundo com a divisória; ralo no meio da largura da cozinha (2,26 m da parede do fundo), com tubo de lado até a linha do esgoto e daí para a caixa de gordura na calçada de trás; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
+<li><b>Pisos:</b> cinza-escuro = piso da entrada já feito · concreto claro = a fazer (caminho de 2 m junto ao muro da direita, calçada de 1,50 m na frente das lojas, corredor e calçada de trás de 3 m) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 1,00 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 1,00 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 0,80 × 0,40 (peitoril 1,20); mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 4 ventilações de metalon 1,00 × 0,20 com travessa no meio, sem vidro, com tela fina (nenhuma no canto da coifa); coifa 3,00 × 1,00 a 2,00 m, duto central e exaustor de 50 cm saindo pelo telhado; porta dos fundos a 1,20 m da parede direita; porta lateral a 0,60 da parede interna (coluna); cerâmica branca nas paredes da cozinha até 2,10 m e no piso; pia de inox 1,50 × 0,60 com cuba e prateleira no canto do fundo com a divisória; ralo no meio da largura da cozinha (2,26 m da parede do fundo), com tubo de lado até a linha do esgoto e daí para a caixa de gordura na calçada de trás; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
 <span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
 </main>
 <script>window.onerror=function(m,s,l){var c=document.getElementById('cap');if(c){c.style.color='#A32D2D';c.textContent='Erro no 3D: '+m+' (linha '+l+')';}};</script>
@@ -78,7 +78,7 @@ box(8,0.1,10,0,0.05,0,0xB4B2A9);
 const wall=0xE8E4DA;
 box(0.15,4,10,-3.925,2,0,wall);
 (function(){  // parede do corredor: montada em buildWall() (porta lateral acompanha a parede interna)
- box(0.30,0.03,1.3,3.72,1.115,2.8,0x3A3A3C);   // granito da boqueta (para dentro)   // peitoril da boqueta
+   // peitoril da boqueta
 })();
 const sh=new THREE.Shape();sh.moveTo(-4,0);sh.lineTo(-3.85,0);sh.lineTo(-3.85,2.2);sh.lineTo(-3.15,2.2);sh.lineTo(-3.15,0);sh.lineTo(1.66,0);sh.lineTo(1.66,2.2);sh.lineTo(2.66,2.2);sh.lineTo(2.66,0);sh.lineTo(4,0);sh.lineTo(4,3.4);sh.lineTo(-4,4.0);sh.lineTo(-4,0);
 [[0.45,1.45]].forEach(([a,b])=>{const h=new THREE.Path();h.moveTo(a,2.8);h.lineTo(b,2.8);h.lineTo(b,3.0);h.lineTo(a,3.0);h.lineTo(a,2.8);sh.holes.push(h);box(b-a,0.2,0.02,(a+b)/2,2.9,-4.93,0x3A3A3A,0.55)});
@@ -358,7 +358,7 @@ tpb.onclick=()=>{gOn=!gOn;tpb.textContent=gOn?'Tirar portão':'Pôr portão';tpb
 
 const EQG=new THREE.Group();s.add(EQG);
 const EQ=[];const FK0=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});function eq(x1,z1,x2,z2,h,c,n){const w=Math.abs(x2-x1),d=Math.abs(z2-z1);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set((x1+x2)/2,0.1+h/2,(z1+z2)/2);EQG.add(m);EQ.push({n,x1:Math.min(x1,x2),x2:Math.max(x1,x2),z1:Math.min(z1,z2),z2:Math.max(z1,z2),m})}
-eq(0.29,2.005,1.025,3.535,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (atend.)');eq(1.69,4.06,2.357,4.86,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (atend.)');FK0('estante de inox 1,40 × 0,40 × 1,70 (5 prateleiras)',0.29,1.69,4.46,4.86);eq(3.26,2.01,3.86,4.86,0.75,0x8A6A4A,'mesa de atendimento 2,85 × 0,60');
+eq(0.29,2.005,1.025,3.535,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (atend.)');eq(1.69,4.06,2.357,4.86,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (atend.)');FK0('estante de inox 1,40 × 0,40 × 1,70 (5 prateleiras)',0.29,1.69,4.46,4.86);FK0('mesa de atendimento 2,85 × 0,60 × 0,76 (tampo de madeira, pés de metalon preto)',3.26,3.86,2.01,4.86);
 FK0('estante de inox 1,00 × 0,40 × 1,70 com micro-ondas',0.28,0.68,0.19,1.19);eq(0.28,1.19,1.065,1.857,1.98,0xF4F4F2,'freezer vertical 0,67 × 0,80 × 1,98 (coz.)');eq(3.04,-4.86,3.86,-3.80,0.80,0x8E9296,'fogão 6 bocas 1,06 × 0,82');FK0('bancada inox 1,80 × 0,60 com fritadeira',3.26,3.86,-3.80,-2.00);
 EQ.push({n:'pia inox 1,50',x1:0.27,x2:0.87,z1:-4.86,z2:-3.36,m:{material:mat(0xC9CDD1),userData:{}}});eq(0.3,-3.30,1.035,-1.77,0.83,0xF4F4F2,'freezer 2 portas 1,53 × 0,735 × 0,83 (coz.)');const FK=(n,x1,x2,z1,z2)=>EQ.push({n,x1,x2,z1,z2,m:{material:mat(0xC9CDD1),userData:{}}});FK('buffet quente 1,46 (meio da cozinha)',1.81,2.39,-1.90,-0.44);FK('bancada inox 2,00 × 0,70',3.16,3.86,-2.00,0.00);FK('bancada inox 1,80 × 0,60 (6 pés, 2 prateleiras)',2.06,3.86,1.24,1.84);
 
@@ -510,6 +510,14 @@ box(0.04,2.05,0.05,4.095,1.075,1.96,0x1A1A1A);
   const pr=new THREE.MeshLambertMaterial({color:0x1C1C1C});B(0.199,0.146,0.14,xw-0.115,y+0.083,zc-0.15,pr);B(0.01,0.03,0.08,xw-0.21,y+0.12,zc-0.15,new THREE.MeshLambertMaterial({color:0xF4F4F0}));   // impressora térmica 14 × 19,9 × 14,6
   const sx=xw-0.10,sz=zc+0.12;B(0.17,0.005,0.12,sx,y+0.013,sz);B(0.15,0.13,0.004,sx,y+0.075,sz-0.058);B(0.15,0.13,0.004,sx,y+0.075,sz+0.058);   // suporte inox do rolo 17 × 12 × 13
   const rl=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.10,20),new THREE.MeshLambertMaterial({color:0xF4F4F0}));rl.rotation.x=Math.PI/2;rl.position.set(sx,y+0.075,sz);s.add(rl)}
+ // mesa de atendimento 2,85 × 0,60 × 0,76: tampo de madeira e pés de metalon preto em "U" (modelo da foto)
+ {const x1=3.26,x2=3.86,z1=2.01,z2=4.86,H=0.76,wd=new THREE.MeshLambertMaterial({color:0xB07A45}),pt=new THREE.MeshLambertMaterial({color:0x1A1A1A});
+  B(x2-x1,0.025,z2-z1,(x1+x2)/2,F+H-0.0125,(z1+z2)/2,wd);B(0.02,0.08,z2-z1-0.1,x1+0.05,F+H-0.065,(z1+z2)/2,wd);
+  [z1+0.03,(z1+z2)/2,z2-0.03].forEach(z=>{B(0.035,H-0.025,0.035,x1+0.03,F+(H-0.025)/2,z,pt);B(0.035,H-0.025,0.035,x2-0.03,F+(H-0.025)/2,z,pt);B(x2-x1-0.06,0.035,0.035,(x1+x2)/2,F+0.0175,z,pt);B(x2-x1-0.06,0.035,0.035,(x1+x2)/2,F+H-0.04,z,pt)})}
+ // 2 prateleiras de inox ≈ 1,43 × 0,35 emendadas de parede a parede no muro do corredor (atendimento), rés ao peitoril da boqueta (1,20 do piso): fila de pedidos embalados
+ {const y=F+1.20,x1=3.50,x2=3.85,xc=(x1+x2)/2,inx=new THREE.MeshLambertMaterial({color:0xC9CDD1}),kr=new THREE.MeshLambertMaterial({color:0xC89B62});
+  [[2.00,3.425],[3.435,4.86]].forEach(([a,b])=>{B(x2-x1,0.025,b-a,xc,y-0.0125,(a+b)/2,inx);B(0.012,0.04,b-a,x1+0.006,y-0.02,(a+b)/2,inx);[a+0.06,(a+b)/2,b-0.06].forEach(z=>B(0.06,0.16,0.03,x2-0.03,y-0.10,z,inx))});
+  [[2.30,0.26],[2.65,0.30],[3.95,0.26],[4.30,0.30]].forEach(([z,h])=>B(0.18,h,0.26,3.66,y+h/2,z,kr))}   // sacolas de pedido na fila
  // fogão industrial 6 bocas 1,06 × 0,82 × 0,80: grelhas
  for(let i=0;i<3;i++)for(let j=0;j<2;j++)B(0.30,0.03,0.30,3.25+j*0.40,F+0.815,-4.68+i*0.34,blk);                            // 2: bancada móvel com rodízios, da porta até o muro
  // buffet quente 1,46 × 0,58 × 1,36 (8 cubas), encostado na divisória
@@ -539,7 +547,7 @@ function buildWall(){while(pwG.children.length)pwG.remove(pwG.children[0]);
   const hitWall=e.z1<zf-0.01&&e.z2>zb+0.01;const hitSw=e.x1<xr&&e.x2>xl&&e.z1<sz2&&e.z2>sz1;const pz1=toC?zf:zb-0.8,pz2=toC?zf+0.8:zb;const hitPs=!hitSw&&e.x1<xr&&e.x2>xl&&e.z1<pz2&&e.z2>pz1;
   if(hitWall||hitSw||hitPs){pr.push(e.n+(hitWall?' (na parede)':(hitSw?' (no giro da porta)':' (na frente da porta, do lado do '+(toC?'atendimento':'cozinha')+')')));e.m.material=mat(0xD23B3B)}});
  // porta lateral do corredor 0,80 × 2,10: colada na parede interna, do lado da cozinha, abrindo para fora (corredor)
- const d2=zb-0.60,d1=d2-1.00,WALL=0xE8E4DA;const HOLES=[[d1,d2,0,2.2],[2.2,3.4,1.10,1.40],[3.50,4.50,2.8,3.0],[-0.25,0.75,2.8,3.0],[-1.80,-0.80,2.8,3.0]];
+ const d2=zb-0.60,d1=d2-1.00,WALL=0xE8E4DA;const HOLES=[[d1,d2,0,2.2],[2.4,3.2,1.30,1.70],[3.50,4.50,2.8,3.0],[-0.25,0.75,2.8,3.0],[-1.80,-0.80,2.8,3.0]];
  {const zs=[-5,5];HOLES.forEach(o=>zs.push(o[0],o[1]));const u=[...new Set(zs)].sort((a,b)=>a-b);
   for(let i=0;i<u.length-1;i++){const a=u[i],b=u[i+1];if(b-a<0.005)continue;const m=(a+b)/2;const hs=HOLES.filter(o=>m>o[0]&&m<o[1]).sort((p,q)=>p[2]-q[2]);let y=0;
    const seg=(y1,y2)=>{if(y2-y1<0.005)return;const w=new THREE.Mesh(new THREE.BoxGeometry(0.15,y2-y1,b-a),mat(WALL));w.position.set(3.925,(y1+y2)/2,m);pwG.add(w)};
@@ -549,8 +557,8 @@ function buildWall(){while(pwG.children.length)pwG.remove(pwG.children[0]);
  const ar2=new THREE.Mesh(new THREE.CircleGeometry(1.0,28,Math.PI*1.5,Math.PI/2),swMat);ar2.rotation.x=-Math.PI/2;ar2.position.set(4.0,0.05,d1);ar2.rotation.z=0;pwG.add(ar2);
  const tld=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.03,1.1),mat(0x2A2C30,0.75));tld.position.set(4.45,2.45,(d1+d2)/2);pwG.add(tld);
  EQ.forEach(e=>{if(e.x2>3.06&&e.z1<d2&&e.z2>d1){pr.push(e.n+' (na frente da porta lateral)');e.m.material=mat(0xD23B3B)}});
- if(d2>2.2)pr.push('a porta lateral pega a boqueta');
- const bq=(zf<=2.2)?'':(zb>=3.4?' A boqueta fica na COZINHA.':' A parede passa na boqueta.');
+ if(d2>2.4)pr.push('a porta lateral pega a boqueta');
+ const bq=(zf<=2.4)?'':(zb>=3.2?' A boqueta fica na COZINHA.':' A parede passa na boqueta.');
  const at=3.59*(4.86-zf),cz=3.59*(zb+4.86);
  if(PW.pp&&pl<xr&&pr2>xl)pr.push('a porta e o passa-prato se cruzam');
  document.getElementById('pwv').innerHTML='Porta lateral 1,00 × 2,10 a <b>'+fmt(5.0-d2)+' a '+fmt(5.0-d1)+' m</b> da frente (cozinha, abre para o corredor)<br>Parede a <b>'+fmt(PW.d)+' m</b> da frente · porta de <b>'+fmt(PW.w)+'</b> a <b>'+fmt(PW.e)+' m</b> da divisória (sobram '+fmt(3.86-xr)+' até o corredor)'+(PW.pp?'<br>Passa-prato '+fmt(PW.ppw)+' × '+fmt(PW.pph)+', peitoril '+fmt(PW.pps-0.1)+', a '+fmt(PW.ppe)+' m da divisória':'')+'<br>Atendimento ≈ <b>'+fmt(at)+' m²</b> · Cozinha ≈ <b>'+fmt(cz)+' m²</b>';
@@ -578,7 +586,7 @@ const STOPS={
  pbanc:{p:[2.1,1.6,-3.4],y:3.05,t:'Bancadas de inox (sem cuba, com prateleira embaixo): 1) 2,00 × 0,70 no muro do corredor; 2) 1,80 × 0,60 com 6 pés e 2 prateleiras, da porta do atendimento até o muro, embaixo do passa-prato. Buffet quente 1,46 × 0,58 × 1,36 (8 cubas) no meio da cozinha, com uma auxiliar de cada lado; cozinheira no fogão.'},
  ppia:{p:[2.6,1.6,-1.2],y:0.62,t:'Pia de inox 1,50 × 0,60 (modelo da foto) no canto do fundo com a divisória: cuba do lado esquerdo de quem usa, espelho atrás e prateleira embaixo. O freezer e o apoio foram um pouco para a frente.'},
  pralo:{p:[2.07,1.6,0.3],y:0,t:'Ralo da cozinha (como você desenhou): no meio da largura da cozinha, a 2,26 m da parede do fundo. O tubo vai de lado até a linha do esgoto (0,86 m da parede do corredor) e segue reto para os fundos até a caixa de gordura na calçada de trás.'},
- pmesa:{p:[1.35,2.3],y:-1.85,t:'Mesa do atendimento: uma pessoa no computador e outra montando os pedidos junto à boqueta (1,20 × 0,30, peitoril a 1,00 m).'},
+ pmesa:{p:[1.35,2.3],y:-1.85,t:'Mesa do atendimento: uma pessoa no computador e outra montando os pedidos junto à boqueta (0,80 × 0,40, peitoril a 1,20 m, sem granito).'},
  pfrente:{p:[2.0,4.5],y:0,t:'No atendimento, de frente para a parede interna.'},
  pporta:{p:[1.7,-0.4],y:-2.2,t:'Na cozinha, olhando para a porta lateral de 1,00: fica a 0,60 m da parede interna (por causa de uma coluna) e abre para fora (corredor). A bancada de 2,00 e a pia de mãos foram mais para os fundos para liberar a passagem.'},
  pfundo:{p:[1.5,-2.2],y:Math.PI,t:'Na cozinha, de frente para a parede interna (lado da cozinha).'},

@@ -13,7 +13,7 @@ img.d{width:100%;border-radius:12px;border:1px solid #E0DED6;background:#fff}
 <div class="bar"><button class="vb" data-v="a_fora">A – fechada (fora)</button><button class="vb" data-v="a_aberta">A – aberta</button><button class="vb" data-v="a_dentro">A – por dentro</button><button class="vb" data-v="b_dentro">B – fechada (dentro)</button><button class="vb" data-v="b_aberta">B – aberta</button><button class="vb" data-v="b_fora">B – por fora</button><button class="vb" id="bc">Ligar corte</button><button class="vb" id="bd">Esconder medidas</button><button class="vb" id="bn">Esconder nomes</button></div>
 <div id="slbox"><span>Mover o corte</span><input type="range" id="sl"><b id="slv"></b></div>
 <div id="cap"></div>
-<h2>Especificação</h2><div class="card"><ul><li><b>Vão da boqueta: 1,20 × 0,30 m</b>, peitoril a 1,00 m do piso, na parede do corredor (bloco 14 cm). Marco em cantoneira nos dois lados. Granito do peitoril todo para dentro da loja. <b>Medir no local.</b></li><li><b>OPÇÃO A – abre para cima (por fora):</b> folha de ≈ 1,30 × 0,42 m em chapa nº 14 dos dois lados com quadro em metalon 20 × 20; dobradiça piano em cima com pinos antiarrombamento; <b>2 pistões a gás</b> (amortecedores) que seguram a folha aberta a ~80° + <b>haste de segurança com trava</b> (para não cair com vento ou pistão fraco). Fecha só por dentro: 2 orelhas soldadas na folha entram por rasgos no marco e <b>2 ferrolhos internos</b> travam. Aberta, protege o motoboy da chuva.</li><li><b>OPÇÃO B – de correr para a direita (por dentro):</b> folha de ≈ 1,30 × 0,42 m em chapa nº 14 dos dois lados, <b>suspensa em trilho superior</b> (perfil U + 2 roldanas), passando ~2 cm acima do granito; corre para a <b>direita de quem está dentro</b> (≈ 1,35 m de curso, encostada na parede). Segurança: <b>trava anti-levantamento</b> no trilho (não sai do trilho), <b>ferrolho de piso</b> e <b>porta-cadeado</b> na posição fechada, batente no fim do curso. Puxador concha por dentro; por fora não tem nada.</li><li>Acabamento: fundo anticorrosivo e esmalte/PU <b>preto</b>, igual às portas.</li></ul></div>
+<h2>Especificação</h2><div class="card"><ul><li><b>Vão da boqueta: 0,80 × 0,40 m</b>, peitoril a 1,20 m do piso, na parede do corredor (bloco 14 cm). Marco em cantoneira nos dois lados. Sem pedra de granito: peitoril com reboco e cerâmica. <b>Medir no local.</b></li><li><b>OPÇÃO A – abre para cima (por fora):</b> folha de ≈ 1,30 × 0,42 m em chapa nº 14 dos dois lados com quadro em metalon 20 × 20; dobradiça piano em cima com pinos antiarrombamento; <b>2 pistões a gás</b> (amortecedores) que seguram a folha aberta a ~80° + <b>haste de segurança com trava</b> (para não cair com vento ou pistão fraco). Fecha só por dentro: 2 orelhas soldadas na folha entram por rasgos no marco e <b>2 ferrolhos internos</b> travam. Aberta, protege o motoboy da chuva.</li><li><b>OPÇÃO B – de correr para a direita (por dentro):</b> folha de ≈ 1,30 × 0,42 m em chapa nº 14 dos dois lados, <b>suspensa em trilho superior</b> (perfil U + 2 roldanas), passando ~2 cm acima do granito; corre para a <b>direita de quem está dentro</b> (≈ 1,35 m de curso, encostada na parede). Segurança: <b>trava anti-levantamento</b> no trilho (não sai do trilho), <b>ferrolho de piso</b> e <b>porta-cadeado</b> na posição fechada, batente no fim do curso. Puxador concha por dentro; por fora não tem nada.</li><li>Acabamento: fundo anticorrosivo e esmalte/PU <b>preto</b>, igual às portas.</li></ul></div>
 <div class="warn"><b>Pedir orçamento das duas opções.</b> A opção A protege da chuva quando aberta, mas a folha fica do lado de fora (pistões trocados com o tempo). A opção B fica toda por dentro (mais protegida), mas ocupa ≈ 1,35 m de parede à direita da boqueta. Nas duas, não abre por fora.</div>
 
 <p class="sub" style="margin-top:14px">Obra Torres · Av. das Torres, Manaus · contato: Walber</p>
@@ -50,16 +50,16 @@ document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v
 window.addEventListener('resize',()=>{W=el.clientWidth;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
 function start(k){go(k);(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam)})()}
 
-// Boqueta 1,20 × 0,30 (peitoril 1,00) na parede do corredor. +z = fora (corredor), -z = dentro (atendimento).
+// Boqueta 0,80 × 0,40 (peitoril 1,20, sem granito) na parede do corredor. +z = fora (corredor), -z = dentro (atendimento).
 // Direita de quem está DENTRO = -x.
 const WALL=0xB9B6AE,BL=0x1B1C1E,GRY=0x5A5A5A,GRAN=0x3A3A3C,ORG=0xE8833A;
-const OW=1.20,OH=0.30,SIL=1.00,TOP=SIL+OH,WW=3.6,WH=2.6,T=0.14;
+const OW=0.80,OH=0.40,SIL=1.20,TOP=SIL+OH,WW=3.6,WH=2.6,T=0.14;
 // parede com vão
 box((WW-OW)/2,WH,T,-OW/2-(WW-OW)/4,WH/2,0,WALL);box((WW-OW)/2,WH,T,OW/2+(WW-OW)/4,WH/2,0,WALL);
 box(OW,SIL,T,0,SIL/2,0,WALL);box(OW,WH-TOP,T,0,TOP+(WH-TOP)/2,0,WALL);
 box(WW,0.04,2.4,0,-0.02,0,0xD8CFBE);
 // granito do peitoril, todo para dentro
-box(OW+0.10,0.03,T+0.30,0,SIL+0.015,-0.15,GRAN);
+box(OW+0.10,0.03,T+0.30,0,SIL+0.015,-0.15,0xF2F2F0);
 // marco de cantoneira em volta do vão (dos dois lados)
 [[0,TOP+0.015,OW+0.06,0.03],[0,SIL-0.015,OW+0.06,0.03]].forEach(([x,y,w,h])=>{box(w,h,0.02,x,y,T/2+0.01,0x222222);box(w,h,0.02,x,y,-T/2-0.01,0x222222)});
 [-1,1].forEach(sg=>{box(0.03,OH+0.06,0.02,sg*(OW/2+0.015),SIL+OH/2,T/2+0.01,0x222222);box(0.03,OH+0.06,0.02,sg*(OW/2+0.015),SIL+OH/2,-T/2-0.01,0x222222)});
@@ -98,9 +98,9 @@ box(0.03,0.08,0.06,-1.55,y0+GH/2,zb,0x2A2A2A,undefined,B);                      
 function setB(f){fb.position.x=-f*(GW+0.02)}
 let OPT='A';
 TAG=['a_fora','a_aberta','a_dentro','b_dentro','b_aberta','b_fora'];
-dim([-OW/2,TOP+0.25,0.12],[OW/2,TOP+0.25,0.12],'vão 1,20');dim([OW/2+0.25,SIL,0.12],[OW/2+0.25,TOP,0.12],'0,30',[1,0,0]);dim([OW/2+0.45,0,0.12],[OW/2+0.45,SIL,0.12],'peitoril 1,00',[1,0,0]);
+dim([-OW/2,TOP+0.25,0.12],[OW/2,TOP+0.25,0.12],'vão 0,80');dim([OW/2+0.25,SIL,0.12],[OW/2+0.25,TOP,0.12],'0,40',[1,0,0]);dim([OW/2+0.45,0,0.12],[OW/2+0.45,SIL,0.12],'peitoril 1,20',[1,0,0]);
 TAG=['a_aberta'];note('2 pistões a gás seguram aberta',OW/2+0.3,1.6,0.5);note('haste de segurança (trava)',-0.3,1.75,0.6);note('vira cobertura para o motoboy',0,2.05,0.6);
-TAG=['a_fora'];note('folha chapa nº 14 por fora',0,1.15,0.25);note('dobradiça piano em cima, com pinos',0,1.55,0.2);
+TAG=['a_fora'];note('folha chapa nº 14 por fora',0,1.40,0.25);note('dobradiça piano em cima, com pinos',0,1.70,0.2);
 TAG=['a_dentro'];note('2 ferrolhos por dentro travam a folha',0,0.85,-0.3);note('granito todo para dentro',0.3,1.05,-0.45);
 TAG=['b_dentro'];note('folha de correr por dentro, suspensa no trilho',-0.3,1.62,-0.3);note('porta-cadeado + ferrolho de piso',OW/2+0.15,0.85,-0.3);note('trava anti-levantamento',-1.2,1.55,-0.25);
 TAG=['b_aberta'];note('corre para a DIREITA de quem está dentro',-1.1,1.7,-0.3);dim([-OW/2-GW-0.05,1.55,-0.2],[-OW/2+0.05,1.55,-0.2],'curso ≈ 1,32');
