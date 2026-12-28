@@ -16,7 +16,7 @@ tr.t td{font-weight:700;background:#F7F5EF}
 <h1>Obra Torres – obra completa em 3D</h1>
 <p class="sub">Terreno de 9 × 50 m na Av. das Torres, com as definições e as medidas de trena de 28/12: muros da frente, pátio com piso todo (jardim de 20 cm junto aos muros), galpão com as 2 lojas, banheiros de 1,20 × 2,00 e fundos com cobertura de +3 m. Medidas em metros.</p>
 <div id="v"></div>
-<div class="btns"><button data-c="geral">Visão geral</button><button data-c="frente">Da rua</button><button data-c="patio">Pátio</button><button data-c="fundos">Fundos</button><button data-c="dentro">Loja 2 (parede e portas)</button><button data-c="cima">De cima</button></div>
+<div class="btns"><button data-c="geral">Visão geral</button><button data-c="tudo">Terreno inteiro</button><button data-c="frente">Da rua</button><button data-c="patio">Pátio</button><button data-c="fundos">Fundos</button><button data-c="dentro">Loja 2 (parede e portas)</button><button data-c="cima">De cima</button></div>
 <div class="leg"><span><i style="background:#6E7175"></i>piso já feito</span><span><i style="background:#E8C58A"></i>piso a fazer (no contrato)</span><span><i style="background:#9C7A58"></i>terra (fundos, sem piso)</span><span><i style="background:#5E9E52"></i>jardim 20 cm</span><span><i style="background:#E9E4D8"></i>muro rebocado</span><span><i style="background:#9DA0A3"></i>muro de bloco (não vai rebocar)</span><span><i style="background:#E8833A"></i>a fazer (puxada, banheiros)</span></div>
 
 <h2>Quantos m² tem a obra</h2>
@@ -142,7 +142,7 @@ lbl('corredor a fazer',4.5,0.6,-1,'#8A5A12');
 lbl('banheiros 2 × (1,20 × 2,00) – a fazer',-2.6,3.0,-6.1,'#B0501A');lbl('puxada +3 m – a fazer',0.5,4.1,-6.6,'#B0501A');
 lbl('calçada de trás feita',0.8,0.5,-6.4,'#2C2C2A');lbl('muro em L',5.1,2.7,-5,'#B0501A');lbl('fossa',-3.2,0.6,-15,'#5F5E5A');
 const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
-const V={dentro:[[2.6,10.5,7.5],[2.0,0,0.6]],geral:[[34,36,40],[0.5,0,6]],frente:[[0.5,3.5,ZA+7],[0.5,1.5,14]],patio:[[1,7,ZG+1.5],[0.5,0,8]],fundos:[[13,9,-17],[0,1,-6]],cima:[[0.5,62,6.1],[0.5,0,6]]};
+const V={dentro:[[2.6,10.5,7.5],[2.0,0,0.6]],geral:[[14,15,17],[0.8,0,3]],tudo:[[34,36,40],[0.5,0,6]],frente:[[0.5,3.5,ZA+7],[0.5,1.5,14]],patio:[[1,7,ZG+1.5],[0.5,0,8]],fundos:[[13,9,-17],[0,1,-6]],cima:[[0.5,62,6.1],[0.5,0,6]]};
 const setV=k=>{const v=V[k];cam.position.set(...v[0]);ctl.target.set(...v[1]);ctl.update();roof.visible=(k!=='dentro')};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>setV(b.dataset.c));
 const rs=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();setV('geral');
