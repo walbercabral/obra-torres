@@ -157,8 +157,9 @@ box(2.2,0.14,2.2,-3,2.43,-6,0xB4B2A9);   // laje: topo a 2,50 m
 const tq=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.75,1.0,28),mat(0x1F4E79));tq.position.set(-3,2.5+0.5,-6);s.add(tq);   // caixa 2.000 L: 1,13 m com a tampa
 const tqTop=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.8,0.13,28),mat(0x1F4E79));tqTop.position.set(-3,2.5+1.0+0.065,-6);s.add(tqTop);
 const doorM=mat(0x5B3A22);
-const pWC1=box(0.7,2.1,0.04,-3.5,1.05,-4.98,0x5B3A22);
-const pWC2=box(0.04,2.1,0.7,-1.98,1.05,-5.42,0x5B3A22);   // porta do WC2 (22/12): colada na parede do galpão; aberta, deita na parede
+const pWC1=box(0.6,2.1,0.04,-3.7,1.05,-4.98,0x5B3A22);   // porta do WC1 (28/12): 0,60 no canto do muro, abre para a Loja 1
+
+const pWC2=box(0.04,2.1,0.6,-1.98,1.05,-5.35,0x5B3A22);   // porta do WC2 (22/12): colada na parede do galpão; aberta, deita na parede
 const pFundos=box(1.0,2.15,0.04,2.16,1.075,-4.98,0x2B2D30);
 // calçada de trás (12/12): 3 m de largura, 7 cm abaixo do piso do galpão, indo até o corredor
 box(4.6,0.08,3,0.3,-0.01,-6.5,0xDAD6CC);box(1.4,0.08,2.35,3.3,-0.01,-6.175,0xDAD6CC);
@@ -171,7 +172,7 @@ box(4.28,0.06,1.0,-1.94,-0.02,-8.5,0xC9C4B8);
  fl(-2.0,2.66,-8.0,-5.0);fl(-4.0,-2.0,-8.0,-7.0);
  const wl=(L,cx,cz,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(L,2.10),new THREE.MeshLambertMaterial({map:tx(L,2.10,0.33),side:THREE.DoubleSide}));m.position.set(cx,0.03+1.05,cz);m.rotation.y=ry;s.add(m)};
  wl(3.66,-0.17,-5.006,0);wl(1.34,3.33,-5.006,0);   // parede dos fundos (fora): de 2,00 até a porta e depois da porta até o corredor
- wl(1.30,-1.994,-6.40,Math.PI/2);                 // lateral do WC2 (sem a porta)
+ wl(1.40,-1.994,-6.35,Math.PI/2);                 // lateral do WC2 (sem a porta)
  wl(2.0,-3.0,-7.006,0);}                          // fundo dos banheiros   // NOVO (22/12): faixa de piso de 1 m sem cerâmica, fora da cobertura, do pilar do meio até o muro do vizinho, 2 cm abaixo da calçada coberta
 // churrasqueira 0,80 × 0,60 × ≈ 2,30 (inox) na faixa nova, de costas para o quintal, chaminé fora da cobertura
 {const cx=-0.55,cz=-8.32,b=0.01,ix=new THREE.MeshLambertMaterial({color:0xB8BCC0}),dk=new THREE.MeshLambertMaterial({color:0x2A2A2A}),g=new THREE.Group();
@@ -363,7 +364,7 @@ iso:{p:[13,10,16],t:'Visão geral. Arraste para girar e use a roda do mouse ou d
 frente:{p:[0,2.4,19],t:'Fachada (22/12): Loja 1 com vitrine e toldo; Loja 2 com a frente fechada (tijolo, com o mesmo porcelanato amadeirado). A entrada da Loja 2 passa a ser a porta lateral de 0,85 × 2,10 no corredor, a 0,65 da parede interna (lado da cozinha).'},
 lado:{p:[11,8,-2],t:'Corredor de 1 m: as vigas passam da parede e seguram a calha. No fundo, o corredor dá direto no barranco: terra e água descem por aqui.'},
 fundos:{p:[3,16,-22],t:'Fundos: área em triângulo fechada pelo muro de 14 m e pelo muro diagonal até a quina da Loja 2. Banheiros com laje e caixa de 2.000 L; cobertura do galpão prolongada 3 m para trás (no lugar da puxada), cobrindo banheiros e calçada até a porta dos fundos da Loja 2, a 1,35 m da parede direita (medido em 12/12). Fossa perto da ponta, junto ao muro de 14 m, com dois ramais de esgoto em V: o da esquerda vai direto aos 2 vasos sanitários (WC 1 e WC 2) e o da direita em espera, tampado (laranja). Altura dos muros: ilustrativa.'},
-banh:{p:[-12,8,-17],t:'Banheiros: WC 1 abre para dentro da Loja 1; WC 2 abre de lado para a calçada coberta, que leva à porta dos fundos da Loja 2. Caixa d\'água sobre a laje.'},
+banh:{p:[-12,8,-17],t:'Banheiros (28/12): dois de 1,00 × 2,00, parede com parede. WC 1 com porta de 0,60 no canto do muro, abrindo para dentro da Loja 1; WC 2 com porta de 0,60 na lateral, colada no galpão, abrindo para a calçada coberta. Água e esgoto na parede do meio, vasos no fundo, caixa de inspeção atrás e um só tubo até a fossa. Caixa d\'água sobre a laje.'},
 corredor:{p:[9,9,-12],t:'Fim do corredor (12/12): o muro do posto termina 2,65 m antes do fundo do galpão; ali fica a caixa de esgoto de 60 × 60. Muro novo de alvenaria em L: emenda no fim do muro do posto, segue 5,00 m na mesma linha (2,65 até o fundo do galpão + 2,35 atrás dele) e fecha para a esquerda até o muro de trás (diagonal, ~2,35 m). O muro de trás é quebrado entre a quina da Loja 2 e o L (~2,70 m), deixando a circulação: o corredor passa a ir até atrás do galpão. Barranco cavado dentro do L. Calçada de trás com 3 m, 7 cm abaixo do piso do galpão, indo até o corredor; o corredor desce ~1% até o nível da frente, para a chuva escoar.'},
 cima:{p:[0.01,24,0.01],t:'De cima: a telha vai inteira, com 8 m, no sentido da queda. A seta mostra a água descendo para a calha.'}};
 function go(k){const v=V[k];roof.visible=k!=='corredor';{const b=document.getElementById('tg');if(b){b.textContent=roof.visible?'Tirar telha':'Pôr telha';b.classList.toggle('on',!roof.visible)}}cars.forEach(c=>c.visible=k!=='frente');cam.position.set(...v.p);ctl.target.set(k==='portao'?-0.5:(k==='corredor'?3.5:0),k==='cima'?0:(k==='portao'?1.1:2),k==='fundos'?-9:(k==='corredor'?-6:(k==='banh'?-4:(k==='terreno'?10:(k==='portao'?24.9:0)))));ctl.update();cap.textContent=v.t;
@@ -634,13 +635,13 @@ const stopNames={avenida:'Calçada',patio:'Pátio',corredor:'Corredor',lateral:'
 function enterWalk(k){const st=STOPS[k||'avenida'];frame.visible=true;
  if(!walk.on){walk.on=true;ctl.enabled=false;sprites.forEach(sp=>sp.visible=false);
   roof.visible=true;mods.forEach((m,i)=>m.visible=!(i===2||i===3));CG.rotation.y=-Math.PI/2;pFundos.rotation.y=Math.PI/2;pFundos.position.set(2.64,1.075,-5.55);
-  pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.63,1.05,-5.09);cars.forEach(c=>c.visible=true);buildSolids();
+  pWC2.rotation.y=Math.PI/2;pWC2.position.set(-1.68,1.05,-5.03);cars.forEach(c=>c.visible=true);buildSolids();
   document.getElementById('wk').style.display='flex';document.getElementById('pad').style.display='grid';document.getElementById('vw').style.display='none'}
  cam.fov=65;cam.updateProjectionMatrix();
  cam.position.set(st.p[0],EYE+(st.p[1]<5.2&&st.p[1]>-5&&st.p[0]<3.9?0.1:0),st.p[1]);walk.yaw=st.y;walk.pitch=(st.pt!==undefined?st.pt:-0.05);setCam();cap.textContent=st.t;
  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k))}
 function exitWalk(){frame.visible=true;walk.on=false;ctl.enabled=true;sprites.forEach(sp=>sp.visible=true);cam.fov=40;cam.updateProjectionMatrix();
- pFundos.rotation.y=0;pFundos.position.set(2.16,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-5.42);mods.forEach(m=>m.visible=true);CG.rotation.y=0;
+ pFundos.rotation.y=0;pFundos.position.set(2.16,1.075,-4.98);pWC2.rotation.y=0;pWC2.position.set(-1.98,1.05,-5.35);mods.forEach(m=>m.visible=true);CG.rotation.y=0;
  document.getElementById('wk').style.display='none';document.getElementById('pad').style.display='none';document.getElementById('vw').style.display='flex';go('terreno')}
 // arrastar para olhar
 let drag=null;
