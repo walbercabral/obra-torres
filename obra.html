@@ -16,7 +16,7 @@ tr.t td{font-weight:700;background:#F7F5EF}
 <h1>Obra Torres – obra completa em 3D</h1>
 <p class="sub">Terreno de 9 × 50 m na Av. das Torres, com as definições e as medidas de trena de 28/12: muros da frente, pátio com piso todo (jardim de 20 cm junto aos muros), galpão com as 2 lojas, banheiros de 1,20 × 2,00 e fundos com cobertura de +3 m. Medidas em metros.</p>
 <div id="v"></div>
-<div class="btns"><button data-c="geral">Visão geral</button><button data-c="frente">Da rua</button><button data-c="patio">Pátio</button><button data-c="fundos">Fundos</button><button data-c="cima">De cima</button></div>
+<div class="btns"><button data-c="geral">Visão geral</button><button data-c="frente">Da rua</button><button data-c="patio">Pátio</button><button data-c="fundos">Fundos</button><button data-c="dentro">Loja 2 (parede e portas)</button><button data-c="cima">De cima</button></div>
 <div class="leg"><span><i style="background:#6E7175"></i>piso já feito</span><span><i style="background:#E8C58A"></i>piso a fazer (no contrato)</span><span><i style="background:#9C7A58"></i>terra (fundos, sem piso)</span><span><i style="background:#5E9E52"></i>jardim 20 cm</span><span><i style="background:#E9E4D8"></i>muro rebocado</span><span><i style="background:#9DA0A3"></i>muro de bloco (não vai rebocar)</span><span><i style="background:#E8833A"></i>a fazer (puxada, banheiros)</span></div>
 
 <h2>Quantos m² tem a obra</h2>
@@ -83,6 +83,7 @@ for(let z=7.6;z<ZG-0.5;z+=1.3){const xr=z>ZP?2.9:(z>ZD?2.9+(ZP-z)/DZD*2:4.9);[-3
 poly([[4,-7.35],[4,5],[5,5],[5,-7.35]],0xE8C58A,0.03);                                   // corredor a fazer
 poly([[-1.18,-5],[-1.18,-8],[2.65,-8],[2.65,-7.35],[4,-7.35],[4,-5]],0x6E7175,0.03);poly([[-4,-7.14],[-4,-8],[-1.18,-8],[-1.18,-7.14]],0x6E7175,0.03);   // calçada de trás feita
 poly([[-4,-8],[-4,-9],[0.2,-9],[0.2,-8]],0x85888C,0.02);                                  // faixa da churrasqueira
+poly([[-4,-5],[-4,5],[4,5],[4,-5]],0x8E9093,0.025);                                     // piso do galpão
 // muros da frente
 wallP(-4.08,ZA,-4.08,ZA-15.9,2.2,0xE9E4D8);wallP(-4.08,ZA-15.9,-4.08,5,2.2,0x9DA0A3);
 wallP(3.0,ZA,3.0,ZP,2.25,0xE9E4D8);wallP(3.0,ZP,5.0,ZD,2.5,0x9DA0A3);wallP(5.08,ZD,5.08,5,2.5,0x9DA0A3);
@@ -97,9 +98,24 @@ const wc=0xD8D2C4,H=(x)=>4.0-(x+4)*0.6/8;
 wallP(-4,-5,-4,5,4.0,wc,0.15);wallP(4,-5,4,5,3.4,wc,0.15);
 {const sh=new THREE.Shape();sh.moveTo(-4,0);sh.lineTo(4,0);sh.lineTo(4,3.4);sh.lineTo(-4,4.0);sh.lineTo(-4,0);
  [5,-5].forEach(z=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({color:z>0?0xB08A5E:wc,side:THREE.DoubleSide}));m.position.z=z;s.add(m)})}
-box(2.65,2.3,0.05,-1.9,1.15,5.03,0x9CC3E6,0.8);                                          // vitrine da Loja 1
+box(2.65,2.3,0.05,-1.9,1.15,5.03,0x9CC3E6,0.55);                                          // vitrine da Loja 1
 const dv=new THREE.Shape();dv.moveTo(-5,0);dv.lineTo(5,0);dv.lineTo(5,3.7);dv.lineTo(-5,3.7);const dvm=new THREE.Mesh(new THREE.ShapeGeometry(dv),new THREE.MeshLambertMaterial({color:0xC9C2B2,side:THREE.DoubleSide}));dvm.rotation.y=Math.PI/2;dvm.position.x=0.2;s.add(dvm);
 const roof=new THREE.Mesh(new THREE.PlaneGeometry(8.06,10.6),M(0x9EA7AE,0.55));roof.rotation.x=-Math.PI/2;roof.rotation.y=-Math.atan(0.6/8);roof.position.set(0,3.75,0);s.add(roof);
+// parede interna da Loja 2 (a 3,00 da face de fora da frente): paredinha 0,80 | porta 0,85 × 2,10 | 0,24 | passa-prato 1,00 × 0,50 (peitoril 0,90) | 0,70
+{const z=2.0,Hh=x=>4.0-(x+4)*0.6/8,seg=(x1,x2,y1,y2)=>box(x2-x1,y2-y1,0.14,(x1+x2)/2,(y1+y2)/2,z,0xCFC6B4);
+ seg(0.27,1.07,0,Hh(0.67));seg(1.07,1.92,2.1,Hh(1.5));seg(1.92,2.16,0,Hh(2.04));seg(2.16,3.16,0,0.9);seg(2.16,3.16,1.4,Hh(2.66));seg(3.16,3.86,0,Hh(3.5));
+ box(0.04,2.1,0.85,1.07,1.05,z+0.43,0x7A5232);
+ lbl('parede interna (a 3,00 da frente)',2.1,3.6,z,'#5F5E5A',0.45);lbl('porta 0,85',1.5,2.4,z,'#5B3A22',0.4);lbl('passa-prato 1,00 × 0,50',2.66,1.75,z,'#5F5E5A',0.4)}
+// portas
+box(0.05,2.1,0.85,4.08,1.05,0.785,0x2B2D30);lbl('porta lateral 0,85 × 2,10 (a 0,65 da parede interna)',4.6,2.6,0.8,'#2B2D30',0.42);   // lateral, no corredor
+box(1.0,2.1,0.05,2.16,1.05,-5.08,0x2B2D30);lbl('porta dos fundos 1,00 × 2,10',2.16,2.5,-5.3,'#2B2D30',0.42);                            // fundos da Loja 2
+box(0.6,2.1,0.05,-3.56,1.05,-4.92,0x7A5232);                                                                                             // WC 1 (abre para a Loja 1)
+box(0.05,2.1,0.6,-1.15,1.05,-5.35,0x7A5232);                                                                                             // WC 2 (lateral)
+// vitrine/porta de vidro da Loja 1 (2,65 × 2,30) com moldura preta
+{const x1=-3.225,x2=-0.575,zf=5.09;box(x2-x1,0.06,0.06,(x1+x2)/2,2.3,zf,0x1A1A1A);[x1,(x1+x2)/2,x2].forEach(x=>box(0.06,2.3,0.06,x,1.15,zf,0x1A1A1A));
+ box(0.03,0.6,0.04,(x1+x2)/2-0.12,1.05,zf+0.04,0xC0C0C0);box(0.03,0.6,0.04,(x1+x2)/2+0.12,1.05,zf+0.04,0xC0C0C0);
+ lbl('Loja 1: porta de vidro 2,65 × 2,30',-1.9,2.75,5.4,'#185FA5',0.45)}
+lbl('Loja 2: frente fechada em tijolo',2.1,2.2,5.4,'#5F5E5A',0.42);
 // cobertura de +3 m (a fazer), pilares e viga
 const rb=new THREE.Mesh(new THREE.PlaneGeometry(6.66,3),M(0xE8833A,0.45));rb.rotation.x=-Math.PI/2;rb.position.set(-4+3.33,3.6,-6.5);s.add(rb);
 const rb2=new THREE.Mesh(new THREE.PlaneGeometry(1.69,2.35),M(0xE8833A,0.45));rb2.rotation.x=-Math.PI/2;rb2.position.set(2.66+0.845,3.45,-6.175);s.add(rb2);
@@ -126,8 +142,8 @@ lbl('corredor a fazer',4.5,0.6,-1,'#8A5A12');
 lbl('banheiros 2 × (1,20 × 2,00) – a fazer',-2.6,3.0,-6.1,'#B0501A');lbl('puxada +3 m – a fazer',0.5,4.1,-6.6,'#B0501A');
 lbl('calçada de trás feita',0.8,0.5,-6.4,'#2C2C2A');lbl('muro em L',5.1,2.7,-5,'#B0501A');lbl('fossa',-3.2,0.6,-15,'#5F5E5A');
 const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
-const V={geral:[[34,36,40],[0.5,0,6]],frente:[[0.5,3.5,ZA+7],[0.5,1.5,14]],patio:[[1,7,ZG+1.5],[0.5,0,8]],fundos:[[13,9,-17],[0,1,-6]],cima:[[0.5,62,6.1],[0.5,0,6]]};
-const setV=k=>{const v=V[k];cam.position.set(...v[0]);ctl.target.set(...v[1]);ctl.update()};
+const V={dentro:[[2.6,10.5,7.5],[2.0,0,0.6]],geral:[[34,36,40],[0.5,0,6]],frente:[[0.5,3.5,ZA+7],[0.5,1.5,14]],patio:[[1,7,ZG+1.5],[0.5,0,8]],fundos:[[13,9,-17],[0,1,-6]],cima:[[0.5,62,6.1],[0.5,0,6]]};
+const setV=k=>{const v=V[k];cam.position.set(...v[0]);ctl.target.set(...v[1]);ctl.update();roof.visible=(k!=='dentro')};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>setV(b.dataset.c));
 const rs=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();setV('geral');
 (function a(){requestAnimationFrame(a);ctl.update();r.render(s,cam)})();
