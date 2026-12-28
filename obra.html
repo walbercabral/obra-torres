@@ -100,14 +100,14 @@ wallP(-4,-5,-4,5,4.0,wc,0.15);wallP(4,-5,4,5,3.4,wc,0.15);
  [5,-5].forEach(z=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({color:z>0?0xB08A5E:wc,side:THREE.DoubleSide}));m.position.z=z;s.add(m)})}
 box(2.65,2.3,0.05,-1.9,1.15,5.03,0x9CC3E6,0.55);                                          // vitrine da Loja 1
 const dv=new THREE.Shape();dv.moveTo(-5,0);dv.lineTo(5,0);dv.lineTo(5,3.7);dv.lineTo(-5,3.7);const dvm=new THREE.Mesh(new THREE.ShapeGeometry(dv),new THREE.MeshLambertMaterial({color:0xC9C2B2,side:THREE.DoubleSide}));dvm.rotation.y=Math.PI/2;dvm.position.x=0.2;s.add(dvm);
-const roof=new THREE.Mesh(new THREE.PlaneGeometry(8.06,10.6),M(0x9EA7AE,0.55));roof.rotation.x=-Math.PI/2;roof.rotation.y=-Math.atan(0.6/8);roof.position.set(0,3.75,0);s.add(roof);
+const roof=new THREE.Mesh(new THREE.PlaneGeometry(8.06,10.6),M(0x9EA7AE,0.22));roof.rotation.x=-Math.PI/2;roof.rotation.y=-Math.atan(0.6/8);roof.position.set(0,3.75,0);s.add(roof);
 // parede interna da Loja 2 (a 3,00 da face de fora da frente): paredinha 0,80 | porta 0,85 × 2,10 | 0,24 | passa-prato 1,00 × 0,50 (peitoril 0,90) | 0,70
 {const z=2.0,Hh=x=>4.0-(x+4)*0.6/8,seg=(x1,x2,y1,y2)=>box(x2-x1,y2-y1,0.14,(x1+x2)/2,(y1+y2)/2,z,0xCFC6B4);
  seg(0.27,1.07,0,Hh(0.67));seg(1.07,1.92,2.1,Hh(1.5));seg(1.92,2.16,0,Hh(2.04));seg(2.16,3.16,0,0.9);seg(2.16,3.16,1.4,Hh(2.66));seg(3.16,3.86,0,Hh(3.5));
  box(0.04,2.1,0.85,1.07,1.05,z+0.43,0x7A5232);
  lbl('parede interna (a 3,00 da frente)',2.1,3.6,z,'#5F5E5A',0.45);lbl('porta 0,85',1.5,2.4,z,'#5B3A22',0.4);lbl('passa-prato 1,00 × 0,50',2.66,1.75,z,'#5F5E5A',0.4)}
 // portas
-box(0.05,2.1,0.85,4.08,1.05,0.785,0x2B2D30);lbl('porta lateral 0,85 × 2,10 (a 0,65 da parede interna)',4.6,2.6,0.8,'#2B2D30',0.42);   // lateral, no corredor
+box(0.05,2.2,0.95,4.085,1.1,0.785,0xF2F0EA);box(0.06,2.1,0.85,4.09,1.05,0.785,0x2B2D30);lbl('porta lateral 0,85 × 2,10 (a 0,65 da parede interna)',4.6,2.6,0.8,'#2B2D30',0.42);   // lateral, no corredor
 box(1.0,2.1,0.05,2.16,1.05,-5.08,0x2B2D30);lbl('porta dos fundos 1,00 × 2,10',2.16,2.5,-5.3,'#2B2D30',0.42);                            // fundos da Loja 2
 box(0.6,2.1,0.05,-3.56,1.05,-4.92,0x7A5232);                                                                                             // WC 1 (abre para a Loja 1)
 box(0.05,2.1,0.6,-1.15,1.05,-5.35,0x7A5232);                                                                                             // WC 2 (lateral)
