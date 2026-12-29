@@ -50,6 +50,7 @@ main{max-width:900px;margin:0 auto;padding:12px 12px 40px}h1{font-size:20px;marg
 <li>Loja 2 com a <b>frente fechada</b> e <b>porta lateral de 0,85 × 2,10</b> no corredor, a 0,65 da parede interna (coluna), do lado da cozinha, abrindo para fora. Boqueta na mesma parede, no atendimento.</li>
 <li>Parede interna a 3,00 m da frente com porta de 1,00; porta dos fundos de 1,00 (a 1,35 da parede direita), aberta no passeio.</li>
 <li>Equipamentos da cozinha com as medidas do layout; corredor de 1 m livre para passar os equipamentos.</li>
+<li><b>Pingadeira casinha 17 × 80 (29/12):</b> no topo do muro esquerdo (26,60), muro do posto na frente (12,36), muro diagonal (5,00), muro do poste (10,00) e topo da fachada das lojas (8,00) – ≈ 62 m, 80 peças + reserva.</li>
 <li>Portão de metalon (aberto no passeio), vagas, muro do poste 10 m + diagonal 5 m, muro do posto até 2,65 m antes do fundo, caixa de esgoto 60 × 60, muro em L de 5,00 m.</li>
 <li><b>Pisos:</b> cinza-escuro = piso já feito (entrada e faixa de 2 m na frente das lojas) · concreto com juntas = pátio todo (28/12, no contrato), com jardim de 20 cm junto aos muros · muros da frente: rebocado claro e bloco cinza (o bloco não vai ser rebocado) · terra = sem piso.</li><li><b>Novidades de 22/12:</b> parede interna com porta 0,85 (a 0,80 da divisória) e passa-prato; porta lateral de ferro 0,85 × 2,10 abrindo para fora; porta dos fundos abrindo para fora; boqueta 0,80 × 0,40 (peitoril 1,20); mesa de atendimento de 2,85 m com 3 lugares; forro de PVC a 3,00; 4 ventilações de metalon 1,00 × 0,20 com travessa no meio, sem vidro, com tela fina (nenhuma no canto da coifa); coifa 3,00 × 1,00 a 2,00 m, duto central e exaustor de 50 cm saindo pelo telhado; porta dos fundos a 1,20 m da parede direita; porta lateral 0,85 a 0,65 da parede interna (coluna); cerâmica branca nas paredes da cozinha até 2,10 m e no piso; pia de inox 1,50 × 0,60 com cuba e prateleira no canto do fundo com a divisória; ralo linear (calha com grelha 1,00 × 0,15) no meio da largura da cozinha, paralelo às paredes laterais (de 1,66 a 2,66 m da parede do fundo), com tubo de lado até a linha do esgoto e daí para a caixa de gordura na calçada de trás; portão preto com tela e dentes anti-escalada.</li><li><b>Portão do corredor</b> (anotação): 10 cm antes da porta lateral, 2,00 m de altura, tela + dentes, dobradiças no muro do posto, abre para dentro (lado dos fundos) e encosta no muro do vizinho; ferrolho do lado dos fundos e porta-cadeado pelo lado da rua. No passeio ele aparece aberto.</li><li>Cobertura prolongada 3 m para trás e recortada no L; banheiros com laje e caixa de 2.000 L; calçada de trás de 3 m.</li></ul>
 <span style="color:#888780;font-size:12px">No computador: setas ou W A S D para andar. Paredes seguram você; portas abertas deixam passar. Estudo ilustrativo.</span></div>
@@ -103,7 +104,7 @@ box(2.95,0.15,0.22,-1.875,2.375,fz+0.01,0x141414);
 
 
 box(0.18,FH,0.26,0.2,FH/2,fz,0x2A2523);
-box(8.1,0.12,0.32,0,FH+0.06,fz,0x1A1A1A);
+/* 29/12: capa preta do topo trocada pela pingadeira casinha */
 // arremate do canto direito (ACM preto) escondendo a ponta da telha e da calha
 box(0.68,1.0,0.22,4.34,FH-0.5,fz,0x1A1A1A);box(0.72,0.12,0.32,4.36,FH+0.06,fz,0x1A1A1A);box(0.04,1.0,0.7,4.66,FH-0.5,fz-0.35,0x1A1A1A);
 box(0.15,yAt(0.2)-0.25,10,0.2,(yAt(0.2)-0.25)/2,0,0xE8E4DA,0.9);
@@ -321,6 +322,19 @@ box(0.6,0.03,0.6,4.47,0.02,-2.75,0x8A6A45);   // tampa de madeira ao lado, como 
 // faixa de 2 m com o poste (direita da entrada)
 box(2,0.08,10,4,0.04,26.6,0xC9C4B9);
 box(0.15,2.25,10,3.0,1.125,26.6,0xE6E1D6);             // muro do poste (10 m), onde o portão encosta
+// 29/12: PINGADEIRA modelo casinha 17 × 80 (concreto) no topo dos muros da frente e da fachada das lojas, com junta a cada 0,80
+(function(){const MP=new THREE.MeshLambertMaterial({color:0xE9E6DF}),MJ=new THREE.MeshLambertMaterial({color:0x9C978D});const W=0.17,hb=0.03,hr=0.035;
+ const sh=new THREE.Shape();sh.moveTo(-W/2,0);sh.lineTo(W/2,0);sh.lineTo(W/2,hb);sh.lineTo(0,hb+hr);sh.lineTo(-W/2,hb);sh.lineTo(-W/2,0);
+ function ping(x1,z1,x2,z2,y){const L=Math.hypot(x2-x1,z2-z1),g=new THREE.Group();g.position.set(x1,y,z1);g.rotation.y=Math.atan2(x2-x1,z2-z1);s.add(g);
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:L,bevelEnabled:false}),MP);g.add(m);
+  for(let d=0.8;d<L-0.01;d+=0.8){const j=new THREE.Mesh(new THREE.BoxGeometry(W+0.004,hb+hr+0.004,0.012),MJ);j.position.set(0,(hb+hr)/2,d);g.add(j)}
+  return Math.ceil(L/0.8-1e-6)}
+ ping(-4.08,5.0,-4.08,31.6,2.2);            // muro esquerdo 26,60 (bloco 10,70 + rebocado 15,90): 34 peças
+ ping(5.08,5.0,5.08,zD,2.5);                 // muro do posto, da frente das lojas até a diagonal (≈12,36): 16 peças
+ ping(5.0,zD,3.0,21.6,2.5);                   // muro diagonal 5,00: 7 peças
+ ping(3.0,21.6,3.0,31.6,2.25);                // muro do poste 10,00: 13 peças
+ ping(-4.0,fz,4.0,fz,FH);                  // topo da fachada das lojas 8,00: 10 peças
+})();
 const poste=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,9,12),mat(0xB9B5AC));poste.position.set(4.2,4.5,31.0);s.add(poste);
 box(2.6,0.08,0.08,4.2,8.5,31.0,0x8E897F);
 // vagas 1–6 (5 × 2,5 m, de frente para o muro da direita)
