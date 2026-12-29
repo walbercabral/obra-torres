@@ -330,6 +330,8 @@ const xMax=z=>(z<=zD?5:(z<21.6?5-(z-zD)/(21.6-zD)*2:3))-0.2;
 for(let i=0;i<=5;i++){const z=7.0+i*2.0;box(4.2,0.012,0.08,2.7,0.078,z,lineM)}
 box(0.08,0.012,10,0.6,0.078,12,lineM);
 // vaga 7 (na frente do portão)
+// vaga 7 (28/12): longitudinal (paralela ao muro do poste), 2,20 × 5,00, entre o muro diagonal e o portão; faixa de passagem ao lado ≈ 4,40
+box(0.08,0.012,5.0,0.6,0.078,24.3,lineM);box(2.2,0.012,0.08,1.7,0.078,21.8,lineM);box(2.2,0.012,0.08,1.7,0.078,26.8,lineM);chao('7',null,1.7,24.3,1.4,1.4,0);
 // entrada (28/12): 1 vaga de carro pequeno (vaga 6), 2,20 × 4,00, entre o portão e a calçada, do lado esquerdo
 [-3.9,-1.7].forEach(x=>box(0.08,0.012,4.0,x,0.08,29.55,lineM));
 // carros ilustrativos
