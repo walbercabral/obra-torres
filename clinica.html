@@ -10,16 +10,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:-appl
 #stops button{flex:0 0 auto;border:1px solid #fff6;background:#0008;color:#fff;border-radius:18px;padding:7px 12px;font-size:13px}
 #stops button.on{background:#C9A45C;color:#1b1b1b;border-color:#C9A45C}
 #cap{position:fixed;left:8px;right:8px;bottom:160px;color:#fff;font-size:13px;background:#0009;border-radius:10px;padding:7px 10px;display:none}
-#pad{position:fixed;left:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,48px);gap:6px}
-#pad button{border:0;border-radius:12px;background:#000a;color:#fff;font-size:20px}
+#joy{position:fixed;left:16px;bottom:14px;width:104px;height:104px;border-radius:50%;background:radial-gradient(#fff3,#0007);border:2px solid #C9A45Caa;touch-action:none}
+#knob{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:#C9A45C;box-shadow:0 2px 8px #0008}
+#joy small{position:absolute;left:0;right:0;top:-18px;text-align:center;color:#fff;font-size:11px;text-shadow:0 1px 2px #000}
+#stops{bottom:140px!important}#cap{bottom:182px!important}
 #viewbtn{position:fixed;right:10px;bottom:62px;border:0;border-radius:12px;background:#C9A45C;color:#1b1b1b;font-weight:700;padding:10px 12px;font-size:13px}
 #nightbtn{position:fixed;right:10px;bottom:10px;border:0;border-radius:12px;background:#000a;color:#fff;padding:10px 12px;font-size:13px}
 </style></head><body>
 <div id="v"></div>
-<div id="top"><b>ELAINE CABRAL · Esthetic Center</b><span>Passeio 3D da clínica na Loja 1 (estudo de decoração) – arraste para olhar, setas para andar</span></div>
+<div id="top"><b>ELAINE CABRAL · Esthetic Center</b><span>Arraste a tela para olhar · toque no chão para ir até lá · use a bolinha para andar</span></div>
 <div id="cap"></div>
 <div id="stops"></div>
-<div id="pad"><span></span><button data-k="f">▲</button><span></span><button data-k="l">⟲</button><button data-k="b">▼</button><button data-k="r">⟳</button></div>
+<div id="joy"><small>andar</small><div id="knob"></div></div>
 <button id="viewbtn">Ver de cima</button><button id="nightbtn">Noite</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -210,13 +212,21 @@ const walk={yaw:0,pitch:0},EYE=1.6;let mode='walk';const ctl=new THREE.OrbitCont
 function setCam(){cam.rotation.order='YXZ';cam.rotation.set(walk.pitch,walk.yaw,0)}
 const capEl=document.getElementById('cap'),stopsEl=document.getElementById('stops');
 Object.keys(STOPS).forEach(k=>{const b=document.createElement('button');b.textContent=names[k];b.onclick=()=>go(k);b.dataset.k=k;stopsEl.appendChild(b)});
-function go(k){const st=STOPS[k];if(mode!=='walk')toggleView();cam.position.set(st.p[0],EYE,st.p[1]);walk.yaw=st.y;walk.pitch=(st.pt!==undefined?st.pt:-0.06);setCam();capEl.textContent=st.t;capEl.style.display='block';[...stopsEl.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+function go(k){target=null;const st=STOPS[k];if(mode!=='walk')toggleView();cam.position.set(st.p[0],EYE,st.p[1]);walk.yaw=st.y;walk.pitch=(st.pt!==undefined?st.pt:-0.06);setCam();capEl.textContent=st.t;capEl.style.display='block';[...stopsEl.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
 function free(x,z){const r=0.22;for(const b of solids){if(x>b[0]-r&&x<b[2]+r&&z>b[1]-r&&z<b[3]+r)return false}return true}
 function step(d){const nx=cam.position.x-Math.sin(walk.yaw)*d,nz=cam.position.z-Math.cos(walk.yaw)*d;if(free(nx,nz)){cam.position.x=nx;cam.position.z=nz}else if(free(nx,cam.position.z))cam.position.x=nx;else if(free(cam.position.x,nz))cam.position.z=nz;capEl.style.display='none'}
 const keys={};addEventListener('keydown',e=>keys[e.key]=true);addEventListener('keyup',e=>keys[e.key]=false);
-const hold={};document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();hold[k]=true},off=()=>hold[k]=false;b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
-let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(mode==='walk')drag=[e.clientX,e.clientY]});addEventListener('pointerup',()=>drag=null);
+const joy={x:0,y:0,id:null};const JE=document.getElementById('joy'),KN=document.getElementById('knob');
+function joyMove(e){const r=JE.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=Math.hypot(dx,dy),M=40;if(m>M){dx*=M/m;dy*=M/m}KN.style.left=(32+dx)+'px';KN.style.top=(32+dy)+'px';joy.x=dx/M;joy.y=dy/M}
+JE.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();joy.id=e.pointerId;JE.setPointerCapture(e.pointerId);joyMove(e);target=null});
+JE.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)joyMove(e)});
+const joyEnd=e=>{if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;KN.style.left='32px';KN.style.top='32px'};JE.addEventListener('pointerup',joyEnd);JE.addEventListener('pointercancel',joyEnd);
+let target=null,downAt=null;const ray=new THREE.Raycaster(),floors=[];s.traverse(o=>{if(o.isMesh&&o.geometry.type==='PlaneGeometry'&&Math.abs(o.rotation.x+Math.PI/2)<0.01)floors.push(o)});
+let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(mode==='walk'){drag=[e.clientX,e.clientY];downAt=[e.clientX,e.clientY,performance.now()]}});
+R.domElement.addEventListener('pointerup',e=>{if(mode!=='walk'||!downAt)return;const moved=Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1]);if(moved<8&&performance.now()-downAt[2]<400){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:-(e.clientY/innerHeight)*2+1},cam);const h=ray.intersectObjects(floors.concat(solidsMesh),false)[0];if(h&&h.point.y<0.1){target=[h.point.x,h.point.z];capEl.style.display='none'}}downAt=null});
+addEventListener('pointerup',()=>drag=null);
 addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;walk.yaw+=(e.clientX-drag[0])*0.005;walk.pitch=Math.max(-1.1,Math.min(1.1,walk.pitch+(e.clientY-drag[1])*0.004));drag=[e.clientX,e.clientY];setCam()});
+const solidsMesh=[];
 const ceilings=[];s.traverse(o=>{if(o.isMesh&&o.position.y>HC-0.2&&o.position.y<HC+0.2)ceilings.push(o)});
 function toggleView(){if(mode==='walk'){mode='top';ctl.enabled=true;cam.position.set(-1.9,15,6);ctl.target.set(-1.9,0,0);ctl.update();ceilings.forEach(o=>o.visible=false);document.getElementById('viewbtn').textContent='Andar dentro';capEl.textContent='Vista de cima sem o gesso: recepção na frente, corredor à esquerda, 3 salas à direita e o banheiro no fundo (WC 1).';capEl.style.display='block'}
  else{mode='walk';ctl.enabled=false;ceilings.forEach(o=>o.visible=true);document.getElementById('viewbtn').textContent='Ver de cima';go('recepcao')}}
@@ -224,7 +234,9 @@ document.getElementById('viewbtn').onclick=toggleView;
 let night=false;document.getElementById('nightbtn').onclick=()=>{night=!night;s.background=night?new THREE.Color(0x0E1420):sky;s.fog.color=s.background;hemi.intensity=night?0.18:0.75;sun.intensity=night?0.03:0.55;signL.intensity=night?1.6:0;lights.forEach(l=>l.intensity=night?0.6:0.28);document.getElementById('nightbtn').textContent=night?'Dia':'Noite'};
 function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();go('frente');
 let last=performance.now();(function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;
- if(mode==='walk'){const sp=1.6*dt;if(keys.ArrowUp||keys.w||hold.f)step(sp);if(keys.ArrowDown||keys.s||hold.b)step(-sp);if(keys.ArrowLeft||keys.a||hold.l){walk.yaw+=1.6*dt;setCam()}if(keys.ArrowRight||keys.d||hold.r){walk.yaw-=1.6*dt;setCam()}}else ctl.update();
+ if(mode==='walk'){const sp=1.6*dt;if(keys.ArrowUp||keys.w)step(sp);if(keys.ArrowDown||keys.s)step(-sp);if(keys.ArrowLeft||keys.a){walk.yaw+=1.6*dt;setCam()}if(keys.ArrowRight||keys.d){walk.yaw-=1.6*dt;setCam()}
+  if(joy.x||joy.y){const dz=Math.abs(joy.y)>0.15?-joy.y:0,dx=Math.abs(joy.x)>0.15?joy.x:0;if(dz)step(dz*1.5*dt);if(dx){walk.yaw-=dx*1.4*dt;setCam()}}
+  if(target){const vx=target[0]-cam.position.x,vz=target[1]-cam.position.z,d=Math.hypot(vx,vz);if(d<0.25){target=null}else{const want=Math.atan2(-vx,-vz);let da=want-walk.yaw;da=Math.atan2(Math.sin(da),Math.cos(da));walk.yaw+=da*Math.min(1,4*dt);setCam();if(Math.abs(da)<0.6){const px=cam.position.x,pz=cam.position.z;step(Math.min(d,1.4*dt));if(px===cam.position.x&&pz===cam.position.z)target=null}}}}else ctl.update();
  R.render(s,cam)})(last);
 </script>
 </body></html>
