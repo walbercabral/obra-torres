@@ -111,10 +111,10 @@ box(0.05,2.2,0.95,4.085,1.1,0.785,0xF2F0EA);box(0.06,2.1,0.85,4.09,1.05,0.785,0x
 box(1.0,2.1,0.05,2.16,1.05,-5.08,0x2B2D30);lbl('porta dos fundos 1,00 × 2,10',2.16,2.5,-5.3,'#2B2D30',0.42);                            // fundos da Loja 2
 box(0.6,2.1,0.05,-3.56,1.05,-4.92,0x7A5232);                                                                                             // WC 1 (abre para a Loja 1)
 box(0.05,2.1,0.6,-1.15,1.05,-5.35,0x7A5232);                                                                                             // WC 2 (lateral)
-// Loja 1: mureta 0,40 + vidro fixo 1,65 × 1,90 + porta de vidro 1,00 × 2,10 junto ao pilar do meio + bandeira 0,20
-{const zf=5.09;box(1.65,0.40,0.12,-2.375,0.20,zf,0x6B4A30);box(1.65,1.90,0.03,-2.375,1.35,zf,0x9CC3E6,0.5);box(1.0,2.10,0.03,-1.05,1.05,zf+0.02,0xA9CFE0,0.55);box(1.0,0.20,0.03,-1.05,2.2,zf,0x9CC3E6,0.5);
+// Loja 1: mureta 0,50 com plantas + vidro fixo 1,65 × 1,80 + porta de vidro 1,00 × 2,10 junto ao pilar do meio + bandeira 0,20
+{const zf=5.09;box(1.65,0.50,0.12,-2.375,0.25,zf,0x6B4A30);box(1.65,1.80,0.03,-2.375,1.40,zf,0x9CC3E6,0.5);box(1.65,0.25,0.35,-2.375,0.125,zf+0.25,0x2A2523);for(let i=0;i<5;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8),M(0x3E7D3A));p.position.set(-3.05+i*0.34,0.36,zf+0.25);s.add(p)}box(1.0,2.10,0.03,-1.05,1.05,zf+0.02,0xA9CFE0,0.55);box(1.0,0.20,0.03,-1.05,2.2,zf,0x9CC3E6,0.5);
  [-3.2,-1.55,-0.55].forEach(x=>box(0.05,2.3,0.06,x,1.15,zf,0x1A1A1A));box(2.65,0.05,0.06,-1.875,2.28,zf,0x1A1A1A);box(1.0,0.05,0.06,-1.05,2.1,zf,0x1A1A1A);
- lbl('Loja 1: mureta 0,40 + vidro fixo 1,65 × 1,90 + porta de vidro 1,00 × 2,10',-1.9,2.75,5.4,'#185FA5',0.42)}
+ lbl('Loja 1: mureta 0,50 com plantas + vidro fixo 1,65 × 1,80 + porta de vidro 1,00 × 2,10',-1.9,2.75,5.4,'#185FA5',0.42)}
 lbl('Loja 2: frente fechada em tijolo',2.1,2.2,5.4,'#5F5E5A',0.42);
 // cobertura de +3 m (a fazer), pilares e viga
 const rb=new THREE.Mesh(new THREE.PlaneGeometry(6.66,3),M(0xE8833A,0.45));rb.rotation.x=-Math.PI/2;rb.position.set(-4+3.33,3.6,-6.5);s.add(rb);
