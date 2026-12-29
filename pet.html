@@ -125,11 +125,22 @@ const lights=[];[[-1.9,3.2],[-1.3,0.5],[-1.3,-1.7],[-1.3,-3.8],[-3.35,-1.5]].for
 [[0xFFC83D,4.3],[0xFF7A2F,3.9],[0x19B3C7,3.5]].forEach(([c,z],i)=>{const p=new THREE.Mesh(new THREE.CircleGeometry(0.12,16),GLOW(c));p.rotation.x=-Math.PI/2;p.position.set(-1.1-i*0.35,0.012,z);s.add(p)});
 B(0.02,0.25,9.7,XL+0.012,0.125,0,L(0x19B3C7));
 // painel ripado com a logo dourada retroiluminada (parede atrás do balcão)
-for(let x=-2.9;x<XR-0.04;x+=0.08)B(0.045,HC-0.25,0.03,x,(HC-0.25)/2+0.05,ZR+0.07,MWood);
+// parede de fundo da recepção: mural pet (patinhas, ossinhos e bolinhas coloridas)
+function petPattern(g,W,H,bg,cols,n){g.fillStyle=bg;g.fillRect(0,0,W,H);let sd=11;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ for(let i=0;i<n;i++){const x=rr()*W,y=rr()*H,sz=18+rr()*26,a=rr()*6.28,c=cols[i%cols.length];g.save();g.translate(x,y);g.rotate(a);g.fillStyle=c;const k=i%3;
+  if(k===0){g.beginPath();g.ellipse(0,sz*0.25,sz*0.42,sz*0.34,0,0,6.283);g.fill();[[-0.55,-0.12],[-0.2,-0.48],[0.2,-0.48],[0.55,-0.12]].forEach(([u,v])=>{g.beginPath();g.ellipse(u*sz,v*sz,sz*0.15,sz*0.2,0,0,6.283);g.fill()})}
+  else if(k===1){g.fillRect(-sz*0.6,-sz*0.12,sz*1.2,sz*0.24);[[-0.6,-0.15],[-0.6,0.15],[0.6,-0.15],[0.6,0.15]].forEach(([u,v])=>{g.beginPath();g.arc(u*sz,v*sz,sz*0.18,0,6.283);g.fill()})}
+  else{g.beginPath();g.arc(0,0,sz*0.3,0,6.283);g.fill()}g.restore()}}
+const muralT=tex(1400,1000,(g,W,H)=>petPattern(g,W,H,'#FFC83D',['#FFFFFF','#FF7A2F','#19B3C7','#FF4F8B','#7ED957'],140));
+B(XR+2.96,HC-0.05,0.02,(XR-2.96)/2,(HC-0.05)/2,ZR+0.06,new THREE.MeshLambertMaterial({map:muralT}));
+// prateleiras flutuantes com petiscos e um nicho com cama de pet
+[-2.55,0.0].forEach(x0=>{for(let r=0;r<2;r++){B(0.55,0.03,0.22,x0-0.28+0.28*(x0<0?0:-1)+0.28,1.3+r*0.45,ZR+0.18,MWhite);
+ for(let i=0;i<4;i++){C(0.045,0.045,0.14,x0-0.48+0.28+i*0.13+(x0<0?0:-0.28),1.39+r*0.45,ZR+0.18,L([0xFF7A2F,0x19B3C7,0xFF4F8B,0x7ED957][(i+r)%4]),12)}}});
+
 B(1.9,1.2,0.02,-1.25,1.75,ZR+0.095,L(0x0FA3B8));plane(1.7,1.06,-1.25,1.75,ZR+0.107,0,logoGold,true);B(1.9,0.015,0.02,-1.25,1.14,ZR+0.11,MLed);B(1.9,0.015,0.02,-1.25,2.36,ZR+0.11,MLed);
 // balcão de recepção (frente em ripado com faixa de LED) e recepcionista
 B(1.6,1.05,0.45,-0.7,0.525,2.62,MWhite,true);B(1.7,0.04,0.55,-0.7,1.07,2.62,P(0xEFEAE4,{shininess:100}));B(1.6,0.02,0.02,-0.7,0.06,2.86,MLed);
-for(let x=-1.45;x<0.05;x+=0.07)B(0.035,0.9,0.02,x,0.5,2.86,MWood);
+const balT=tex(800,480,(g,W,H)=>petPattern(g,W,H,'#19B3C7',['#FFFFFF','#FFC83D'],60));B(1.6,0.9,0.02,-0.7,0.5,2.86,new THREE.MeshLambertMaterial({map:balT}));
 B(0.55,0.04,0.5,0.0,0.75,2.2,MWhite);C(0.03,0.03,0.4,-0.5,0.25,2.05,MBlack);
 B(0.5,0.6,0.02,-0.6,1.12,2.45,MBlack);B(0.48,0.02,0.18,-0.6,0.82,2.5,MBlack);
 (function person(x,z,ry,top){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;s.add(g);const sk=L(0xD9A98A);
