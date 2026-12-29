@@ -262,6 +262,15 @@ box(w,0.12,0.06,cx,2.6,z0+1.0,0x121314);box(0.06,0.1,1.0,x0,2.6,z0+0.5,0x121314)
  [x0,x1].forEach(x=>{const c=new THREE.Mesh(new THREE.ShapeGeometry(sd),lona);c.rotation.y=-Math.PI/2;c.position.set(x,y0,zw);s.add(c)});
  const bb=new THREE.Mesh(new THREE.BoxGeometry(W,0.16,0.02),lona);bb.position.set((x0+x1)/2,y0-0.08,zw+D-0.01);s.add(bb);
  const fr=new THREE.Mesh(new THREE.BoxGeometry(W,0.015,0.015),new THREE.MeshLambertMaterial({color:0x9A9DA0}));fr.position.set((x0+x1)/2,y0-0.16,zw+D);s.add(fr)})();
+/* 28/12: toldo tipo capota preto sobre a boqueta, na lateral do corredor: 2,00 de largura, borda de baixo a 2,50, avanço 0,80 (sobram 0,20 até o muro do posto); de z 1,60 a 3,60 para não bater na condensadora do ar */
+(function(){const z0=1.60,W=2.00,D=0.80,Hh=0.45,y0=2.66,xw=4.08,lona=new THREE.MeshLambertMaterial({color:0x17181A,side:THREE.DoubleSide});
+ const arc=(d,h)=>{const p=[];for(let i=0;i<=24;i++){const t=i/24*Math.PI/2;p.push([d*Math.sin(t),h*Math.cos(t)])}return p};
+ const o=arc(D,Hh),n=arc(D-0.025,Hh-0.025).reverse(),sh=new THREE.Shape();o.forEach((q,i)=>i?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]));n.forEach(q=>sh.lineTo(q[0],q[1]));
+ const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:W,bevelEnabled:false,curveSegments:24}),lona);m.position.set(xw,y0,z0);s.add(m);
+ const sd=new THREE.Shape();sd.moveTo(0,0);o.forEach(q=>sd.lineTo(q[0],q[1]));sd.lineTo(0,0);
+ [z0,z0+W].forEach(z=>{const c=new THREE.Mesh(new THREE.ShapeGeometry(sd),lona);c.position.set(xw,y0,z);s.add(c)});
+ const bb=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.16,W),lona);bb.position.set(xw+D-0.01,y0-0.08,z0+W/2);s.add(bb);
+ const fr=new THREE.Mesh(new THREE.BoxGeometry(0.015,0.015,W),new THREE.MeshLambertMaterial({color:0x9A9DA0}));fr.position.set(xw+D,y0-0.16,z0+W/2);s.add(fr)})();
 /* dois jarros grandes com planta nas pontas da fachada */
 [-3.65,3.62].forEach(x=>{const z=5.62;const v=new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.22,0.75,20),mat(0x2B2D30));v.position.set(x,0.375+0.07,z);s.add(v);
  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.29,0.025,8,24),mat(0x1A1A1A));rim.rotation.x=Math.PI/2;rim.position.set(x,0.82,z);s.add(rim);
@@ -642,7 +651,7 @@ function setCam(){cam.rotation.order='YXZ';cam.rotation.set(walk.pitch,walk.yaw,
 const STOPS={
  avenida:{p:[1,32.1],y:0,t:'Na calçada da Av. das Torres. Portão preto com tela e dentes anti-escalada; 2 módulos do meio tirados para você entrar.'},
  patio:{p:[-1.5,22],y:0,t:'No pátio: vagas à direita, muro de 14 m à esquerda, galpão à frente.'},
- lateral:{p:[4.5,7.5],y:0,t:'Entrada do corredor: a porta lateral de 0,85 × 2,10 da Loja 2 fica logo depois da boqueta, já na cozinha, a 0,65 da parede interna (coluna).'},
+ lateral:{p:[4.5,7.5],y:0,t:'Entrada do corredor: toldo capota preto de 2,00 sobre a boqueta (borda a 2,50, avanço 0,80). A porta lateral de 0,85 × 2,10 da Loja 2 fica logo depois da boqueta, já na cozinha, a 0,65 da parede interna (coluna).'},
  atend:{p:[0.9,3.0],y:-Math.PI*0.5,t:'Atendimento da Loja 2: boqueta na parede do corredor, freezers na frente fechada. A porta lateral agora entra pela cozinha.'},
  cozinha:{p:[1.9,0.6],y:0,t:'Cozinha da Loja 2, olhando para os fundos: bancadas, fritadeira e fogão à direita (parede do corredor), buffet no meio, pia de lavagem e freezers à esquerda, porta dos fundos de 1,00 m.'},
  fundos:{p:[-0.6,-6.4],y:-Math.PI*0.5,t:'Calçada coberta dos fundos, de costas para os banheiros: porta da Loja 2 (1,00 m) à direita, muro em L no fim do corredor à frente.'},
