@@ -341,8 +341,12 @@ const xMax=z=>(z<=zD?5:(z<21.6?5-(z-zD)/(21.6-zD)*2:3))-0.2;
 for(let i=0;i<=5;i++){const z=7.0+i*2.0;box(4.2,0.012,0.08,2.7,0.078,z,lineM)}
 box(0.08,0.012,10,0.6,0.078,12,lineM);
 // vaga 7 (na frente do portão)
-// vaga 7 (28/12): longitudinal (paralela ao muro do poste), 2,20 × 5,00, entre o muro diagonal e o portão; faixa de passagem ao lado ≈ 4,40
-box(0.08,0.012,5.0,0.6,0.078,24.3,lineM);box(2.2,0.012,0.08,1.7,0.078,21.8,lineM);box(2.2,0.012,0.08,1.7,0.078,26.8,lineM);chao('7',null,1.7,24.3,1.4,1.4,0);
+// vaga 7 (28/12, desenho do Walber): ao longo do muro diagonal, paralela a ele, 2,20 × 4,40, entre a vaga 5 e o trecho reto do muro do poste
+{const A=new THREE.Vector3(3,0,21.6),u=new THREE.Vector3(0.4,0,-Math.sqrt(1-0.16)),n=new THREE.Vector3(-Math.sqrt(1-0.16),0,-0.4);
+ const P=(s,d)=>A.clone().addScaledVector(u,s).addScaledVector(n,d);
+ const ln=(p,q)=>{const L=p.distanceTo(q);const m=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.012,L),mat(lineM));m.position.set((p.x+q.x)/2,0.078,(p.z+q.z)/2);m.rotation.y=Math.atan2(q.x-p.x,q.z-p.z);s.add(m)};
+ const s0=-0.5,s1=3.9,d0=0.2,d1=2.4;ln(P(s0,d0),P(s0,d1));ln(P(s1,d0),P(s1,d1));ln(P(s0,d1),P(s1,d1));
+ const c=P((s0+s1)/2,(d0+d1)/2);chao('7',null,c.x,c.z,1.4,1.4,Math.atan2(u.x,-u.z))}
 // entrada (28/12): 1 vaga de carro pequeno (vaga 6), 2,20 × 4,00, entre o portão e a calçada, do lado esquerdo
 [-3.9,-1.7].forEach(x=>box(0.08,0.012,4.0,x,0.08,29.55,lineM));
 // carros ilustrativos
