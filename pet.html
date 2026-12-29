@@ -43,14 +43,13 @@ function tex(w,h,draw,rx,ry){const cv=document.createElement('canvas');cv.width=
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 // ---------- LOGO (minimalista: monograma EC em círculo fino dourado) ----------
 function spaced(g,txt,cx,y,sp){let tw=0;for(const c of txt)tw+=g.measureText(c).width+sp;tw-=sp;let x=cx-tw/2;for(const c of txt){const w=g.measureText(c).width;g.fillText(c,x+w/2,y);x+=w+sp}return tw}
-function logo(g,W,H,bg,fg,sub){if(bg){g.fillStyle=bg;g.fillRect(0,0,W,H)}const cx=W/2,cy=H*0.30,r=H*0.2;g.fillStyle=fg;g.strokeStyle=fg;
- g.lineWidth=H*0.008;g.beginPath();g.arc(cx,cy,r,0,6.283);g.stroke();
- const el=(x,y,rx,ry,a)=>{g.beginPath();g.ellipse(x,y,rx,ry,a||0,0,6.283);g.fill()};
- el(cx,cy+r*0.22,r*0.30,r*0.24);el(cx-r*0.36,cy-r*0.12,r*0.10,r*0.14,-0.3);el(cx-r*0.13,cy-r*0.36,r*0.10,r*0.14,-0.1);el(cx+r*0.13,cy-r*0.36,r*0.10,r*0.14,0.1);el(cx+r*0.36,cy-r*0.12,r*0.10,r*0.14,0.3);
- g.textAlign='center';g.textBaseline='alphabetic';g.font='300 '+(H*0.16)+'px "Cormorant Garamond", Georgia, serif';spaced(g,'TORRES PET',cx,H*0.71,H*0.025);
- g.fillRect(cx-W*0.14,H*0.77,W*0.28,Math.max(1,H*0.005));
- g.font='400 '+(H*0.055)+'px Helvetica, Arial, sans-serif';spaced(g,sub||'BANHO · TOSA · VETERINÁRIO',cx,H*0.87,H*0.022)}
-const logoGold=tex(1024,640,(g,W,H)=>logo(g,W,H,null,'#F2E3C6'));
+function logo(g,W,H,bg,fg,sub){if(bg){g.fillStyle=bg;g.fillRect(0,0,W,H)}const cx=W/2,cy=H*0.27,r=H*0.2;
+ const el=(x,y,rx,ry,a,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,a||0,0,6.283);g.fill()};
+ el(cx,cy+r*0.25,r*0.42,r*0.34,0,fg);el(cx-r*0.55,cy-r*0.12,r*0.15,r*0.2,-0.35,'#FFC83D');el(cx-r*0.2,cy-r*0.48,r*0.15,r*0.2,-0.1,'#FF7A2F');el(cx+r*0.2,cy-r*0.48,r*0.15,r*0.2,0.1,'#FF4F8B');el(cx+r*0.55,cy-r*0.12,r*0.15,r*0.2,0.35,'#7ED957');
+ g.textAlign='center';g.textBaseline='alphabetic';g.font='900 '+(H*0.2)+'px "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif';
+ const w1=g.measureText('TORRES ').width,w2=g.measureText('PET').width,x0=cx-(w1+w2)/2;g.textAlign='left';g.fillStyle=fg;g.fillText('TORRES ',x0,H*0.73);g.fillStyle='#FFC83D';g.fillText('PET',x0+w1,H*0.73);
+ g.textAlign='center';g.fillStyle=fg;g.font='700 '+(H*0.06)+'px "Trebuchet MS",Arial,sans-serif';spaced(g,sub||'BANHO · TOSA · VETERINÁRIO',cx,H*0.86,H*0.012)}
+const logoGold=tex(1024,640,(g,W,H)=>logo(g,W,H,null,'#FFFFFF'));
 const logoWhite=tex(1024,640,(g,W,H)=>logo(g,W,H,null,'#FFFFFF'));
 const logoDark=tex(1024,640,(g,W,H)=>logo(g,W,H,null,'#FFFFFF'));
 function plane(w,h,x,y,z,ry,t,glow){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),glow?new THREE.MeshBasicMaterial({map:t,transparent:true}):new THREE.MeshLambertMaterial({map:t,transparent:true}));m.position.set(x,y,z);m.rotation.y=ry||0;s.add(m);return m}
@@ -58,12 +57,12 @@ function plane(w,h,x,y,z,ry,t,glow){const m=new THREE.Mesh(new THREE.PlaneGeomet
 const marble=tex(512,512,(g,W,H)=>{g.fillStyle='#F3F0EB';g.fillRect(0,0,W,H);for(let i=0;i<26;i++){g.strokeStyle='rgba(150,140,130,'+(0.08+rnd()*0.18)+')';g.lineWidth=0.6+rnd()*1.8;g.beginPath();let x=rnd()*W,y=rnd()*H;g.moveTo(x,y);for(let k=0;k<9;k++){x+=(rnd()-0.3)*70;y+=(rnd()-0.5)*60;g.lineTo(x,y)}g.stroke()}
  g.strokeStyle='rgba(200,195,188,0.9)';g.lineWidth=2;for(let i=0;i<=2;i++){g.beginPath();g.moveTo(i*W/2,0);g.lineTo(i*W/2,H);g.stroke();g.beginPath();g.moveTo(0,i*H/2);g.lineTo(W,i*H/2);g.stroke()}},6,13);
 const MFloor=P(0xffffff,{map:marble,shininess:90,specular:0x333333});
-const MWall=L(0xEDEAE3),MNude=L(0x8FA894),MGreige=L(0xCBC3B8),MCeil=L(0xFBFAF8);
+const MWall=L(0xEDEAE3),MNude=L(0x19B3C7),MGreige=L(0xCBC3B8),MCeil=L(0xFBFAF8);
 const wood=tex(256,512,(g,W,H)=>{g.fillStyle='#B4875B';g.fillRect(0,0,W,H);for(let i=0;i<60;i++){g.strokeStyle='rgba(90,55,30,'+(0.05+rnd()*0.12)+')';g.lineWidth=1+rnd()*2;g.beginPath();const x=rnd()*W;g.moveTo(x,0);g.bezierCurveTo(x+rnd()*20-10,H*0.3,x+rnd()*20-10,H*0.7,x+rnd()*16-8,H);g.stroke()}});
 const MWood=L(0xffffff,{map:wood}),MWoodD=L(0x8A6440),MGold=P(0xCDB66A,{shininess:120,specular:0x886633}),MBlack=P(0x1C1C1C,{shininess:80}),MWhite=P(0xFAFAFA,{shininess:90});
 const MGlass=new THREE.MeshPhongMaterial({color:0xBFDCE8,transparent:true,opacity:0.28,shininess:120,depthWrite:false});
 const MLed=GLOW(0xFFE2B0),MLedPink=GLOW(0xFFE9C8);
-const MGraf=L(0x5C6066),MLona=new THREE.MeshLambertMaterial({color:0x17181A,side:THREE.DoubleSide});
+const MGraf=L(0x5C6066),MTurq=L(0x12A9BE),MYel=L(0xFFC83D),MLona=new THREE.MeshLambertMaterial({color:0xFF7A2F,side:THREE.DoubleSide});
 // ---------- EXTERIOR (frente do galpão, pátio) ----------
 B(14,0.05,26,0.5,-0.03,18,L(0xB9B4AA));
 for(let z=7;z<30;z+=3)B(9,0.004,0.02,0.5,0.0,z,L(0x8E8A82));
@@ -71,10 +70,10 @@ B(0.4,0.2,22,-3.8,0.08,18,L(0x6B4A30));for(let z=8;z<28;z+=1.2){const b=new THRE
 B(0.15,2.2,22,-4.08,1.1,17,L(0xE6E1D6),true);B(9,0.05,2,0.5,0.0,6,L(0x6E7175));
 // fachada grafite claro (Loja 1 e Loja 2) com o vão da Loja 1
 const fz=5.0;
-B(0.85,4,0.14,-3.6+0.025,2,fz,MGraf,true);B(3.75,4,0.14,2.125,2,fz,MGraf,true);B(2.65,1.7,0.14,-1.875,3.15,fz,MGraf);
+B(0.85,4,0.14,-3.6+0.025,2,fz,MTurq,true);B(3.75,4,0.14,2.125,2,fz,MGraf,true);B(2.65,1.7,0.14,-1.875,3.15,fz,MTurq);B(4.05,0.22,0.06,-1.9,3.98,fz+0.09,MYel);
 B(0.15,4.05,0.18,0.2,2.02,fz+0.02,MBlack);B(8.2,0.12,0.2,0,4.05,fz+0.02,MBlack);
 // Loja 1: mureta 0,60 + vidro fixo + porta de vidro 1,00 × 2,10 (aberta) + bandeira
-B(1.65,0.6,0.16,-2.375,0.3,fz,MGraf,true);B(1.65,1.7,0.02,-2.375,1.45,fz,MGlass,true);
+B(1.65,0.6,0.16,-2.375,0.3,fz,MYel,true);B(1.65,1.7,0.02,-2.375,1.45,fz,MGlass,true);
 B(1.0,0.2,0.02,-1.05,2.2,fz,MGlass);[-3.2,-1.55,-0.55].forEach(x=>B(0.05,2.3,0.07,x,1.15,fz,MBlack));B(2.65,0.05,0.07,-1.875,2.28,fz,MBlack);B(1.0,0.05,0.07,-1.05,2.1,fz,MBlack);B(1.65,0.05,0.07,-2.375,0.62,fz,MBlack);
 const door=new THREE.Group();door.position.set(-0.57,0,fz);s.add(door);{const g=new THREE.Mesh(new THREE.BoxGeometry(0.98,2.08,0.02),MGlass);g.position.set(-0.49,1.05,0);door.add(g);const h=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.9,0.05),MGold);h.position.set(-0.85,1.05,0.05);door.add(h);
  const lg=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.26),new THREE.MeshBasicMaterial({map:logoWhite,transparent:true}));lg.position.set(-0.49,1.45,0.015);door.add(lg)}door.rotation.y=-1.25;
@@ -123,9 +122,11 @@ const lights=[];[[-1.9,3.2],[-1.3,0.5],[-1.3,-1.7],[-1.3,-3.8],[-3.35,-1.5]].for
 // rodapé
 [[XL+0.01,'z'],[XR-0.01,'z']].forEach(([x])=>B(0.02,0.08,9.7,x,0.04,0,MWhite));
 // ---------- RECEPÇÃO ----------
+[[0xFFC83D,4.3],[0xFF7A2F,3.9],[0x19B3C7,3.5]].forEach(([c,z],i)=>{const p=new THREE.Mesh(new THREE.CircleGeometry(0.12,16),GLOW(c));p.rotation.x=-Math.PI/2;p.position.set(-1.1-i*0.35,0.012,z);s.add(p)});
+B(0.02,0.25,9.7,XL+0.012,0.125,0,L(0x19B3C7));
 // painel ripado com a logo dourada retroiluminada (parede atrás do balcão)
 for(let x=-2.9;x<XR-0.04;x+=0.08)B(0.045,HC-0.25,0.03,x,(HC-0.25)/2+0.05,ZR+0.07,MWood);
-B(1.9,1.2,0.02,-1.25,1.75,ZR+0.095,L(0x4E6B5A));plane(1.7,1.06,-1.25,1.75,ZR+0.107,0,logoGold,true);B(1.9,0.015,0.02,-1.25,1.14,ZR+0.11,MLed);B(1.9,0.015,0.02,-1.25,2.36,ZR+0.11,MLed);
+B(1.9,1.2,0.02,-1.25,1.75,ZR+0.095,L(0x0FA3B8));plane(1.7,1.06,-1.25,1.75,ZR+0.107,0,logoGold,true);B(1.9,0.015,0.02,-1.25,1.14,ZR+0.11,MLed);B(1.9,0.015,0.02,-1.25,2.36,ZR+0.11,MLed);
 // balcão de recepção (frente em ripado com faixa de LED) e recepcionista
 B(1.6,1.05,0.45,-0.7,0.525,2.62,MWhite,true);B(1.7,0.04,0.55,-0.7,1.07,2.62,P(0xEFEAE4,{shininess:100}));B(1.6,0.02,0.02,-0.7,0.06,2.86,MLed);
 for(let x=-1.45;x<0.05;x+=0.07)B(0.035,0.9,0.02,x,0.5,2.86,MWood);
@@ -139,13 +140,13 @@ B(0.5,0.6,0.02,-0.6,1.12,2.45,MBlack);B(0.48,0.02,0.18,-0.6,0.82,2.5,MBlack);
 // pendentes dourados sobre o balcão
 [-1.2,-0.2].forEach(x=>{C(0.004,0.004,0.6,x,HC-0.3,2.62,MBlack);const sh=new THREE.Mesh(new THREE.SphereGeometry(0.13,20,12,0,6.28,0,1.6),MGold);sh.position.set(x,HC-0.62,2.62);sh.rotation.x=Math.PI;s.add(sh);const bl=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),GLOW(0xFFE9C2));bl.position.set(x,HC-0.66,2.62);s.add(bl)});
 // sofá de 2 lugares (bouclé off-white) na parede da esquerda, mesa de centro, tapete, TV na parede da direita
-(function(){const x=XL+0.42,z=3.65,sm=L(0xE08A6A);B(0.8,0.42,1.6,x,0.21,z,sm,true);B(0.18,0.75,1.6,XL+0.11,0.5,z,sm);B(0.8,0.6,0.16,x,0.42,z-0.82,sm);B(0.8,0.6,0.16,x,0.42,z+0.82,sm);
- [-0.36,0.36].forEach(dz=>B(0.62,0.12,0.68,x+0.06,0.48,z+dz,L(0xE89A7C)));B(0.12,0.35,0.35,XL+0.3,0.75,z-0.3,L(0xF2E3C6));B(0.12,0.35,0.35,XL+0.3,0.75,z+0.3,L(0x8FA894))})();
+(function(){const x=XL+0.42,z=3.65,sm=L(0xFFC83D);B(0.8,0.42,1.6,x,0.21,z,sm,true);B(0.18,0.75,1.6,XL+0.11,0.5,z,sm);B(0.8,0.6,0.16,x,0.42,z-0.82,sm);B(0.8,0.6,0.16,x,0.42,z+0.82,sm);
+ [-0.36,0.36].forEach(dz=>B(0.62,0.12,0.68,x+0.06,0.48,z+dz,L(0xFFD45E)));B(0.12,0.35,0.35,XL+0.3,0.75,z-0.3,L(0xFF7A2F));B(0.12,0.35,0.35,XL+0.3,0.75,z+0.3,L(0x19B3C7))})();
 const rug=new THREE.Mesh(new THREE.CircleGeometry(0.95,40),L(0xCFC6B4));rug.rotation.x=-Math.PI/2;rug.position.set(-2.4,0.012,3.65);s.add(rug);
 C(0.3,0.3,0.03,-2.45,0.42,3.65,P(0xEFEAE4,{shininess:120}));C(0.04,0.12,0.4,-2.45,0.2,3.65,MGold);C(0.06,0.05,0.18,-2.45,0.53,3.65,MWhite);
 for(let k=0;k<5;k++){const f=new THREE.Mesh(new THREE.SphereGeometry(0.04,8,6),L(0xF4F1E8));f.position.set(-2.45+(rnd()-0.5)*0.08,0.66+rnd()*0.06,3.65+(rnd()-0.5)*0.08);s.add(f)}
 // gôndola de produtos na parede da direita (ração, brinquedos, acessórios)
-for(let r=0;r<5;r++)B(0.4,0.03,2.0,XR-0.2,0.12+r*0.45,3.65,MWood);B(0.4,2.1,0.03,XR-0.2,1.05,2.65,MWood);B(0.4,2.1,0.03,XR-0.2,1.05,4.65,MWood);B(0.02,2.1,2.0,XR-0.01,1.05,3.65,L(0x8FA894));
+for(let r=0;r<5;r++)B(0.4,0.03,2.0,XR-0.2,0.12+r*0.45,3.65,MWood);B(0.4,2.1,0.03,XR-0.2,1.05,2.65,MWood);B(0.4,2.1,0.03,XR-0.2,1.05,4.65,MWood);B(0.02,2.1,2.0,XR-0.01,1.05,3.65,L(0xFF7A2F));
 for(let r=0;r<4;r++)for(let i=0;i<9;i++){if(rnd()<0.15)continue;const c=[0xE08A6A,0xF2C14E,0x4E6B5A,0x7FB3D5,0xFFFFFF,0xC0392B][Math.floor(rnd()*6)];
  if(r===0)B(0.3,0.38,0.18,XR-0.2,0.33,2.8+i*0.21,L(c));else if(r===3){const b=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),L(c));b.position.set(XR-0.25+rnd()*0.1,1.5+0.07,2.8+i*0.21);s.add(b)}else B(0.16,0.24,0.12,XR-0.22,0.27+r*0.45,2.8+i*0.21,L(c))}
 B(0.02,0.015,2.0,XR-0.02,2.18,3.65,MLed);
@@ -163,10 +164,10 @@ function doorLeaf(hx,hz,w,ang,ax){const g=new THREE.Group();g.position.set(hx,0,
 doorLeaf(-3.76,ZR,0.80,1.35,'x');
 doorLeaf(XC+0.05,1.30,-0.80,0,'z').rotation.y=-0.55;doorLeaf(XC+0.05,-0.92,-0.80,0,'z').rotation.y=-0.55;doorLeaf(XC+0.05,-3.09,-0.80,0,'z').rotation.y=-0.55;
 [[1.30,0.50],[-0.92,-1.72],[-3.09,-3.89]].forEach(([a,b],i)=>{B(0.12,2.16,0.05,XC,1.08,a,MWoodD);B(0.12,2.16,0.05,XC,1.08,b,MWoodD);B(0.12,0.06,Math.abs(a-b),XC,2.13,(a+b)/2,MWoodD);
- plane(0.36,0.12,XC-0.065,1.55,(a+b)/2+0.55,-Math.PI/2,tex(256,86,(g,W,H)=>{g.fillStyle='#4E6B5A';g.fillRect(0,0,W,H);g.fillStyle='#FFFFFF';g.textAlign='center';g.font='400 32px Georgia';g.fillText(['Banho e Tosa','Veterinário','Hotelzinho'][i],W/2,H*0.66)}))});
+ plane(0.36,0.12,XC-0.065,1.55,(a+b)/2+0.55,-Math.PI/2,tex(256,86,(g,W,H)=>{g.fillStyle='#0FA3B8';g.fillRect(0,0,W,H);g.fillStyle='#FFFFFF';g.textAlign='center';g.font='400 32px Georgia';g.fillText(['Banho e Tosa','Veterinário','Hotelzinho'][i],W/2,H*0.66)}))});
 // corredor: aparadores e quadros, faixa de LED no rodapé
 B(0.02,0.015,6.3,XL+0.02,0.1,-1.6,MLed);B(0.02,0.015,6.3,XC-0.06,0.1,-1.6,MLed);
-[[0.4,'#E08A6A'],[-1.9,'#8FA894'],[-3.6,'#F2C14E']].forEach(([z,c])=>{B(0.03,0.7,0.5,XL+0.02,1.6,z,MGold);plane(0.44,0.64,XL+0.04,1.6,z,Math.PI/2,tex(128,192,(g,W,H)=>{g.fillStyle=c;g.fillRect(0,0,W,H);g.strokeStyle='#fff8';g.lineWidth=3;g.beginPath();g.arc(W*0.5,H*0.45,W*0.28,0,6.28);g.stroke();g.beginPath();g.moveTo(10,H*0.8);g.bezierCurveTo(W*0.4,H*0.6,W*0.6,H*0.95,W-10,H*0.75);g.stroke()}))});
+[[0.4,'#FF7A2F'],[-1.9,'#19B3C7'],[-3.6,'#FFC83D']].forEach(([z,c])=>{B(0.03,0.7,0.5,XL+0.02,1.6,z,MGold);plane(0.44,0.64,XL+0.04,1.6,z,Math.PI/2,tex(128,192,(g,W,H)=>{g.fillStyle=c;g.fillRect(0,0,W,H);g.strokeStyle='#fff8';g.lineWidth=3;g.beginPath();g.arc(W*0.5,H*0.45,W*0.28,0,6.28);g.stroke();g.beginPath();g.moveTo(10,H*0.8);g.bezierCurveTo(W*0.4,H*0.6,W*0.6,H*0.95,W-10,H*0.75);g.stroke()}))});
 function dog(x,y,z,ry,col,sc,sit){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(sc||1);s.add(g);const m=L(col),d=L(0x2A2320);
  const body=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.2,0.42),m);body.position.y=0.3;if(sit){body.rotation.x=-0.6;body.position.set(0,0.3,-0.05)}g.add(body);
  const head=new THREE.Mesh(new THREE.SphereGeometry(0.11,14,10),m);head.position.set(0,sit?0.55:0.45,sit?0.12:0.25);g.add(head);
@@ -232,9 +233,9 @@ ac(-1.35,ZB2-0.16,Math.PI);
  doorLeaf(-3.86,-4.86,0.60,0,'x').rotation.y=-1.45;
  solids.push([x1,-6.45,x2,-5.45]);solids.push([x1,z2,x2,z2+0.6])})();
 // ---------- CÂMERA, PASSEIO E PARADAS ----------
-const STOPS={frente:{p:[-1.3,11.5],y:0,pt:0.04,t:'Frente da Loja 1: fachada grafite, letreiro TORRES PET, toldo capota preto, mureta de 0,60 com plantas, porta de vidro e jarros.'},
- entrada:{p:[-1.05,5.6],y:0,t:'Entrando: balcão ripado com a logo da pata no painel verde-sálvia, gôndola de produtos à direita.'},
- recepcao:{p:[-2.0,4.4],y:-0.35,pt:-0.06,t:'Recepção e loja: balcão com 1 atendente, sofá coral para os tutores esperarem, gôndola de ração, brinquedos e acessórios.'},
+const STOPS={frente:{p:[-1.3,11.5],y:0,pt:0.04,t:'Frente da Loja 1: fachada turquesa com faixa amarela, letreiro TORRES PET, toldo capota laranja, mureta amarela de 0,60 com plantas, porta de vidro e jarros.'},
+ entrada:{p:[-1.05,5.6],y:0,t:'Entrando: balcão ripado com a logo colorida no painel turquesa, gôndola de produtos à direita.'},
+ recepcao:{p:[-2.0,4.4],y:-0.35,pt:-0.06,t:'Recepção e loja: balcão com 1 atendente, sofá amarelo para os tutores esperarem, gôndola de ração, brinquedos e acessórios.'},
  sofa:{p:[-3.0,3.3],y:-1.9,pt:-0.1,t:'Vista do sofá: a gôndola de produtos iluminada com LED e a logo.'},
  corredor:{p:[-3.35,1.2],y:0,t:'Corredor: portas de madeira com placas (Banho e Tosa, Veterinário, Hotelzinho), quadros coloridos e LED no rodapé.'},
  sala1:{p:[-2.5,-0.3],y:-2.2,pt:-0.25,t:'Banho e tosa: banheira de inox elevada com chuveirinho, mesa de tosa, soprador, prateleira de toalhas e ar-condicionado.'},
