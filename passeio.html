@@ -97,9 +97,7 @@ box(1.0,FH,0.2,3.05,FH/2,fz,fac);
 box(0.45,FH,0.2,3.775,FH/2,fz,fac);
 box(2.95,0.15,0.22,-1.875,2.375,fz+0.01,0x141414);
 
-box(2.65,2.3,0.04,-1.875,1.15,fz,0x9CC3D5,0.55);
-[-3.2,-2.32,-1.43,-0.55].forEach(x=>box(0.06,2.3,0.08,x,1.15,fz,0x2B2D30));
-box(2.65,0.06,0.08,-1.875,2.27,fz,0x2B2D30);
+/* Loja 1 (28/12): mureta 0,40 + vidro fixo 1,65 × 1,90 + porta de vidro 1,00 × 2,10 junto ao pilar do meio + bandeira 1,00 × 0,20 */ box(1.65,0.40,0.2,-2.375,0.20,fz,0x6B4A30); box(1.65,1.90,0.03,-2.375,0.40+0.95,fz,0x9CC3D5,0.45); box(1.0,2.10,0.03,-1.05,1.05,fz+0.02,0xA9CFE0,0.5); box(1.0,0.20,0.03,-1.05,2.20,fz,0x9CC3D5,0.45); [-3.2,-1.55,-0.55].forEach(x=>box(0.05,2.3,0.07,x,1.15,fz,0x1A1A1A)); box(2.65,0.05,0.07,-1.875,2.28,fz,0x1A1A1A); box(1.0,0.05,0.07,-1.05,2.10,fz,0x1A1A1A); box(1.65,0.05,0.07,-2.375,0.42,fz,0x1A1A1A); box(0.03,0.7,0.05,-1.45,1.05,fz+0.06,0xC8C8C8); box(0.03,0.7,0.05,-1.45,1.05,fz-0.03,0xC8C8C8);
 
 
 
@@ -269,43 +267,46 @@ function setNight(on){night.visible=on;hemi.intensity=on?0.12:0.85;dl.intensity=
 
 // ===== FRENTE DO TERRENO: pátio, vagas, muros, portão de metalon =====
 // lote 9 m: x -4 .. 5 · frente do galpão z=5 · alinhamento da avenida z=29 · portão recuado 4,10 m (z≈24,9)
-box(9,0.06,24,0.5,0.0,17,0x9C7A58);                 // pátio SEM PISO ainda (terra)
+box(9,0.06,26.6,0.5,0.0,18.3,0x9C7A58);              // base (28/12: frente medida, 26,60 do galpão ao alinhamento, z=31,6)
 // PISOS (22/12): feito = cinza-escuro · a fazer = concreto claro
 const PF=0x9E9B94,PN=0xDAD6CC;
-box(7,0.05,4.4,-0.5,0.045,26.8,PF);                  // piso da entrada já feito (7 × 4,10 + 0,30 além do portão)
+box(7,0.05,4.4,-0.5,0.045,29.4,PF);                  // piso da entrada já feito (7 × 4,10 + 0,30 além do portão)
 function piso(pts,c,y){const sh=new THREE.Shape();pts.forEach((p,i)=>i?sh.lineTo(p[0],-p[1]):sh.moveTo(p[0],-p[1]));const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.05,bevelEnabled:false}),mat(c));m.rotation.x=-Math.PI/2;m.position.y=y||0.02;s.add(m);return m}
-piso([[3,24.6],[3,19],[5,14.42],[5,6.7],[3,6.7],[3,14.0],[1,18.58],[1,24.6]],PN);   // caminho de 2 m contornando o muro da direita
-piso([[-4,5.2],[5,5.2],[5,6.7],[-4,6.7]],PN);                                     // calçada da frente das lojas, 1,50 m
+piso([[-4,5.2],[5,5.2],[5,7.0],[-4,7.0]],PF);                                     // faixa de 2 m na frente das lojas (feita)
+// PÁTIO TODO com piso de concreto (28/12, no contrato), jardim de 20 cm junto aos muros, juntas a cada ~3 m
+piso([[-3.8,7.0],[-3.8,27.2],[2.8,27.2],[2.8,21.6],[4.8,21.6-Math.sqrt(21)],[4.8,7.0]],0xB9B4AA);
+for(let z=10;z<27;z+=3){const xr=z>21.6?2.8:(z>21.6-Math.sqrt(21)?2.8+(21.6-z)/Math.sqrt(21)*2:4.8);box(xr+3.8,0.004,0.02,(xr-3.8)/2,0.075,z,0x8E8A82)}
+box(0.02,0.004,20.2,-0.5,0.075,17.1,0x8E8A82);
 
-box(14,0.04,1.4,0.5,0.0,29.7,0xCFCBC2);             // calçada 1,40 m
-box(60,0.02,12,0.5,-0.02,36.4,0x3A3D40);            // Av. das Torres
-for(let x=-26;x<28;x+=4)box(2,0.01,0.15,x,0.01,36.4,0xF2F0EA); // faixa da avenida
-box(8,0.04,20,-9,-0.02,19,0xBEB9AD);box(8,0.04,20,10,-0.02,19,0xBEB9AD); // vizinhos (ilustrativo)
+box(14,0.04,1.4,0.5,0.0,32.3,0xCFCBC2);             // calçada 1,40 m
+box(60,0.02,12,0.5,-0.02,39.0,0x3A3D40);            // Av. das Torres
+for(let x=-26;x<28;x+=4)box(2,0.01,0.15,x,0.01,39.0,0xF2F0EA); // faixa da avenida
+box(8,0.04,22,-9,-0.02,20.6,0xBEB9AD);box(8,0.04,22,10,-0.02,20.6,0xBEB9AD); // vizinhos (ilustrativo)
 // muros laterais
-box(0.15,2.5,14,-4.08,1.25,12,0xD9D4C8);            // muro novo 14 m × 2,50 (esquerda)
-box(0.15,3.2,10,-4.08,1.6,24,0xC9C3B6);             // parede do vizinho 10 m × 3,20
+box(0.15,2.2,10.7,-4.08,1.1,10.35,0xA9ABAD);        // esquerda (28/12): bloco 10,70 × 2,20 (não vai rebocar)
+box(0.15,2.2,15.9,-4.08,1.1,23.65,0xE6E1D6);        // esquerda: rebocado 15,90 × 2,20
 // lado direito (12/12): muro do poste 10 m (x=3, z 19..29) + muro diagonal 5 m até o muro do posto
-const zD=19-Math.sqrt(25-4);                        // ≈ 14,42
-box(0.15,2.5,zD+2.35,5.08,1.25,(zD-2.35)/2,0xBDB8AD); // muro do posto: termina 2,65 m ANTES do fundo do galpão (z=-2,35)
-(function(){const a=new THREE.Vector3(3.0,0,19),b=new THREE.Vector3(5.0,0,zD);const L=a.distanceTo(b);
- const m=new THREE.Mesh(new THREE.BoxGeometry(0.15,2.5,L),mat(0xD9D4C8));m.position.set((a.x+b.x)/2,1.25,(a.z+b.z)/2);m.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);s.add(m)})();
+const zD=21.6-Math.sqrt(25-4);                      // ≈ 17,02 (28/12: alinhamento em z=31,6)
+box(0.15,2.5,zD+2.35,5.08,1.25,(zD-2.35)/2,0xA9ABAD); // muro do posto: termina 2,65 m ANTES do fundo do galpão (z=-2,35)
+(function(){const a=new THREE.Vector3(3.0,0,21.6),b=new THREE.Vector3(5.0,0,zD);const L=a.distanceTo(b);
+ const m=new THREE.Mesh(new THREE.BoxGeometry(0.15,2.5,L),mat(0xA9ABAD));m.position.set((a.x+b.x)/2,1.25,(a.z+b.z)/2);m.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);s.add(m)})();
 // caixa de esgoto 60×60 no corredor (posição pela foto)
 box(0.6,0.14,0.6,4.47,0.07,-3.5,0xA8A39A);box(0.46,0.02,0.46,4.47,0.145,-3.5,0x2E2B28); // caixa de esgoto 60×60 (aberta)
 box(0.6,0.03,0.6,4.47,0.02,-2.75,0x8A6A45);   // tampa de madeira ao lado, como na foto
 (function(){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,0.92)';c.fillRect(0,0,512,96);c.fillStyle='#7A3E12';c.font='bold 40px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('Caixa de esgoto 60×60',256,50);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.renderOrder=10;sp.scale.set(1.9,0.36,1);sp.position.set(4.47,1.1,-3.5);s.add(sp)})();
 // faixa de 2 m com o poste (direita da entrada)
-box(2,0.08,10,4,0.04,24,0xC9C4B9);
-box(0.15,2.2,10,3.0,1.1,24,0xD9D4C8);             // muro do poste (10 m), onde o portão encosta
-const poste=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,9,12),mat(0xB9B5AC));poste.position.set(4.2,4.5,28.4);s.add(poste);
-box(2.6,0.08,0.08,4.2,8.5,28.4,0x8E897F);
+box(2,0.08,10,4,0.04,26.6,0xC9C4B9);
+box(0.15,2.25,10,3.0,1.125,26.6,0xE6E1D6);             // muro do poste (10 m), onde o portão encosta
+const poste=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,9,12),mat(0xB9B5AC));poste.position.set(4.2,4.5,31.0);s.add(poste);
+box(2.6,0.08,0.08,4.2,8.5,31.0,0x8E897F);
 // vagas 1–6 (5 × 2,5 m, de frente para o muro da direita)
 const lineM=0xF2C230;
-const xMax=z=>(z<=zD?5:(z<19?5-(z-zD)/(19-zD)*2:3))-0.2;
-for(let i=0;i<=6;i++){const z=5.5+i*2.5,L=Math.min(4.8,xMax(z));box(L,0.012,0.08,L/2,0.035,z,L<4.79?0xD03B2E:lineM)}
-box(0.08,0.012,15,0.04,0.035,13,lineM);
+const xMax=z=>(z<=zD?5:(z<21.6?5-(z-zD)/(21.6-zD)*2:3))-0.2;
+for(let i=0;i<=6;i++){const z=5.5+i*2.5,L=Math.min(4.8,xMax(z));box(L,0.012,0.08,L/2,0.078,z,L<4.79?0xD03B2E:lineM)}
+box(0.08,0.012,15,0.04,0.078,13,lineM);
 // vaga 7 (na frente do portão)
-box(0.08,0.012,4.1,-3.0,0.035,27,lineM);box(0.08,0.012,4.1,-0.6,0.035,27,lineM);
+box(0.08,0.012,4.1,-3.0,0.08,29.6,lineM);box(0.08,0.012,4.1,-0.6,0.08,29.6,lineM);
 // carros ilustrativos
 const cars=[];function car(x,z,rotY,c){const g=new THREE.Group();cars.push(g);
  const b=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.75,1.75),mat(c));b.position.y=0.55;g.add(b);
@@ -319,10 +320,10 @@ function chao(txt,sub,x,z,w,d,rot){const cv=document.createElement('canvas');cv.
  if(sub){c.font='bold 150px Arial';c.fillText(txt,256,cv.height*0.42);c.font='bold 60px Arial';c.fillText(sub,256,cv.height*0.78)}
  else{c.font='bold 170px Arial';c.fillText(txt,256,cv.height/2)}
  const tx=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshLambertMaterial({map:tx,transparent:true}));
- m.rotation.x=-Math.PI/2;m.rotation.z=rot||0;m.position.set(x,0.04,z);s.add(m)}
+ m.rotation.x=-Math.PI/2;m.rotation.z=rot||0;m.position.set(x,0.085,z);s.add(m)}
 chao('IDOSO','VAGA 1',1.6,6.75,3.0,2.0,-Math.PI/2);
 for(let i=1;i<6;i++){const z=6.75+i*2.5;chao(String(i+1)+(xMax(z+1.25)<4.79?' ⚠':''),null,1.3,z,2.0,2.0,-Math.PI/2)}
-chao('7',null,-1.8,27.4,2.0,2.0,0);
+chao('7',null,-1.8,30.0,2.0,2.0,0);
 (function(){const cv=document.createElement('canvas');cv.width=256;cv.height=384;const c=cv.getContext('2d');
  c.fillStyle='#1F5FA8';c.fillRect(0,0,256,384);c.strokeStyle='#fff';c.lineWidth=10;c.strokeRect(10,10,236,364);
  c.fillStyle='#fff';c.textAlign='center';c.font='bold 120px Arial';c.fillText('E',128,140);c.font='bold 46px Arial';c.fillText('IDOSO',128,250);c.font='26px Arial';c.fillText('Vaga exclusiva',128,320);
@@ -330,7 +331,7 @@ chao('7',null,-1.8,27.4,2.0,2.0,0);
  m.rotation.y=-Math.PI/2;m.position.set(4.99,1.7,6.75);s.add(m)})();
 
 // jardim de 20 cm junto aos muros esquerdo e direito, com plantas de ~60 cm
-(function(){const z0=5.35,z1=24.7,L=z1-z0,zc=(z0+z1)/2;
+(function(){const z0=7.0,z1=27.2,L=z1-z0,zc=(z0+z1)/2;
  const leaf=[0x3E7D3A,0x4F9A45,0x2F6B34],soil=0x5A3E2B,curb=0xCFCBC2;
  [[-3.9,1]].forEach(([xc,dir])=>{
   box(0.2,0.08,L,xc,0.04,zc,soil);
@@ -339,13 +340,13 @@ chao('7',null,-1.8,27.4,2.0,2.0,0);
    const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[k%3]));
    m.scale.set(1,2.3,1);m.position.set(xc,0.08+0.3,z);s.add(m)}
  });
- [[4.9,5.35,zD-0.1],[2.9,19.1,24.7]].forEach(([xc,a,b])=>{box(0.2,0.08,b-a,xc,0.04,(a+b)/2,soil);for(let z=a+0.25,k=0;z<b-0.1;z+=0.45,k++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[k%3]));m.scale.set(1,2.3,1);m.position.set(xc,0.38,z);s.add(m)}});
- {const a=new THREE.Vector3(2.9,0,19.0),b=new THREE.Vector3(4.9,0,zD);for(let f=0.08;f<1;f+=0.095){const p=a.clone().lerp(b,f);const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[Math.round(f*30)%3]));m.scale.set(1,2.3,1);m.position.set(p.x-0.1,0.38,p.z);s.add(m)}}
+ [[4.9,7.0,zD-0.1],[2.9,21.7,27.2]].forEach(([xc,a,b])=>{box(0.2,0.08,b-a,xc,0.04,(a+b)/2,soil);for(let z=a+0.25,k=0;z<b-0.1;z+=0.45,k++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[k%3]));m.scale.set(1,2.3,1);m.position.set(xc,0.38,z);s.add(m)}});
+ {const a=new THREE.Vector3(2.9,0,21.6),b=new THREE.Vector3(4.9,0,zD);for(let f=0.08;f<1;f+=0.095){const p=a.clone().lerp(b,f);const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(leaf[Math.round(f*30)%3]));m.scale.set(1,2.3,1);m.position.set(p.x-0.1,0.38,p.z);s.add(m)}}
 })();
 // portão: 6 módulos de metalon preto, 6 cm entre módulos, moldura e travessa 30×30, barras 20×20, pés 10 cm
 const gateM=new THREE.MeshLambertMaterial({color:0x1A1A1A});
 function gbox(g,w,h,d,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gateM);m.position.set(x,y,z);g.add(m)}
-const gateZ=24.9,gx0=-4,gx1=3,gap=0.06,mw=((gx1-gx0)-5*gap)/6;const mods=[];
+const gateZ=27.5,gx0=-4,gx1=3,gap=0.06,mw=((gx1-gx0)-5*gap)/6;const mods=[];
 for(let i=0;i<6;i++){const g=new THREE.Group();const cx=gx0+mw/2+i*(mw+gap);
  const y0=0.1,hh=2.0;
  gbox(g,0.03,hh,0.03,-mw/2+0.015,y0+hh/2,0);gbox(g,0.03,hh,0.03,mw/2-0.015,y0+hh/2,0);
@@ -359,16 +360,16 @@ for(let i=0;i<6;i++){const g=new THREE.Group();const cx=gx0+mw/2+i*(mw+gap);
  gbox(g,0.03,0.1,0.03,-mw/2+0.08,0.05,0);gbox(g,0.03,0.1,0.03,mw/2-0.08,0.05,0);
  g.position.set(cx,0,gateZ);s.add(g);mods.push(g)}
 const V={
-terreno:{p:[-15,17,44],t:'Pisos (22/12): cinza-escuro já feito na entrada; claro = a fazer (caminho de 2 m contornando o muro da direita, calçada de 1,50 m das lojas, corredor e calçada de trás); terra = sem piso. Terreno inteiro (9 × 50 m): da Av. das Torres, calçada de 1,40 m e vaga 7, portão de metalon preto recuado ≈ 4,10 m, lado direito com o muro do poste de 10 m e o muro diagonal de 5 m até o muro do posto (12/12) — as vagas 5 e 6, em vermelho, batem no muro diagonal; estacionamento com 7 vagas pintadas de amarelo: 6 no pátio, de frente para o muro da direita (a vaga 1, mais perto das lojas, é de idoso, com placa no muro); jardim de 20 cm com plantas de ~60 cm junto aos muros dos dois lados, e 1 na frente do portão, galpão com as duas lojas, banheiros e fundos em triângulo. Poço artesiano não desenhado (posição a confirmar). Muros e vizinhos ilustrativos.'},
-portao:{p:[1.3,2.3,34],t:'Portão: 6 módulos de metalon preto (~1,12 m), moldura e travessa do meio em 30 × 30, barras 20 × 20 a cada ~12 cm, 6 cm entre módulos, pés de 10 cm encaixando no chão (2,10 m visíveis). Ele encosta no muro do poste, à direita.'},
+terreno:{p:[-15,17,46.6],t:'Pisos (22/12): cinza-escuro já feito na entrada; claro = a fazer (caminho de 2 m contornando o muro da direita, calçada de 1,50 m das lojas, corredor e calçada de trás); terra = sem piso. Terreno inteiro (9 × 50 m): da Av. das Torres, calçada de 1,40 m e vaga 7, portão de metalon preto recuado ≈ 4,10 m, lado direito com o muro do poste de 10 m e o muro diagonal de 5 m até o muro do posto (12/12) — as vagas 5 e 6, em vermelho, batem no muro diagonal; estacionamento com 7 vagas pintadas de amarelo: 6 no pátio, de frente para o muro da direita (a vaga 1, mais perto das lojas, é de idoso, com placa no muro); jardim de 20 cm com plantas de ~60 cm junto aos muros dos dois lados, e 1 na frente do portão, galpão com as duas lojas, banheiros e fundos em triângulo. Poço artesiano não desenhado (posição a confirmar). Muros e vizinhos ilustrativos.'},
+portao:{p:[1.3,2.3,36.6],t:'Portão: 6 módulos de metalon preto (~1,12 m), moldura e travessa do meio em 30 × 30, barras 20 × 20 a cada ~12 cm, 6 cm entre módulos, pés de 10 cm encaixando no chão (2,10 m visíveis). Ele encosta no muro do poste, à direita.'},
 iso:{p:[13,10,16],t:'Visão geral. Arraste para girar e use a roda do mouse ou dois dedos para aproximar.'},
-frente:{p:[0,2.4,19],t:'Fachada (22/12): Loja 1 com vitrine e toldo; Loja 2 com a frente fechada (tijolo, com o mesmo porcelanato amadeirado). A entrada da Loja 2 passa a ser a porta lateral de 0,85 × 2,10 no corredor, a 0,65 da parede interna (lado da cozinha).'},
+frente:{p:[0,2.4,19],t:'Fachada (28/12): Loja 1 com mureta de 0,40, vidro fixo 1,65 × 1,90 e porta de vidro temperado 1,00 × 2,10 junto ao pilar do meio (bandeira de 0,20 em cima), com toldo; Loja 2 com a frente fechada (tijolo, com o mesmo porcelanato amadeirado). A entrada da Loja 2 passa a ser a porta lateral de 0,85 × 2,10 no corredor, a 0,65 da parede interna (lado da cozinha).'},
 lado:{p:[11,8,-2],t:'Corredor de 1 m: as vigas passam da parede e seguram a calha. No fundo, o corredor dá direto no barranco: terra e água descem por aqui.'},
 fundos:{p:[3,16,-22],t:'Fundos: área em triângulo fechada pelo muro de 14 m e pelo muro diagonal até a quina da Loja 2. Banheiros com laje e caixa de 2.000 L; cobertura do galpão prolongada 3 m para trás (no lugar da puxada), cobrindo banheiros e calçada até a porta dos fundos da Loja 2, a 1,35 m da parede direita (medido em 12/12). Fossa perto da ponta, junto ao muro de 14 m, com dois ramais de esgoto em V: o da esquerda vai direto aos 2 vasos sanitários (WC 1 e WC 2) e o da direita em espera, tampado (laranja). Altura dos muros: ilustrativa.'},
 banh:{p:[-12,8,-17],t:'Banheiros (28/12): dois de 1,20 × 2,00 por dentro, parede com parede. WC 1 com porta de 0,60 no canto do muro, abrindo para dentro da Loja 1; WC 2 com porta de 0,60 na lateral, colada no galpão, abrindo para a calçada coberta. Água e esgoto na parede do meio, vasos no fundo, caixa de inspeção atrás e um só tubo até a fossa. Caixa d\'água sobre a laje.'},
 corredor:{p:[9,9,-12],t:'Fim do corredor (12/12): o muro do posto termina 2,65 m antes do fundo do galpão; ali fica a caixa de esgoto de 60 × 60. Muro novo de alvenaria em L: emenda no fim do muro do posto, segue 5,00 m na mesma linha (2,65 até o fundo do galpão + 2,35 atrás dele) e fecha para a esquerda até o muro de trás (diagonal, ~2,35 m). O muro de trás é quebrado entre a quina da Loja 2 e o L (~2,70 m), deixando a circulação: o corredor passa a ir até atrás do galpão. Barranco cavado dentro do L. Calçada de trás com 3 m, 7 cm abaixo do piso do galpão, indo até o corredor; o corredor desce ~1% até o nível da frente, para a chuva escoar.'},
 cima:{p:[0.01,24,0.01],t:'De cima: a telha vai inteira, com 8 m, no sentido da queda. A seta mostra a água descendo para a calha.'}};
-function go(k){const v=V[k];roof.visible=k!=='corredor';{const b=document.getElementById('tg');if(b){b.textContent=roof.visible?'Tirar telha':'Pôr telha';b.classList.toggle('on',!roof.visible)}}cars.forEach(c=>c.visible=k!=='frente');cam.position.set(...v.p);ctl.target.set(k==='portao'?-0.5:(k==='corredor'?3.5:0),k==='cima'?0:(k==='portao'?1.1:2),k==='fundos'?-9:(k==='corredor'?-6:(k==='banh'?-4:(k==='terreno'?10:(k==='portao'?24.9:0)))));ctl.update();cap.textContent=v.t;
+function go(k){const v=V[k];roof.visible=k!=='corredor';{const b=document.getElementById('tg');if(b){b.textContent=roof.visible?'Tirar telha':'Pôr telha';b.classList.toggle('on',!roof.visible)}}cars.forEach(c=>c.visible=k!=='frente');cam.position.set(...v.p);ctl.target.set(k==='portao'?-0.5:(k==='corredor'?3.5:0),k==='cima'?0:(k==='portao'?1.1:2),k==='fundos'?-9:(k==='corredor'?-6:(k==='banh'?-4:(k==='terreno'?12:(k==='portao'?27.5:0)))));ctl.update();cap.textContent=v.t;
 document.querySelectorAll('.vb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
 document.querySelectorAll('.vb[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 const tg=document.getElementById('tg');
@@ -614,8 +615,8 @@ function blocked(pos,dir){rc.set(new THREE.Vector3(pos.x,0.9,pos.z),dir);rc.far=
 const sprites=[];s.traverse(o=>{if(o.isSprite)sprites.push(o)});
 function setCam(){cam.rotation.order='YXZ';cam.rotation.set(walk.pitch,walk.yaw,0)}
 const STOPS={
- avenida:{p:[1,29.5],y:0,t:'Na calçada da Av. das Torres. Portão preto com tela e dentes anti-escalada; 2 módulos do meio tirados para você entrar.'},
- patio:{p:[-1.5,20],y:0,t:'No pátio: vagas à direita, muro de 14 m à esquerda, galpão à frente.'},
+ avenida:{p:[1,32.1],y:0,t:'Na calçada da Av. das Torres. Portão preto com tela e dentes anti-escalada; 2 módulos do meio tirados para você entrar.'},
+ patio:{p:[-1.5,22],y:0,t:'No pátio: vagas à direita, muro de 14 m à esquerda, galpão à frente.'},
  lateral:{p:[4.5,7.5],y:0,t:'Entrada do corredor: a porta lateral de 0,85 × 2,10 da Loja 2 fica logo depois da boqueta, já na cozinha, a 0,65 da parede interna (coluna).'},
  atend:{p:[0.9,3.0],y:-Math.PI*0.5,t:'Atendimento da Loja 2: boqueta na parede do corredor, freezers na frente fechada. A porta lateral agora entra pela cozinha.'},
  cozinha:{p:[1.9,0.6],y:0,t:'Cozinha da Loja 2, olhando para os fundos: bancadas, fritadeira e fogão à direita (parede do corredor), buffet no meio, pia de lavagem e freezers à esquerda, porta dos fundos de 1,00 m.'},
@@ -674,7 +675,7 @@ document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{PW.sw=b.dataset
 $('pcima').onclick=()=>{if(walk.on)exitWalk();roof.visible=false;frame.visible=false;sprites.forEach(sp=>sp.visible=false);cam.position.set(2.05,19,0.0);ctl.target.set(2.05,0,-0.01);ctl.update();cap.textContent='Loja 2 vista de cima, sem telha. Laranja = parede interna; mancha laranja = giro da porta.'};
 // ===== ANOTAÇÕES (salvas no artifact, o Tuca lê) =====
 function ondeEstou(x,z){if(x>0.27&&x<3.86&&z<4.86&&z>-4.86){const zf=5.0-PW.d;return z>zf?'Loja 2 – atendimento':'Loja 2 – cozinha'}
- if(x<0.13&&x>-3.86&&z<4.86&&z>-4.86)return 'Loja 1';if(x>=3.86&&x<=5.05&&z<5&&z>-7.35)return 'corredor';if(z<=-5&&z>-8.2&&x<5)return 'fundos / calçada de trás';if(z>=5&&z<6.8)return 'calçada da frente das lojas';if(z>=6.8&&z<24.9)return 'pátio';return 'entrada / calçada'}
+ if(x<0.13&&x>-3.86&&z<4.86&&z>-4.86)return 'Loja 1';if(x>=3.86&&x<=5.05&&z<5&&z>-7.35)return 'corredor';if(z<=-5&&z>-8.2&&x<5)return 'fundos / calçada de trás';if(z>=5&&z<7)return 'faixa da frente das lojas';if(z>=7&&z<27.5)return 'pátio';return 'entrada / calçada'}
 function olhando(){const d=new THREE.Vector3();cam.getWorldDirection(d);const a=Math.atan2(d.x,d.z);const opts=[[0,'a frente (avenida)'],[Math.PI/2,'o corredor (direita)'],[Math.PI,'os fundos'],[-Math.PI/2,'a divisória / Loja 1 (esquerda)']];
  let best=opts[0],bd=9;opts.forEach(o=>{let df=Math.abs(Math.atan2(Math.sin(a-o[0]),Math.cos(a-o[0])));if(df<bd){bd=df;best=o}});return best[1]+(d.y<-0.5?', para o chão':(d.y>0.5?', para o teto':''))}
 let pend=null,dbN=null;const NOTES=[];const pinG=new THREE.Group();s.add(pinG);
